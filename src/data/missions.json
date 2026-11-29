@@ -1,0 +1,197 @@
+{
+  "alienName": "Zumi",
+  "shipName": "Pırıltı-7",
+  "maxFuel": 100,
+  "initialFuel": 20,
+  "missions": [
+    {
+      "id": "room-cleanup",
+      "title": "Oda Toplama Görevi",
+      "subtitle": "Eşyaları Yerine Yerleştir",
+      "description": "Dağınık odadaki kıyafetleri, oyuncakları ve çöpleri doğru kutulara taşıyarak Yıldız Yakıtı kazan!",
+      "type": "sorting-room",
+      "unlocked": true,
+      "badgeText": "AKTİF GÖREV",
+      "fuelReward": 40,
+      "portalTheme": {
+        "primary": "#9D85D8",
+        "secondary": "#F5CC7E",
+        "glow": "rgba(183, 156, 236, 0.48)",
+        "ringColor": "#E8A5B8"
+      },
+      "position": {
+        "x": 50,
+        "y": 24
+      },
+      "introSpeech": "Oda biraz dağılmış! Eşyaları Çamaşır Sepeti, Kitaplık veya Çöp Kutusuna nazikçe sürükleyebilir misin?",
+      "completionSpeech": "Yaşasın! Odan bir masal kitabı gibi tertemiz oldu ve gemimize 40 Yıldız Yakıtı kazandırdın!",
+      "dropZones": [
+        {
+          "id": "laundry",
+          "title": "Çamaşır Sepeti",
+          "subtitle": "Kirli Kıyafetler",
+          "accentColor": "#D6748B",
+          "bgGradient": "from-[#FBECEF] to-[#F3DAE1]",
+          "borderColor": "#E5A4B4",
+          "acceptLabel": "Kıyafetler buraya"
+        },
+        {
+          "id": "bookshelf",
+          "title": "Kitaplık",
+          "subtitle": "Kitap & Oyuncaklar",
+          "accentColor": "#C48445",
+          "bgGradient": "from-[#FDF3E3] to-[#F5E2C6]",
+          "borderColor": "#E6BE8A",
+          "acceptLabel": "Kitap ve oyuncaklar"
+        },
+        {
+          "id": "trash",
+          "title": "Çöp Kutusu",
+          "subtitle": "Atıklar",
+          "accentColor": "#539E82",
+          "bgGradient": "from-[#EBF7F1] to-[#D6EDE2]",
+          "borderColor": "#9ACBB7",
+          "acceptLabel": "Çöpler buraya"
+        }
+      ],
+      "items": [
+        {
+          "id": "item-sock",
+          "name": "Çizgili Çorap",
+          "category": "laundry",
+          "iconId": "striped-sock",
+          "points": 5,
+          "initialX": 17,
+          "initialY": 23,
+          "rotation": -10,
+          "gentleHint": "Çizgili çorap yıkanmak için Çamaşır Sepetine gitmek istiyor!"
+        },
+        {
+          "id": "item-tshirt",
+          "name": "Uzay Tişörtü",
+          "category": "laundry",
+          "iconId": "space-tshirt",
+          "points": 5,
+          "initialX": 78,
+          "initialY": 25,
+          "rotation": 8,
+          "gentleHint": "Uzay tişörtü kirlenmiş, onu Çamaşır Sepetine bırakalım mı?"
+        },
+        {
+          "id": "item-book",
+          "name": "Masal Kitabı",
+          "category": "bookshelf",
+          "iconId": "storybook",
+          "points": 5,
+          "initialX": 48,
+          "initialY": 20,
+          "rotation": -5,
+          "gentleHint": "Masal kitabı rafta durmayı çok sever! Kitaplığı deneyelim."
+        },
+        {
+          "id": "item-rocket",
+          "name": "Oyuncak Roket",
+          "category": "bookshelf",
+          "iconId": "toy-rocket",
+          "points": 5,
+          "initialX": 22,
+          "initialY": 54,
+          "rotation": 12,
+          "gentleHint": "Oyuncak roketin yeri Kitaplık rafı!"
+        },
+        {
+          "id": "item-teddy",
+          "name": "Peluş Ayıcık",
+          "category": "bookshelf",
+          "iconId": "teddy-bear",
+          "points": 5,
+          "initialX": 80,
+          "initialY": 57,
+          "rotation": -7,
+          "gentleHint": "Peluş ayıcık Kitaplıktaki arkadaşlarının yanına gitmek istiyor."
+        },
+        {
+          "id": "item-banana",
+          "name": "Muz Kabuğu",
+          "category": "trash",
+          "iconId": "banana-peel",
+          "points": 5,
+          "initialX": 51,
+          "initialY": 50,
+          "rotation": 13,
+          "gentleHint": "Muz kabuğu bir atık, onu Çöp Kutusuna atabiliriz!"
+        },
+        {
+          "id": "item-paper",
+          "name": "Buruşuk Kağıt",
+          "category": "trash",
+          "iconId": "crumpled-paper",
+          "points": 5,
+          "initialX": 26,
+          "initialY": 80,
+          "rotation": -14,
+          "gentleHint": "Buruşuk kağıdı Çöp Kutusuna atarak odayı tertemiz yapalım!"
+        },
+        {
+          "id": "item-juice",
+          "name": "Meyve Suyu",
+          "category": "trash",
+          "iconId": "juice-box",
+          "points": 5,
+          "initialX": 73,
+          "initialY": 81,
+          "rotation": 9,
+          "gentleHint": "Boş meyve suyu kutusunun yeri Çöp Kutusu!"
+        }
+      ]
+    },
+    {
+      "id": "grocery-milk",
+      "title": "Marketten Süt Alma",
+      "subtitle": "Sağlıklı Alışveriş",
+      "description": "Liste yapıp market rafından taze süt ve meyveleri seçerek Yıldız Yakıtı kazan!",
+      "type": "grocery-milk",
+      "unlocked": true,
+      "badgeText": "AKTİF GÖREV",
+      "fuelReward": 30,
+      "portalTheme": {
+        "primary": "#7EA8D8",
+        "secondary": "#B9D8F2",
+        "glow": "rgba(126, 168, 216, 0.35)",
+        "ringColor": "#B9D8F2"
+      },
+      "position": {
+        "x": 21,
+        "y": 54
+      },
+      "introSpeech": "Bu suluboya yıldız geçidi henüz uyuyor! Önce Oda Toplama Görevini tamamlayalım.",
+      "completionSpeech": "",
+      "dropZones": [],
+      "items": []
+    },
+    {
+      "id": "breakfast-prep",
+      "title": "Kahvaltı Hazırlama",
+      "subtitle": "Enerji Dolu Sabah",
+      "description": "Neşeli bir kahvaltı tabağı hazırlayarak güne güçlü başla ve Yıldız Yakıtı kazan!",
+      "type": "breakfast-prep",
+      "unlocked": true,
+      "badgeText": "AKTİF GÖREV",
+      "fuelReward": 30,
+      "portalTheme": {
+        "primary": "#E9A679",
+        "secondary": "#F5D096",
+        "glow": "rgba(233, 166, 121, 0.35)",
+        "ringColor": "#F5D096"
+      },
+      "position": {
+        "x": 79,
+        "y": 54
+      },
+      "introSpeech": "Kahvaltı geçidi yakında açılacak! Şimdilik Oda Toplama geçidine dokunabilirsin.",
+      "completionSpeech": "",
+      "dropZones": [],
+      "items": []
+    }
+  ]
+}
