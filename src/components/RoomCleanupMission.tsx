@@ -532,9 +532,12 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                 <>
                   <circle cx="63" cy="113" r="1.3" fill="#3E3242" />
                   <circle cx="67.5" cy="113" r="1.3" fill="#3E3242" />
-                  <text x="65" y="98" textAnchor="middle" fontSize="11">
-                    ❤️
-                  </text>
+                  <path
+                    d="M65 103 C65 103, 59 98, 59 94 C59 91.5, 61.5 90, 63.5 90 C64.5 90, 65 91, 65 92 C65 91, 65.5 90, 66.5 90 C68.5 90, 71 91.5, 71 94 C71 98, 65 103, 65 103 Z"
+                    fill="#E86478"
+                    stroke="#3E3242"
+                    strokeWidth="1"
+                  />
                 </>
               )}
               <path
@@ -630,11 +633,33 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               <ellipse cx="300" cy="238" rx="3.5" ry="1.8" transform="rotate(-20 300 238)" fill="#F2ABB8" stroke="#3E3242" strokeWidth="1.1" />
             </g>
 
-            {/* 3D Wooden Toy Blocks */}
+            {/* 3D Wooden Toy Blocks & Miniature 3D Wooden Toy Train on Curved Track */}
             <g>
               <polygon points="32,216 44,211 54,216 42,221" fill="#FCE59E" stroke="#3E3242" strokeWidth="1.4" />
               <polygon points="32,216 42,221 42,233 32,228" fill="#E57A8E" stroke="#3E3242" strokeWidth="1.4" />
               <polygon points="42,221 54,216 54,228 42,233" fill="#7EB8DA" stroke="#3E3242" strokeWidth="1.4" />
+
+              {/* Curved Wooden Train Track Arc near Rug Edge */}
+              <path
+                d="M64 238 Q115 215 168 222"
+                stroke="#C99668"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                fill="none"
+              />
+              <path
+                d="M64 238 Q115 215 168 222"
+                stroke="#7A5238"
+                strokeWidth="3"
+                strokeDasharray="2 5"
+                fill="none"
+              />
+              {/* 3D Wooden Toy Locomotive on Track */}
+              <rect x="86" y="213" width="16" height="11" rx="2.5" fill="#E86478" stroke="#3E3242" strokeWidth="1.4" />
+              <rect x="88" y="207" width="7" height="7" rx="1.5" fill="#78B6E0" stroke="#3E3242" strokeWidth="1.3" />
+              <rect x="97" y="208" width="4" height="6" rx="1" fill="#FAD47B" stroke="#3E3242" strokeWidth="1.2" />
+              <circle cx="90" cy="225" r="3" fill="#3E3242" />
+              <circle cx="99" cy="225" r="3" fill="#3E3242" />
             </g>
           </g>
 

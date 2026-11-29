@@ -363,30 +363,44 @@ export const AlienCharacter: React.FC<AlienProps> = ({
         </g>
       </g>
 
-      {/* 3. Expressive 3D Glossy Storybook Eyes & Smile */}
+      {/* 3. Expressive 3D Glossy Storybook Eyes (With Natural Blinking!) & Smile */}
       <g>
         {/* Forehead Little Third Star-Gem Eye */}
         <ellipse cx="95" cy="62" rx="7.8" ry="6.8" fill="#FFFDF7" stroke={ink} strokeWidth="1.8" />
         <circle cx="95" cy="62" r="5" fill="url(#zumiIrisGrad)" />
         <circle cx="93.2" cy="60.3" r="1.9" fill="#FFFFFF" />
 
-        {/* Left Large Storybook Eye */}
-        <ellipse cx="73" cy="80" rx="13.8" ry="14.2" fill="#FFFDF7" stroke={ink} strokeWidth="2.1" />
-        <circle cx="74" cy="80.5" r="10.8" fill="url(#zumiIrisGrad)" />
-        <path d="M67 84 A8 8 0 0 0 81 84" stroke="#FAD47B" strokeWidth="2" strokeLinecap="round" opacity="0.8" fill="none" />
-        <circle cx="69.5" cy="75.8" r="4" fill="#FFFFFF" />
-        <circle cx="78" cy="84.5" r="1.9" fill="#FFFFFF" opacity="0.92" />
-        <path d="M59 73 Q73 64 86 73" stroke={ink} strokeWidth="1.6" strokeLinecap="round" fill="none" />
-        <path d="M64 61 Q72 58 79 62" stroke={ink} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        {/* Left & Right Large Storybook Eyes with Blinking Group */}
+        <g className="animate-zumi-blink">
+          {/* Left Large Storybook Eye */}
+          <ellipse cx="73" cy="80" rx="13.8" ry="14.2" fill="#FFFDF7" stroke={ink} strokeWidth="2.1" />
+          <circle cx="74" cy="80.5" r="10.8" fill="url(#zumiIrisGrad)" />
+          <path d="M67 84 A8 8 0 0 0 81 84" stroke="#FAD47B" strokeWidth="2" strokeLinecap="round" opacity="0.85" fill="none" />
+          <circle cx="69.5" cy="75.8" r="4.2" fill="#FFFFFF" />
+          <circle cx="78" cy="84.5" r="2" fill="#FFFFFF" opacity="0.92" />
+          <path d="M59 73 Q73 64 86 73" stroke={ink} strokeWidth="1.6" strokeLinecap="round" fill="none" />
 
-        {/* Right Large Storybook Eye */}
-        <ellipse cx="117" cy="80" rx="13.8" ry="14.2" fill="#FFFDF7" stroke={ink} strokeWidth="2.1" />
-        <circle cx="116" cy="80.5" r="10.8" fill="url(#zumiIrisGrad)" />
-        <path d="M109 84 A8 8 0 0 0 123 84" stroke="#FAD47B" strokeWidth="2" strokeLinecap="round" opacity="0.8" fill="none" />
-        <circle cx="111.5" cy="75.8" r="4" fill="#FFFFFF" />
-        <circle cx="120" cy="84.5" r="1.9" fill="#FFFFFF" opacity="0.92" />
-        <path d="M104 73 Q117 64 131 73" stroke={ink} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+          {/* Right Large Storybook Eye */}
+          <ellipse cx="117" cy="80" rx="13.8" ry="14.2" fill="#FFFDF7" stroke={ink} strokeWidth="2.1" />
+          <circle cx="116" cy="80.5" r="10.8" fill="url(#zumiIrisGrad)" />
+          <path d="M109 84 A8 8 0 0 0 123 84" stroke="#FAD47B" strokeWidth="2" strokeLinecap="round" opacity="0.85" fill="none" />
+          <circle cx="111.5" cy="75.8" r="4.2" fill="#FFFFFF" />
+          <circle cx="120" cy="84.5" r="2" fill="#FFFFFF" opacity="0.92" />
+          <path d="M104 73 Q117 64 131 73" stroke={ink} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+        </g>
+
+        <path d="M64 61 Q72 58 79 62" stroke={ink} strokeWidth="2.2" strokeLinecap="round" fill="none" />
         <path d="M111 62 Q118 58 126 61" stroke={ink} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+
+        {/* Translucent 3D Glass Astronaut Bubble-Helmet Highlight Arc around Head */}
+        <path
+          d="M46 66 A 52 50 0 0 1 136 56"
+          stroke="#FFFFFF"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          opacity="0.32"
+          fill="none"
+        />
 
         {/* Cute Button Nose */}
         <path d="M93 87 Q95 85 97 87" stroke={ink} strokeWidth="2" strokeLinecap="round" fill="none" />

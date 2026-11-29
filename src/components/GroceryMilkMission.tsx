@@ -444,6 +444,13 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
 
           {/* 3D Perspective Floor Plane */}
           <polygon points="0,315 185,260 400,305 400,500 0,500" fill="url(#marketFloor3D)" />
+          {/* 3D Checkered Perspective Floor Tile Accents */}
+          <g fill="#D9A87C" fillOpacity="0.35">
+            <polygon points="118,280 185,260 228,269 162,290" />
+            <polygon points="50,300 118,280 162,290 95,312" />
+            <polygon points="228,269 295,283 242,306 162,290" />
+            <polygon points="162,290 242,306 176,332 95,312" />
+          </g>
           {/* 3D Perspective Tile Grid on Market Floor */}
           <g stroke="#B58962" strokeWidth="1.3" opacity="0.45">
             <line x1="0" y1="355" x2="235" y2="270" />
@@ -452,6 +459,17 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
             <line x1="135" y1="275" x2="400" y2="345" />
             <line x1="65" y1="296" x2="400" y2="405" />
             <line x1="10" y1="325" x2="400" y2="475" />
+          </g>
+
+          {/* 3D Hanging Brass Market Balance Scale & Bunting from Ceiling */}
+          <g filter="url(#wc-soft)">
+            <line x1="185" y1="0" x2="185" y2="56" stroke="#7A5A42" strokeWidth="2" />
+            <path d="M164 58 Q185 50 206 58" stroke="#FAD066" strokeWidth="3" strokeLinecap="round" fill="none" />
+            <line x1="165" y1="58" x2="165" y2="74" stroke="#7A5A42" strokeWidth="1.2" />
+            <path d="M156 74 C156 80, 174 80, 174 74 Z" fill="#FAD066" stroke="#3A2E3F" strokeWidth="1.4" />
+            <line x1="205" y1="58" x2="205" y2="74" stroke="#7A5A42" strokeWidth="1.2" />
+            <path d="M196 74 C196 80, 214 80, 214 74 Z" fill="#FAD066" stroke="#3A2E3F" strokeWidth="1.4" />
+            <circle cx="185" cy="55" r="4.5" fill="#FFE07D" stroke="#3A2E3F" strokeWidth="1.5" />
           </g>
 
           {/* 2. LEFT 3D WALL: 3D ISOMETRIC CHILLED DAIRY DISPLAY CABINET */}

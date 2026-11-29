@@ -9,14 +9,14 @@ interface BlackHolePortalProps {
 }
 
 /**
- * 3D Volumetric Miniature Diorama Vignette inside each 3D Portal Sphere
- * Designed for 5-7 year olds: big, recognizable 3D toys/objects with zero text clutter!
+ * 3D Volumetric Snow-Globe Diorama Vignette inside each 3D Portal Sphere
+ * Each of the 3 missions displays a rich miniature 3D cutaway world inside its crystal orb!
  */
 const Portal3DVignette: React.FC<{ type: MissionConfig['type'] }> = ({ type }) => {
-  const ink = '#3E3242';
+  const ink = '#3A2E3F';
 
   if (type === 'sorting-room') {
-    // Big 3D Teddy Bear, Toy Blocks & Star inside the Active Portal Sphere
+    // 1. Toy & Bedroom Diorama Sphere: 3D Teddy Bear, Tilted Storybook, Toy Rocket & Star
     return (
       <svg viewBox="0 0 80 80" className="w-18 h-18 sm:w-20 sm:h-20" fill="none">
         <defs>
@@ -31,7 +31,6 @@ const Portal3DVignette: React.FC<{ type: MissionConfig['type'] }> = ({ type }) =
           </linearGradient>
         </defs>
 
-        {/* Soft Golden Back Glow */}
         <circle cx="40" cy="42" r="28" fill="#FAD47B" fillOpacity="0.28" />
 
         {/* 3D Tilted Storybook on Left */}
@@ -67,39 +66,61 @@ const Portal3DVignette: React.FC<{ type: MissionConfig['type'] }> = ({ type }) =
   }
 
   if (type === 'grocery-milk') {
-    // 3D Glass Milk Bottle & Red Apple
+    // 2. Boutique Farm Market Diorama Sphere: Striped Awning, 3D Glass Milk Bottle, Cheese Wedge & Glossy Red Apple!
     return (
-      <svg viewBox="0 0 70 70" className="w-12 h-12 opacity-90" fill="none">
+      <svg viewBox="0 0 80 80" className="w-16 h-16 sm:w-18 sm:h-18" fill="none">
+        <circle cx="40" cy="42" r="26" fill="#94C5ED" fillOpacity="0.28" />
+
+        {/* Mini Striped Market Awning at Top of Globe */}
+        <path d="M16 16 L64 16 L68 25 L12 25 Z" fill="#FFF9EB" stroke={ink} strokeWidth="1.8" />
+        <polygon points="16,16 26,16 24,25 12,25" fill="#E87488" />
+        <polygon points="35,16 45,16 45,25 35,25" fill="#E87488" />
+        <polygon points="54,16 64,16 68,25 56,25" fill="#E87488" />
+
+        {/* 3D Glass Milk Bottle */}
         <path
-          d="M24 16 L38 16 L37 24 L42 30 L42 52 C42 55, 39 57, 36 57 L26 57 C23 57, 20 55, 20 52 L20 30 L25 24 Z"
-          fill="#F5FAFF"
+          d="M22 28 L36 28 L35 35 L40 41 L40 62 C40 65, 37 67, 34 67 L24 67 C21 67, 18 65, 18 62 L18 41 L23 35 Z"
+          fill="#FFFFFF"
           stroke={ink}
-          strokeWidth="2.2"
+          strokeWidth="2.1"
         />
-        <rect x="22" y="34" width="18" height="14" rx="2" fill="#94C5ED" />
-        <rect x="22" y="13" width="18" height="5" rx="2.5" fill="#F08C9E" stroke={ink} strokeWidth="1.8" />
-        {/* 3D Red Apple beside bottle */}
-        <circle cx="46" cy="48" r="9" fill="#E87484" stroke={ink} strokeWidth="2" />
-        <circle cx="43.5" cy="45.5" r="2.2" fill="#FFFDF7" opacity="0.8" />
+        <rect x="20" y="44" width="18" height="19" rx="2.5" fill="#B5DCF8" />
+        <line x1="23" y1="33" x2="23" y2="61" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="20" y="25" width="18" height="4.5" rx="2.2" fill="#F08298" stroke={ink} strokeWidth="1.6" />
+
+        {/* 3D Cheese Wedge in Foreground */}
+        <polygon points="36,65 50,50 64,58 64,67 36,67" fill="#FFE680" stroke={ink} strokeWidth="1.8" strokeLinejoin="round" />
+        <circle cx="48" cy="61" r="2.5" fill="#D48E1C" />
+
+        {/* 3D Glossy Red Apple */}
+        <circle cx="52" cy="45" r="10.5" fill="#E85A70" stroke={ink} strokeWidth="2" />
+        <path d="M52 34 C55 30, 61 31, 58 36 Z" fill="#74C490" stroke={ink} strokeWidth="1.4" />
+        <circle cx="48.5" cy="41.5" r="2.4" fill="#FFFFFF" opacity="0.85" />
       </svg>
     );
   }
 
-  // 3D Sunny Breakfast Plate & Cup
+  // 3. Sunny Kitchen Breakfast Diorama Sphere: 3D Pastel Toaster with Popping Toast, Skillet with Sunny Egg & Morning Sun!
   return (
-    <svg viewBox="0 0 70 70" className="w-12 h-12 opacity-90" fill="none">
-      <ellipse cx="35" cy="40" rx="21" ry="14" fill="#FFFDF7" stroke={ink} strokeWidth="2.2" />
-      <ellipse cx="35" cy="40" rx="15" ry="9.5" fill="#F7E4C2" />
-      <circle cx="34" cy="39" r="6.5" fill="#F7B84B" stroke={ink} strokeWidth="1.6" />
-      <circle cx="32" cy="37.2" r="2" fill="#FFFDF7" />
+    <svg viewBox="0 0 80 80" className="w-16 h-16 sm:w-18 sm:h-18" fill="none">
+      <circle cx="40" cy="42" r="26" fill="#FAD47B" fillOpacity="0.3" />
+
+      {/* 3D Pastel Mint Toaster + Popping Golden Toast on Left */}
+      <path d="M18 18 C18 13, 38 13, 38 18 L37 32 L19 32 Z" fill="#E5A252" stroke={ink} strokeWidth="1.8" />
+      <rect x="13" y="30" width="30" height="20" rx="6" fill="#74C498" stroke={ink} strokeWidth="2" />
+      <line x1="18" y1="34" x2="18" y2="46" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+
+      {/* 3D Sunny Breakfast Plate & Egg in Foreground Right */}
+      <ellipse cx="46" cy="54" rx="21" ry="13" fill="#FFFDF8" stroke={ink} strokeWidth="2.1" />
+      <ellipse cx="46" cy="54" rx="15" ry="9" fill="#F5E4C4" />
+      <circle cx="45" cy="53" r="6.5" fill="#F5A623" stroke={ink} strokeWidth="1.6" />
+      <circle cx="43" cy="51.2" r="2" fill="#FFFFFF" />
     </svg>
   );
 };
 
 /**
  * 3D Volumetric Planetoid / Black-Hole Portal with 3D Wrapping Orbital Rings
- * Designed for 5-7 age group: pure visual iconography, tactile 3D glass sphere lighting,
- * and a clear 3D Play/Star or Lock badge.
  */
 export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
   mission,
@@ -122,13 +143,15 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
       {/* 3D Portal Sphere + 3D Wrapping Saturn Accretion Ring */}
       <div
         className={`relative flex items-center justify-center ${
-          isUnlocked ? 'w-44 h-38 sm:w-48 sm:h-40' : 'w-28 h-24 sm:w-32 sm:h-28'
+          mission.id === 'room-cleanup'
+            ? 'w-44 h-36 sm:w-48 sm:h-38'
+            : 'w-36 h-30 sm:w-40 sm:h-34'
         }`}
       >
         {/* Soft Volumetric Outer Halo */}
         <div
           className={`absolute rounded-full blur-2xl transition-opacity duration-500 ${
-            isUnlocked ? 'w-36 h-36 opacity-85 animate-pulse-ring' : 'w-20 h-20 opacity-35'
+            isUnlocked ? 'w-32 h-32 opacity-85 animate-pulse-ring' : 'w-20 h-20 opacity-35'
           }`}
           style={{ background: mission.portalTheme.glow }}
         />
@@ -145,7 +168,7 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
               stroke={mission.portalTheme.primary}
               strokeWidth={isUnlocked ? '14' : '10'}
               strokeLinecap="round"
-              opacity="0.7"
+              opacity="0.72"
             />
             <path
               d="M 22 80 A 78 22 0 0 1 178 80"
@@ -153,7 +176,7 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
               strokeWidth={isUnlocked ? '6' : '4'}
               strokeDasharray="16 10"
               strokeLinecap="round"
-              opacity="0.85"
+              opacity="0.88"
             />
           </g>
         </svg>
@@ -161,16 +184,18 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
         {/* LAYER 2: 3D VOLUMETRIC WATERCOLOR PORTAL SPHERE */}
         <div
           className={`relative rounded-full flex items-center justify-center overflow-hidden transition-transform duration-500 ${
-            isUnlocked ? 'w-28 h-28 sm:w-32 sm:h-32' : 'w-18 h-18 sm:w-20 sm:h-20'
+            mission.id === 'room-cleanup'
+              ? 'w-28 h-28 sm:w-30 sm:h-30'
+              : 'w-22 h-22 sm:w-24 sm:h-24'
           }`}
           style={{
             background: isUnlocked
-              ? 'radial-gradient(circle at 32% 28%, #4F4282 0%, #2B2352 52%, #171230 92%)'
+              ? 'radial-gradient(circle at 32% 28%, #54468A 0%, #2C2454 52%, #171230 92%)'
               : 'radial-gradient(circle at 32% 28%, #3D3860 0%, #24203D 60%, #151226 95%)',
             boxShadow: isUnlocked
-              ? `0 14px 28px rgba(12, 9, 28, 0.65),
-                 inset -8px -10px 18px rgba(15, 10, 35, 0.8),
-                 inset 6px 6px 14px rgba(255, 248, 225, 0.45),
+              ? `0 14px 28px rgba(12, 9, 28, 0.68),
+                 inset -8px -10px 18px rgba(15, 10, 35, 0.82),
+                 inset 6px 6px 14px rgba(255, 248, 225, 0.48),
                  0 0 0 3px #FCE29C`
               : `0 8px 18px rgba(12, 9, 28, 0.5),
                  inset -5px -6px 12px rgba(12, 9, 28, 0.75),
@@ -194,7 +219,7 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
 
           {/* 3D Glass Sphere Top-Left Specular Crescent Highlight */}
           <div
-            className="pointer-events-none absolute top-1.5 left-2.5 w-10 h-5 rounded-full bg-white/35 -rotate-25 blur-[0.5px]"
+            className="pointer-events-none absolute top-1.5 left-2.5 w-10 h-5 rounded-full bg-white/38 blur-[0.5px]"
             style={{ transform: 'rotate(-28deg)' }}
           />
         </div>
@@ -211,7 +236,7 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
               stroke={mission.portalTheme.ringColor}
               strokeWidth={isUnlocked ? '12' : '8'}
               strokeLinecap="round"
-              opacity="0.82"
+              opacity="0.85"
             />
             <path
               d="M 178 80 A 78 22 0 0 1 22 80"
@@ -219,9 +244,8 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
               strokeWidth={isUnlocked ? '4.5' : '3'}
               strokeDasharray="18 12"
               strokeLinecap="round"
-              opacity="0.9"
+              opacity="0.92"
             />
-            {/* Orbiting 3D Little Moonlet on Front Ring */}
             {isUnlocked && (
               <circle cx="145" cy="102" r="5" fill="#FFF9E6" stroke="#3E3242" strokeWidth="1.5" />
             )}
@@ -229,7 +253,7 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
         </svg>
       </div>
 
-      {/* Tactile 3D Action Medallion under the Sphere (Icon-first for 5-7 Year Olds!) */}
+      {/* Tactile 3D Action Medallion under the Sphere */}
       {isUnlocked ? (
         <div
           className={`-mt-2 z-30 px-3.5 py-1.5 soft-3d-pill border-2 flex items-center gap-1.5 transition-transform ${
@@ -238,11 +262,9 @@ export const BlackHolePortal: React.FC<BlackHolePortalProps> = ({
               : 'bg-gradient-to-b from-[#FFF6C8] via-[#FAD26B] to-[#E69D3A] border-[#3E3242] text-[#3E2C18] animate-bounce'
           }`}
         >
-          {/* Play Triangle Icon */}
           <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
             <path d="M7 5.5v13l11-6.5-11-6.5z" />
           </svg>
-          {/* 3 Custom 3D Watercolor Reward Stars */}
           <div className="flex items-center gap-0.5">
             <Star3DIcon className="w-4 h-4" />
             <Star3DIcon className="w-4 h-4" />

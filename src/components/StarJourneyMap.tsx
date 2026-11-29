@@ -3,13 +3,16 @@ import { MissionConfig } from '../types/game';
 import { AlienCharacter, SpaceshipIllustration } from './illustrations/SpaceIllustrations';
 import { RoomItemIllustration, DropZoneIllustration } from './illustrations/RoomIllustrations';
 import {
+  Bell3DIcon,
   Heart3DIcon,
   HomePlanet3DIcon,
   Map3DIcon,
+  Plate3DIcon,
   Rocket3DIcon,
   Speaker3DIcon,
   Star3DIcon,
   Storybook3DIcon,
+  Telescope3DIcon,
 } from './illustrations/StorybookIcons';
 import { WatercolorWashCanvas } from './illustrations/WatercolorFilters';
 import { soundEngine } from '../utils/soundEngine';
@@ -615,13 +618,16 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                         <path d="M6 30 C6 10, 52 10, 52 30 Z" fill="#E87A90" stroke={ink} strokeWidth="2" />
                         <circle cx="20" cy="21" r="3" fill="#FFFDF7" />
                         <circle cx="34" cy="18" r="3.5" fill="#FFFDF7" />
-                        {/* Little Waving Family Alien with Heart */}
+                        {/* Little Waving Family Alien with Custom 3D Heart */}
                         <ellipse cx="56" cy="42" rx="8" ry="10" fill="#8CD6B0" stroke={ink} strokeWidth="1.6" />
                         <circle cx="53.5" cy="40" r="1.8" fill={ink} />
                         <circle cx="58.5" cy="40" r="1.8" fill={ink} />
-                        <text x="56" y="26" textAnchor="middle" fontSize="13">
-                          💚
-                        </text>
+                        <path
+                          d="M56 26 C56 26, 49 20, 49 16 C49 13.5, 51.5 12, 53.5 12 C55 12, 56 13, 56 14 C56 13, 57 12, 58.5 12 C60.5 12, 63 13.5, 63 16 C63 20, 56 26, 56 26 Z"
+                          fill="#7ED9A6"
+                          stroke={ink}
+                          strokeWidth="1.4"
+                        />
                       </svg>
                     </div>
                   </div>
@@ -629,11 +635,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                   {/* Direct Action Button */}
                   {isHomeReached ? (
                     <div className="w-full py-2.5 px-4 soft-3d-pill bg-[#DDF7E8] border-2 border-[#52AD82] flex items-center justify-center gap-3">
-                      <span className="text-2xl animate-bounce">🎉</span>
-                      <span className="text-2xl">🚀</span>
-                      <span className="text-2xl">🏡</span>
-                      <span className="text-2xl">👨‍👩‍👧</span>
-                      <span className="text-2xl animate-bounce">💚</span>
+                      <Star3DIcon className="w-7 h-7 animate-bounce" />
+                      <Rocket3DIcon className="w-7 h-7" />
+                      <HomePlanet3DIcon className="w-8 h-8" />
+                      <Heart3DIcon className="w-7 h-7 animate-bounce" />
                     </div>
                   ) : (
                     <button
@@ -641,11 +646,11 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                       onClick={() => handleLaunchMissionById('room-cleanup')}
                       className="w-full py-2.5 px-5 soft-3d-pill bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[2.5px] border-[#3E3242] text-[#3E2C18] flex items-center justify-center gap-3 shadow-md hover:brightness-105 active:scale-95 transition"
                     >
-                      <span className="text-xl animate-bounce">🧸</span>
+                      <RoomItemIllustration iconId="teddy-bear" className="w-7 h-7 animate-bounce" />
                       <span className="text-base font-black">➜</span>
-                      <span className="text-xl animate-spin">⭐</span>
+                      <Star3DIcon className="w-6 h-6 animate-spin" />
                       <span className="text-base font-black">➜</span>
-                      <span className="text-xl">🪐🏡</span>
+                      <HomePlanet3DIcon className="w-7 h-7" />
                       <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current ml-1">
                         <path d="M7 5.5v13l11-6.5-11-6.5z" />
                       </svg>
@@ -669,7 +674,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                       <DropZoneIllustration category="bookshelf" isHighlighted className="w-10 h-10" />
                     </div>
                     <span className="text-base font-black text-[#C27A32]">➜</span>
-                    <span className="text-xl animate-bounce">⭐⭐</span>
+                    <div className="flex items-center animate-bounce">
+                      <Star3DIcon className="w-6 h-6" />
+                      <Star3DIcon className="w-6 h-6 -ml-1.5" />
+                    </div>
                   </div>
 
                   {/* Big Green Play Button */}
@@ -690,21 +698,28 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 selectedStop === 'base-asteroid') && (
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2 bg-[#F2F6FC] px-3 py-2 rounded-2xl border-2 border-[#B8CEE8] flex-1 justify-center">
-                    <span className="text-2xl">
-                      {selectedStop === 'grocery-milk'
-                        ? '🚪🥛🧀🍎'
-                        : selectedStop === 'breakfast-prep'
-                        ? '🍞🍳🫗🥛'
-                        : '🚀⛽🥺'}
-                    </span>
-                    <span className="text-base font-black text-[#7A6A8C]">➜</span>
-                    <span className="text-xl animate-bounce">
-                      {selectedStop === 'grocery-milk'
-                        ? '🧺🔔⭐'
-                        : selectedStop === 'breakfast-prep'
-                        ? '🍽️⭐'
-                        : '🧸✨'}
-                    </span>
+                    {selectedStop === 'grocery-milk' ? (
+                      <>
+                        <RoomItemIllustration iconId="juice-box" className="w-8 h-8" />
+                        <span className="text-base font-black text-[#7A6A8C]">➜</span>
+                        <Bell3DIcon isRinging className="w-8 h-8" />
+                        <Star3DIcon className="w-6 h-6 animate-bounce" />
+                      </>
+                    ) : selectedStop === 'breakfast-prep' ? (
+                      <>
+                        <Plate3DIcon className="w-8 h-8" />
+                        <span className="text-base font-black text-[#7A6A8C]">➜</span>
+                        <Star3DIcon className="w-6 h-6 animate-bounce" />
+                        <Rocket3DIcon className="w-7 h-7" />
+                      </>
+                    ) : (
+                      <>
+                        <Rocket3DIcon className="w-8 h-8" />
+                        <span className="text-base font-black text-[#7A6A8C]">➜</span>
+                        <RoomItemIllustration iconId="teddy-bear" className="w-8 h-8 animate-bounce" />
+                        <Star3DIcon className="w-6 h-6" />
+                      </>
+                    )}
                   </div>
 
                   <button
@@ -752,9 +767,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 <div className="flex flex-col items-center justify-center gap-3 mt-4">
                   <div className="relative flex items-center justify-center gap-2">
                     <SpaceshipIllustration fuelPercent={10} isCharging={false} className="w-36 h-36" />
-                    <div className="soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-3 py-1.5 flex items-center gap-1 animate-bounce">
-                      <span className="text-xl">⛽</span>
-                      <span className="text-xl">❌</span>
+                    {/* Custom 3D Empty Fuel Gauge Warning Bubble */}
+                    <div className="soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-3 py-1.5 flex items-center gap-1.5 animate-bounce">
+                      <Star3DIcon className="w-6 h-6 opacity-35 grayscale" />
+                      <span className="text-sm font-black text-[#B8324F]">%0</span>
                     </div>
                   </div>
                   <AlienCharacter mood="normal" className="w-28 h-28" />
@@ -785,9 +801,9 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     <path d="M160 90 Q165 95 170 90" stroke={ink} strokeWidth="2" fill="none" />
                   </svg>
                   <div className="soft-3d-pill bg-[#E6FAEE] border-2 border-[#7ED9A6] px-4 py-1.5 flex items-center gap-3">
-                    <span className="text-2xl">🪐🏡</span>
-                    <span className="text-2xl animate-pulse">🔭</span>
-                    <span className="text-2xl animate-bounce">💚</span>
+                    <HomePlanet3DIcon className="w-8 h-8" />
+                    <Telescope3DIcon className="w-8 h-8 animate-pulse" />
+                    <Heart3DIcon className="w-7 h-7 animate-bounce" />
                   </div>
                 </div>
               )}
@@ -800,13 +816,13 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     <span className="text-xl font-black text-[#7C64C2]">➜</span>
                     <DropZoneIllustration category="bookshelf" isHighlighted className="w-16 h-16" />
                     <span className="text-xl font-black text-[#C27A32]">➜</span>
-                    <span className="text-3xl animate-spin">⭐</span>
+                    <Star3DIcon className="w-10 h-10 animate-spin" />
                   </div>
 
                   <div className="flex items-center justify-center gap-3 bg-[#E6FAEE] px-5 py-2.5 rounded-3xl border-2 border-[#7ED9A6]">
                     <SpaceshipIllustration fuelPercent={100} isCharging={true} className="w-24 h-24" />
                     <span className="text-2xl font-black text-[#2A5C45]">➜</span>
-                    <span className="text-4xl animate-bounce">🪐🏡</span>
+                    <HomePlanet3DIcon className="w-14 h-14 animate-bounce" />
                   </div>
                 </div>
               )}
@@ -818,13 +834,15 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 type="button"
                 onClick={() => handleChangeStoryStep(Math.max(0, storyStep - 1))}
                 disabled={storyStep === 0}
-                className={`w-14 h-14 soft-3d-pill border-2 border-[#3E3242] flex items-center justify-center text-2xl font-black transition ${
+                className={`w-14 h-14 soft-3d-pill border-2 border-[#3E3242] flex items-center justify-center transition ${
                   storyStep === 0
                     ? 'bg-[#D9C8B2]/40 text-[#8C7A6B] opacity-40'
                     : 'bg-[#FFF9ED] text-[#3E2C18] active:scale-90'
                 }`}
               >
-                ◀
+                <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current rotate-180">
+                  <path d="M7 5.5v13l11-6.5-11-6.5z" />
+                </svg>
               </button>
 
               {storyStep < 2 ? (
@@ -833,7 +851,9 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                   onClick={() => handleChangeStoryStep(storyStep + 1)}
                   className="flex-1 h-14 soft-3d-pill bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[2.5px] border-[#3E3242] text-[#3E2C18] font-black text-2xl flex items-center justify-center gap-2 shadow-lg active:scale-95 transition"
                 >
-                  <span>▶</span>
+                  <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
+                    <path d="M7 5.5v13l11-6.5-11-6.5z" />
+                  </svg>
                 </button>
               ) : (
                 <button
@@ -843,11 +863,13 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     setActiveTab('map');
                     soundEngine.speakTurkish(STOP_VOICE_LINES['home-planet']);
                   }}
-                  className="flex-1 h-14 soft-3d-pill bg-gradient-to-b from-[#B8F5D0] to-[#52B882] border-[2.5px] border-[#3E3242] text-[#1E4A32] font-black text-2xl flex items-center justify-center gap-2 shadow-lg active:scale-95 transition"
+                  className="flex-1 h-14 soft-3d-pill bg-gradient-to-b from-[#B8F5D0] to-[#52B882] border-[2.5px] border-[#3E3242] text-[#1E4A32] font-black text-2xl flex items-center justify-center gap-2.5 shadow-lg active:scale-95 transition"
                 >
-                  <span>🗺️</span>
-                  <span>🚀</span>
-                  <span>▶</span>
+                  <Map3DIcon className="w-7 h-7" />
+                  <Rocket3DIcon className="w-7 h-7" />
+                  <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
+                    <path d="M7 5.5v13l11-6.5-11-6.5z" />
+                  </svg>
                 </button>
               )}
             </div>

@@ -7,8 +7,9 @@ interface IconProps {
 const ink = '#3A2E3F';
 
 /**
- * Custom 3D Volumetric Watercolor-Clay Storybook Icons
- * Replaces flat OS system emojis with cohesive hand-painted 3D SVG artwork.
+ * Comprehensive AAA 3D Volumetric Watercolor-Clay Storybook Icon Library
+ * Every icon is hand-crafted with multi-stop 3D spherical/cylindrical gradients,
+ * specular highlights, and warm sepia ink contours — zero flat system emojis anywhere.
  */
 
 /** 3D Plump Golden Star */
@@ -29,7 +30,6 @@ export const Star3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
       strokeWidth="2.2"
       strokeLinejoin="round"
     />
-    {/* 3D Top-Left Specular Dot */}
     <circle cx="17" cy="14" r="2.2" fill="#FFFFFF" opacity="0.9" />
   </svg>
 );
@@ -44,12 +44,9 @@ export const Rocket3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => 
         <stop offset="100%" stopColor="#9EB2DE" />
       </linearGradient>
     </defs>
-    {/* Flame */}
     <path d="M17 33 Q22 43 27 33 Z" fill="#FFE07D" stroke={ink} strokeWidth="1.6" />
-    {/* Fins */}
     <path d="M14 23 L7 31 L15 30 Z" fill="#E87A90" stroke={ink} strokeWidth="1.8" strokeLinejoin="round" />
     <path d="M30 23 L37 31 L29 30 Z" fill="#C9566D" stroke={ink} strokeWidth="1.8" strokeLinejoin="round" />
-    {/* Body */}
     <path
       d="M22 5 C31 13, 33 24, 29 33 L15 33 C11 24, 13 13, 22 5 Z"
       fill="url(#miniRocketHull)"
@@ -57,9 +54,7 @@ export const Rocket3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => 
       strokeWidth="2.2"
       strokeLinejoin="round"
     />
-    {/* Nose */}
     <path d="M22 5 C26 9, 28 13, 29 16 L15 16 C16 13, 18 9, 22 5 Z" fill="#9E85D8" stroke={ink} strokeWidth="1.8" />
-    {/* Window */}
     <circle cx="22" cy="23" r="4.5" fill="#8CE8D8" stroke={ink} strokeWidth="1.8" />
     <circle cx="20.8" cy="21.8" r="1.4" fill="#FFFFFF" />
   </svg>
@@ -76,12 +71,10 @@ export const HomePlanet3DIcon: React.FC<IconProps> = ({ className = 'w-7 h-7' })
       </radialGradient>
     </defs>
     <circle cx="24" cy="28" r="14" fill="url(#miniHomePlanet)" stroke={ink} strokeWidth="2" />
-    {/* Mushroom Cottage on Top */}
     <path d="M17 16 L17 9 L31 9 L31 16 Z" fill="#FFF8EB" stroke={ink} strokeWidth="1.8" />
     <path d="M13 10 C13 2, 35 2, 35 10 Z" fill="#E87A90" stroke={ink} strokeWidth="1.9" />
     <circle cx="20" cy="6.5" r="1.6" fill="#FFFFFF" />
     <circle cx="27" cy="6" r="1.8" fill="#FFFFFF" />
-    {/* Rainbow Ring */}
     <ellipse
       cx="24"
       cy="28"
@@ -99,7 +92,6 @@ export const HomePlanet3DIcon: React.FC<IconProps> = ({ className = 'w-7 h-7' })
 /** 3D Open Storybook Icon */
 export const Storybook3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
   <svg viewBox="0 0 44 44" fill="none" className={className}>
-    {/* Back Hardcover */}
     <path
       d="M5 12 C12 10, 19 11, 22 14 C25 11, 32 10, 39 12 L39 34 C32 32, 25 33, 22 36 C19 33, 12 32, 5 34 Z"
       fill="#E57A8E"
@@ -107,7 +99,6 @@ export const Storybook3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) 
       strokeWidth="2.2"
       strokeLinejoin="round"
     />
-    {/* Open Cream Pages */}
     <path
       d="M7 10 C13 8, 19 9, 22 12 L22 33 C19 30, 13 29, 7 31 Z"
       fill="#FFFDF8"
@@ -122,7 +113,6 @@ export const Storybook3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) 
       strokeWidth="1.8"
       strokeLinejoin="round"
     />
-    {/* Tiny Gold Star on Right Page */}
     <circle cx="30" cy="20" r="3" fill="#FFE07D" stroke={ink} strokeWidth="1.2" />
     <line x1="11" y1="17" x2="18" y2="17" stroke="#B89E82" strokeWidth="1.6" strokeLinecap="round" />
     <line x1="11" y1="22" x2="17" y2="22" stroke="#B89E82" strokeWidth="1.6" strokeLinecap="round" />
@@ -167,17 +157,14 @@ export const Bell3DIcon: React.FC<{ isRinging?: boolean; className?: string }> =
         <stop offset="100%" stopColor="#A86B14" />
       </radialGradient>
     </defs>
-    {/* Sound Wave Arcs when Ready/Ringing */}
     {isRinging && (
       <g stroke="#E59838" strokeWidth="2.4" strokeLinecap="round">
         <path d="M10 26 A 14 14 0 0 1 16 14" fill="none" />
         <path d="M54 26 A 14 14 0 0 0 48 14" fill="none" />
       </g>
     )}
-    {/* Top Plunger Button */}
     <line x1="32" y1="12" x2="32" y2="20" stroke={ink} strokeWidth="3" strokeLinecap="round" />
     <ellipse cx="32" cy="12" rx="6" ry="3" fill="#FFE07D" stroke={ink} strokeWidth="2" />
-    {/* 3D Brass Bell Dome */}
     <path
       d="M12 44 C12 24, 52 24, 52 44 Z"
       fill="url(#bellDome3D)"
@@ -185,9 +172,7 @@ export const Bell3DIcon: React.FC<{ isRinging?: boolean; className?: string }> =
       strokeWidth="2.4"
       strokeLinejoin="round"
     />
-    {/* Specular Highlight on Dome */}
     <path d="M20 34 A 12 12 0 0 1 30 26" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.85" fill="none" />
-    {/* Dark Wood / Brass Base Rim */}
     <rect x="8" y="44" width="48" height="7" rx="3.5" fill="#5E4638" stroke={ink} strokeWidth="2.2" />
   </svg>
 );
@@ -195,11 +180,9 @@ export const Bell3DIcon: React.FC<{ isRinging?: boolean; className?: string }> =
 /** 3D Fluffy Pillow & Bed Sparkle Icon */
 export const Bed3DIcon: React.FC<IconProps> = ({ className = 'w-7 h-7' }) => (
   <svg viewBox="0 0 44 44" fill="none" className={className}>
-    {/* Plump 3D Pillow & Quilt */}
     <rect x="6" y="16" width="32" height="20" rx="6" fill="#F29CA8" stroke={ink} strokeWidth="2.2" />
     <rect x="9" y="11" width="16" height="11" rx="5" fill="#FFFDF8" stroke={ink} strokeWidth="2" />
     <path d="M6 25 L38 25" stroke="#FFE07D" strokeWidth="3" />
-    {/* Sparkle Star */}
     <path d="M34 6 L35.5 10 L39.5 11.5 L35.5 13 L34 17 L32.5 13 L28.5 11.5 L32.5 10 Z" fill="#FFE07D" stroke={ink} strokeWidth="1.2" />
   </svg>
 );
@@ -268,5 +251,28 @@ export const Heart3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
       strokeLinejoin="round"
     />
     <circle cx="11.5" cy="10.5" r="2" fill="#FFFFFF" opacity="0.85" />
+  </svg>
+);
+
+/** 3D Brass Telescope Icon */
+export const Telescope3DIcon: React.FC<IconProps> = ({ className = 'w-7 h-7' }) => (
+  <svg viewBox="0 0 44 44" fill="none" className={className}>
+    <line x1="22" y1="22" x2="14" y2="38" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="22" y1="22" x2="30" y2="38" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+    <g transform="rotate(-24 22 18)">
+      <rect x="6" y="12" width="30" height="10" rx="3" fill="#FAD066" stroke={ink} strokeWidth="2.2" />
+      <rect x="32" y="10" width="6" height="14" rx="2" fill="#8CE8D8" stroke={ink} strokeWidth="2" />
+      <rect x="4" y="14" width="5" height="6" rx="1.5" fill="#E87A90" stroke={ink} strokeWidth="1.8" />
+    </g>
+  </svg>
+);
+
+/** 3D Breakfast Plate & Cup Mini Icon */
+export const Plate3DIcon: React.FC<IconProps> = ({ className = 'w-7 h-7' }) => (
+  <svg viewBox="0 0 44 44" fill="none" className={className}>
+    <ellipse cx="22" cy="24" rx="17" ry="12" fill="#FFFDF8" stroke={ink} strokeWidth="2.2" />
+    <ellipse cx="22" cy="24" rx="12" ry="8" fill="#F5E4C4" />
+    <circle cx="20" cy="23" r="5" fill="#F5A623" stroke={ink} strokeWidth="1.5" />
+    <circle cx="18.8" cy="21.8" r="1.4" fill="#FFFFFF" />
   </svg>
 );

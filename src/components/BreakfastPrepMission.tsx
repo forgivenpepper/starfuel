@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MissionConfig } from '../types/game';
 import { AlienCharacter } from './illustrations/SpaceIllustrations';
 import { WatercolorWashCanvas } from './illustrations/WatercolorFilters';
-import { Rocket3DIcon, Star3DIcon } from './illustrations/StorybookIcons';
+import { Plate3DIcon, Rocket3DIcon, Star3DIcon } from './illustrations/StorybookIcons';
 import { ZumiMissionGuide } from './ZumiMissionGuide';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -379,6 +379,21 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
 
           {/* 3. RIGHT 3D WALL: FLOATING OAK SPICE SHELF & HANGING COPPER POTS */}
           <g filter="url(#wc-soft)">
+            {/* 3D Copper Range Hood above Stove on Left-Center */}
+            <polygon
+              points="118,52 152,40 162,92 108,108"
+              fill="#E09468"
+              stroke="#3A2E3F"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <polygon
+              points="106,104 164,88 166,96 104,113"
+              fill="#F5B88C"
+              stroke="#3A2E3F"
+              strokeWidth="1.8"
+            />
+
             <polygon
               points="182,82 356,112 364,106 190,76"
               fill="#F5DEC2"
@@ -396,6 +411,20 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
             <rect x="230" y="64" width="16" height="24" rx="4" fill="#E87A90" stroke="#3A2E3F" strokeWidth="1.6" />
             <polygon points="318,78 334,78 330,98 322,98" fill="#D97E62" stroke="#3A2E3F" strokeWidth="1.5" />
             <circle cx="326" cy="72" r="9" fill="#68B88E" stroke="#3A2E3F" strokeWidth="1.5" />
+
+            {/* Hanging Copper Saucepan under 3D Shelf */}
+            <line x1="278" y1="108" x2="278" y2="128" stroke="#3A2E3F" strokeWidth="2" />
+            <circle cx="278" cy="138" r="11" fill="#E59868" stroke="#3A2E3F" strokeWidth="1.8" />
+            <circle cx="275" cy="135" r="3" fill="#FFFDF8" opacity="0.65" />
+
+            {/* 3D Checkered Red-and-Cream Gingham Linen Placemat on Foreground Counter */}
+            <polygon
+              points="28,358 372,358 392,488 8,488"
+              fill="#FCE4EA"
+              stroke="#E2889C"
+              strokeWidth="2"
+              strokeDasharray="10 6"
+            />
           </g>
 
           {/* 4. VOLUMETRIC MORNING SUNBEAMS */}
@@ -412,18 +441,21 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
             visualBubble={
               !isBreadToasted ? (
                 <div className="flex items-center gap-1.5">
+                  <div className="w-8 h-8">{COUNTER_ITEMS[0].renderSVG()}</div>
+                  <span className="text-sm font-black text-[#C27A32]">➜</span>
                   <Star3DIcon className="w-6 h-6 animate-spin" />
-                  <span className="text-xs font-black text-[#4A3A4E]">1. Ekmek Kızart</span>
                 </div>
               ) : !isEggCooked ? (
                 <div className="flex items-center gap-1.5">
+                  <div className="w-8 h-8">{COUNTER_ITEMS[1].renderSVG()}</div>
+                  <span className="text-sm font-black text-[#C27A32]">➜</span>
                   <Star3DIcon className="w-6 h-6 animate-spin" />
-                  <span className="text-xs font-black text-[#4A3A4E]">2. Yumurta Pişir</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5">
-                  <Star3DIcon className="w-6 h-6" />
-                  <span className="text-xs font-black text-[#4A3A4E]">Tepsiye Diz!</span>
+                  <Plate3DIcon className="w-7 h-7" />
+                  <span className="text-sm font-black text-[#C27A32]">➜</span>
+                  <Star3DIcon className="w-6 h-6 animate-bounce" />
                 </div>
               )
             }
