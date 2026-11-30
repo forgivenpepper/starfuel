@@ -65,13 +65,13 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
         {/* Zumi Character Illustration */}
         <AlienCharacter
           mood={isSpeaking || mood === 'cheering' ? 'cheering' : mood}
-          className="w-18 h-18 sm:w-20 sm:h-20 drop-shadow-[0_8px_10px_rgba(25,18,44,0.45)] relative z-10"
+          className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_6px_8px_rgba(25,18,44,0.45)] relative z-10"
         />
 
         {/* 3D Floating Star Hover-Disk under Zumi's Boots */}
         <svg
           viewBox="0 0 80 22"
-          className="w-16 h-4 -mt-3 relative z-0"
+          className="w-12 h-3.5 -mt-2 relative z-0"
           fill="none"
           filter="url(#wc-soft)"
         >

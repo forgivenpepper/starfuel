@@ -9,6 +9,8 @@ interface FuelBarProps {
   onOpenMap: () => void;
   showHomeButton?: boolean;
   onBackToBase?: () => void;
+  isEditMode?: boolean;
+  onToggleEditMode?: () => void;
 }
 
 /**
@@ -28,6 +30,8 @@ export const FuelBar: React.FC<FuelBarProps> = ({
   onOpenMap,
   showHomeButton = false,
   onBackToBase,
+  isEditMode = false,
+  onToggleEditMode,
 }) => {
   const percentage = Math.min(100, Math.max(0, Math.round((fuel / maxFuel) * 100)));
 
@@ -186,22 +190,40 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         type="button"
         onClick={onToggleMute}
         aria-label={isMuted ? 'Sesi Aç' : 'Sesi Kapat'}
-        className="w-12 h-12 p-2 soft-3d-pill bg-[#FFF9ED] hover:bg-[#FFF2D6] active:scale-90 border-2 border-[#E2C285] flex items-center justify-center text-[#5A465C] shrink-0 transition-transform"
+        className="w-11 h-11 p-2 soft-3d-pill bg-[#FFF9ED] hover:bg-[#FFF2D6] active:scale-90 border-2 border-[#E2C285] flex items-center justify-center text-[#5A465C] shrink-0 transition-transform"
       >
         {isMuted ? (
-          <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#D96B82]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#D96B82]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M11 5L6 9H2v6h4l5 4V5z" />
             <line x1="23" y1="9" x2="17" y2="15" />
             <line x1="17" y1="9" x2="23" y2="15" />
           </svg>
         ) : (
-          <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#D4882A]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#D4882A]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M11 5L6 9H2v6h4l5 4V5z" />
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
           </svg>
         )}
       </button>
+
+      {/* Level Design Studio (Bölüm Tasarla) Toggle Button */}
+      {onToggleEditMode && (
+        <button
+          type="button"
+          onClick={onToggleEditMode}
+          aria-label="Bölüm Tasarım Aracını Aç/Kapat"
+          title="🛠️ Bölüm Tasarım Stüdyosu (Konum ve Boyut Ayarla)"
+          className={`h-11 px-2.5 soft-3d-pill border-2 flex items-center justify-center gap-1 shrink-0 font-black text-xs transition-all ${
+            isEditMode
+              ? 'bg-[#38BDF8] border-[#0F172A] text-[#0F172A] shadow-[0_0_16px_#38BDF8] scale-105'
+              : 'bg-[#1E293B] hover:bg-[#334155] border-[#38BDF8]/80 text-[#38BDF8]'
+          }`}
+        >
+          <span>🛠️</span>
+          <span className="hidden sm:inline">{isEditMode ? 'Editör Açık' : 'Tasarla'}</span>
+        </button>
+      )}
     </header>
   );
 };

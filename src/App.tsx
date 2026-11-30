@@ -6,8 +6,11 @@ import { SpaceBaseScreen } from './components/SpaceBaseScreen';
 import { RoomCleanupMission } from './components/RoomCleanupMission';
 import { GroceryMilkMission } from './components/GroceryMilkMission';
 import { BreakfastPrepMission } from './components/BreakfastPrepMission';
+import { CustomSceneMission } from './components/CustomSceneMission';
 import { PortalTransition } from './components/PortalTransition';
 import { StarJourneyMap } from './components/StarJourneyMap';
+import { LevelDesignStudio } from './components/LevelDesignStudio';
+import { EditableSceneId, sceneLayoutStore } from './utils/sceneLayoutStore';
 import {
   PaperTextureOverlay,
   WatercolorFilters,
@@ -33,6 +36,25 @@ export const App: React.FC = () => {
   const [isMapOpen, setIsMapOpen] = useState<boolean>(false);
   const [mapInitialTab, setMapInitialTab] = useState<'map' | 'story'>('map');
 
+  // Level & Scene Design Studio State
+  const [isEditMode, setIsEditMode] = useState<boolean>(false);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+
+  const activeSceneId: EditableSceneId =
+    currentScreen === 'space-base' ? 'space-base' : activeMission.id;
+
+  const handleSelectSceneInStudio = (sceneId: EditableSceneId) => {
+    setSelectedNodeId(null);
+    if (sceneId === 'space-base') {
+      setCurrentScreen('space-base');
+    } else {
+      const builtInMission = missionDB.missions.find((m) => m.id === sceneId);
+      const targetMission = builtInMission || sceneLayoutStore.toMissionConfig(sceneId);
+      setActiveMission(targetMission);
+      setCurrentScreen('mission-room');
+    }
+  };
+
   const handleToggleMute = () => {
     const next = !isMuted;
     setIsMuted(next);
@@ -46,6 +68,11 @@ export const App: React.FC = () => {
 
   /** Trigger smooth Black Hole vortex pull animation into the selected mission */
   const handleSelectMission = (mission: MissionConfig) => {
+    if (isEditMode) {
+      setActiveMission(mission);
+      setCurrentScreen('mission-room');
+      return;
+    }
     soundEngine.playPortalWarp();
     setActiveMission(mission);
     setPortalTransition({
@@ -61,6 +88,10 @@ export const App: React.FC = () => {
 
   /** Return to Space Base without completing */
   const handleBackToBase = () => {
+    if (isEditMode) {
+      setCurrentScreen('space-base');
+      return;
+    }
     soundEngine.playPortalWarp();
     setPortalTransition({
       active: true,
@@ -120,16 +151,20 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#131527] flex items-center justify-center sm:p-4">
+    <div className="min-h-screen w-full bg-[#131527] flex flex-col lg:flex-row items-center justify-center lg:gap-4 sm:p-4">
       {/* Global SVG Watercolor & Pencil Filters */}
       <WatercolorFilters />
 
       {/* 3D Storybook Diorama Frame */}
-      <main className="relative w-full h-[100dvh] sm:h-[92dvh] sm:max-h-[860px] sm:max-w-[445px] bg-gradient-to-b from-[#1A1833] via-[#222042] to-[#2B264D] sm:rounded-[42px] sm:border-[6px] sm:border-[#FBF5E8]/85 sm:shadow-[0_24px_70px_rgba(8,6,20,0.85)] flex flex-col overflow-hidden">
+      <main
+        className={`relative w-full ${
+          isEditMode ? 'h-[50dvh] lg:h-[92dvh]' : 'h-[100dvh] sm:h-[92dvh]'
+        } sm:max-h-[860px] sm:max-w-[445px] bg-gradient-to-b from-[#1A1833] via-[#222042] to-[#2B264D] sm:rounded-[42px] sm:border-[6px] sm:border-[#FBF5E8]/85 sm:shadow-[0_24px_70px_rgba(8,6,20,0.85)] flex flex-col overflow-hidden transition-all`}
+      >
         {/* Cold-Press Watercolor Paper Grain Overlay */}
         <PaperTextureOverlay />
 
-        {/* Visual Icon-First 3D Star Fuel Bar (with Integrated Home & Star-Map Buttons) */}
+        {/* Visual Icon-First 3D Star Fuel Bar (with Integrated Home, Map & Level Editor Toggle) */}
         <FuelBar
           fuel={fuel}
           maxFuel={missionDB.maxFuel}
@@ -142,9 +177,11 @@ export const App: React.FC = () => {
           }}
           showHomeButton={currentScreen === 'mission-room'}
           onBackToBase={handleBackToBase}
+          isEditMode={isEditMode}
+          onToggleEditMode={() => setIsEditMode((prev) => !prev)}
         />
 
-        {/* Active Screen */}
+        {/* Active Screen: Space Base, 3 Built-in Missions, or Unlimited Custom Scenes (4th, 5th, 6th...) */}
         {currentScreen === 'space-base' ? (
           <SpaceBaseScreen
             alienName={missionDB.alienName}
@@ -158,21 +195,41 @@ export const App: React.FC = () => {
             onSelectMission={handleSelectMission}
             onOpenMap={handleOpenMap}
             onResetGame={handleResetGame}
+            isEditMode={isEditMode}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={(id) => setSelectedNodeId(id)}
           />
-        ) : activeMission.type === 'grocery-milk' ? (
-          <GroceryMilkMission
-            mission={activeMission}
-            onCompleteMission={handleCompleteMission}
-          />
-        ) : activeMission.type === 'breakfast-prep' ? (
-          <BreakfastPrepMission
-            mission={activeMission}
-            onCompleteMission={handleCompleteMission}
-          />
-        ) : (
+        ) : activeMission.id === 'room-cleanup' ? (
           <RoomCleanupMission
             mission={activeMission}
             onCompleteMission={handleCompleteMission}
+            isEditMode={isEditMode}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={(id) => setSelectedNodeId(id)}
+          />
+        ) : activeMission.id === 'grocery-milk' ? (
+          <GroceryMilkMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+            isEditMode={isEditMode}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={(id) => setSelectedNodeId(id)}
+          />
+        ) : activeMission.id === 'breakfast-prep' ? (
+          <BreakfastPrepMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+            isEditMode={isEditMode}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={(id) => setSelectedNodeId(id)}
+          />
+        ) : (
+          <CustomSceneMission
+            sceneId={activeMission.id}
+            onCompleteMission={handleCompleteMission}
+            isEditMode={isEditMode}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={(id) => setSelectedNodeId(id)}
           />
         )}
 
@@ -194,6 +251,17 @@ export const App: React.FC = () => {
           <PortalTransition direction={portalTransition.direction} />
         )}
       </main>
+
+      {/* LEVEL & SCENE DESIGN STUDIO PANEL (Shown when "🛠️ Tasarla" is toggled ON) */}
+      {isEditMode && (
+        <LevelDesignStudio
+          activeSceneId={activeSceneId}
+          selectedNodeId={selectedNodeId}
+          onSelectScene={handleSelectSceneInStudio}
+          onSelectNode={setSelectedNodeId}
+          onCloseStudio={() => setIsEditMode(false)}
+        />
+      )}
     </div>
   );
 };

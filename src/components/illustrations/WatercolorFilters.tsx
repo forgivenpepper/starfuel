@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Advanced Professional Watercolor SVG Filter Bank:
- * Simulates real cold-press cotton watercolor paper, wet-on-wet pigment granulation,
- * darkened wet-edge pigment rings (cauliflower/backrun effect), and fountain-pen sepia linework.
+ * Advanced Professional 3D Clay-Watercolor & Specular Volume SVG Filter Bank:
+ * - #clay-3d: True 3D volumetric bevel, inner ambient occlusion, and soft specular lighting (`feSpecularLighting`)
+ *   that turns 2D SVG paths into tactile 3D clay-gouache sculpted toys and furniture!
+ * - #wc-paint: Soft wet-on-wet watercolor pigment bleed and paper granulation
+ * - #wc-soft: Gentle organic brush edge with 3D volume highlight
  */
 export const WatercolorFilters: React.FC = () => {
   return (
@@ -15,8 +17,71 @@ export const WatercolorFilters: React.FC = () => {
     >
       <defs>
         {/*
-          1. Authentic Watercolor Pigment Wash Filter (#wc-paint):
-          Combines organic paper displacement + soft pigment diffusion + subtle wet-edge darkening
+          1. TRUE 3D CLAY-GOUACHE VOLUMETRIC SHADER (#wc-soft)
+          Combines subtle organic watercolor edge with 3D inner specular lighting and soft drop depth
+          so every asset (toys, baskets, bookshelves, groceries, Zumi, spaceship) looks like a 3D sculpted figure!
+        */}
+        <filter id="wc-soft" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+          {/* Subtle organic brush contour */}
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.045"
+            numOctaves="2"
+            seed="11"
+            result="brushNoise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="brushNoise"
+            scale="1.8"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="displaced"
+          />
+
+          {/* Extract alpha and blur it to create a 3D height-map dome for each shape */}
+          <feGaussianBlur in="displaced" stdDeviation="3.2" result="blurAlpha" />
+
+          {/* 3D Top-Left Warm Studio Specular Lighting */}
+          <feSpecularLighting
+            in="blurAlpha"
+            surfaceScale="4.5"
+            specularConstant="0.55"
+            specularExponent="22"
+            lightingColor="#FFFDF5"
+            result="specOut"
+          >
+            <fePointLight x="-80" y="-120" z="180" />
+          </feSpecularLighting>
+
+          {/* Clip 3D Specular Highlight strictly inside the object's alpha mask */}
+          <feComposite in="specOut" in2="displaced" operator="in" result="specClipped" />
+
+          {/* Blend the 3D Specular Highlight softly over the painted object */}
+          <feComposite
+            in="displaced"
+            in2="specClipped"
+            operator="arithmetic"
+            k1="0"
+            k2="1"
+            k3="0.45"
+            k4="0"
+            result="lit3DObject"
+          />
+
+          {/* Soft 3D Contact Depth Shadow */}
+          <feDropShadow
+            in="lit3DObject"
+            dx="0"
+            dy="3.5"
+            stdDeviation="2.5"
+            floodColor="#2A1B2E"
+            floodOpacity="0.28"
+          />
+        </filter>
+
+        {/*
+          2. Authentic Watercolor Pigment Wash Filter (#wc-paint)
         */}
         <filter id="wc-paint" x="-25%" y="-25%" width="150%" height="150%">
           <feTurbulence
@@ -29,79 +94,16 @@ export const WatercolorFilters: React.FC = () => {
           <feDisplacementMap
             in="SourceGraphic"
             in2="paperNoise"
-            scale="7"
+            scale="6.5"
             xChannelSelector="R"
             yChannelSelector="G"
             result="displaced"
           />
-          <feGaussianBlur in="displaced" stdDeviation="0.6" result="blurred" />
-          {/* Granulation texture modulation */}
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.45"
-            numOctaves="2"
-            seed="5"
-            result="grain"
-          />
-          <feColorMatrix
-            in="grain"
-            type="matrix"
-            values="0 0 0 0 0.96
-                    0 0 0 0 0.94
-                    0 0 0 0 0.90
-                    0 0 0 0.14 0"
-            result="softGrain"
-          />
-          <feComposite in="softGrain" in2="blurred" operator="in" result="maskedGrain" />
-          <feBlend in="blurred" in2="maskedGrain" mode="multiply" />
+          <feGaussianBlur in="displaced" stdDeviation="0.55" result="blurred" />
         </filter>
 
         {/*
-          2. Professional Character & Object Watercolor Filter (#wc-soft):
-          Organic brush edge + pigment paper bite without distorting facial expressions
-        */}
-        <filter id="wc-soft" x="-15%" y="-15%" width="130%" height="130%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.05"
-            numOctaves="3"
-            seed="11"
-            result="brushNoise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="brushNoise"
-            scale="2.4"
-            xChannelSelector="R"
-            yChannelSelector="G"
-            result="organic"
-          />
-          <feGaussianBlur in="organic" stdDeviation="0.2" />
-        </filter>
-
-        {/*
-          3. Fountain Pen & Sepia Colored-Pencil Linework Filter (#wc-pencil):
-          Gives ink contours a natural hand-drawn tremor and variable paper bite
-        */}
-        <filter id="wc-pencil" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence
-            type="turbulence"
-            baseFrequency="0.075"
-            numOctaves="2"
-            seed="8"
-            result="pencilTremor"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="pencilTremor"
-            scale="1.45"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-
-        {/*
-          4. Cold-Press 300gsm Arches Watercolor Paper Surface Texture
+          3. Cold-Press 300gsm Arches Watercolor Paper Surface Texture
         */}
         <filter id="wc-paper-texture" x="0%" y="0%" width="100%" height="100%">
           <feTurbulence
@@ -114,7 +116,7 @@ export const WatercolorFilters: React.FC = () => {
           <feDiffuseLighting
             in="cottonFibers"
             lightingColor="#FFFDF8"
-            surfaceScale="1.45"
+            surfaceScale="1.35"
             result="litPaper"
           >
             <feDistantLight azimuth="42" elevation="60" />
@@ -131,7 +133,7 @@ export const WatercolorFilters: React.FC = () => {
 export const PaperTextureOverlay: React.FC = () => {
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-30 overflow-hidden opacity-[0.13] mix-blend-overlay"
+      className="pointer-events-none absolute inset-0 z-30 overflow-hidden opacity-[0.10] mix-blend-overlay"
       aria-hidden="true"
     >
       <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +150,6 @@ interface WatercolorWashCanvasProps {
 
 /**
  * Procedural HTML5 Canvas Watercolor Wet-on-Wet Wash & Splatter Renderer
- * Paints multi-layered organic polygon pigment blooms (simulating Tyler Hobbs' wet watercolor bloom algorithm)
- * directly onto an HTML5 Canvas for authentic hand-painted depth.
  */
 export const WatercolorWashCanvas: React.FC<WatercolorWashCanvasProps> = ({
   variant,
@@ -170,14 +170,12 @@ export const WatercolorWashCanvas: React.FC<WatercolorWashCanvasProps> = ({
 
     ctx.clearRect(0, 0, width, height);
 
-    // Deterministic pseudo-random generator so paintings are stable across renders
     let seed = variant === 'space-night' ? 1337 : 4242;
     const rand = () => {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     };
 
-    // Helper to draw an organic wet watercolor blotch with wet-edge ring
     const drawWetBlotch = (
       cx: number,
       cy: number,
@@ -204,7 +202,6 @@ export const WatercolorWashCanvas: React.FC<WatercolorWashCanvasProps> = ({
         ctx.fillStyle = color;
         ctx.fill();
 
-        // Subtle wet-edge pigment ring on outer layer
         if (l === layers - 1) {
           ctx.strokeStyle = edgeColor;
           ctx.lineWidth = 1.6;
@@ -215,14 +212,12 @@ export const WatercolorWashCanvas: React.FC<WatercolorWashCanvasProps> = ({
     };
 
     if (variant === 'space-night') {
-      // Deep Prussian Blue, Ultramarine Violet, Rose Madder & Raw Sienna night sky washes
       drawWetBlotch(95, 110, 175, 130, 'rgba(88, 66, 138, 0.14)', 'rgba(130, 102, 188, 0.12)', 6);
       drawWetBlotch(340, 190, 180, 145, 'rgba(48, 86, 128, 0.15)', 'rgba(88, 138, 182, 0.12)', 6);
       drawWetBlotch(210, 310, 195, 150, 'rgba(128, 76, 122, 0.11)', 'rgba(182, 118, 165, 0.10)', 5);
       drawWetBlotch(120, 490, 185, 135, 'rgba(56, 98, 118, 0.13)', 'rgba(98, 156, 172, 0.11)', 5);
       drawWetBlotch(320, 520, 170, 130, 'rgba(138, 92, 118, 0.12)', 'rgba(202, 142, 165, 0.10)', 5);
 
-      // Fine White & Gold Gouache Toothbrush Splatters (Starfield Dust)
       for (let i = 0; i < 65; i++) {
         const sx = rand() * width;
         const sy = rand() * (height - 110);
@@ -236,13 +231,11 @@ export const WatercolorWashCanvas: React.FC<WatercolorWashCanvasProps> = ({
         ctx.fill();
       }
     } else {
-      // Warm Nursery Room Washes: Yellow Ochre, Rose Madder, Lavender & Sage washes
       drawWetBlotch(110, 75, 145, 70, 'rgba(246, 212, 168, 0.16)', 'rgba(226, 178, 128, 0.14)', 5);
       drawWetBlotch(310, 80, 140, 65, 'rgba(228, 192, 218, 0.15)', 'rgba(198, 156, 188, 0.13)', 5);
       drawWetBlotch(220, 290, 190, 95, 'rgba(218, 172, 132, 0.13)', 'rgba(188, 138, 96, 0.12)', 5);
       drawWetBlotch(140, 420, 160, 80, 'rgba(236, 186, 192, 0.12)', 'rgba(208, 148, 158, 0.11)', 4);
 
-      // Subtle watercolor pigment speckles on paper
       for (let i = 0; i < 35; i++) {
         const sx = rand() * width;
         const sy = rand() * height;

@@ -513,41 +513,13 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                   </g>
 
                   <g filter="url(#wc-soft)">
-                    <circle cx="0" cy="0" r="45" fill="url(#homePlanet3D)" stroke={ink} strokeWidth="2.6" />
-                    <path d="M-36 13 Q-10 4 12 17 Q28 26 40 11" stroke="#8CE8D8" strokeWidth="5.5" strokeLinecap="round" opacity="0.68" fill="none" />
-
-                    {/* Zumi's 3D Spotted Mushroom Cottage */}
-                    <g transform="translate(0, -32)">
-                      <path d="M13 -15 L17 -26 L24 -24 L20 -13 Z" fill="#E59866" stroke={ink} strokeWidth="1.5" />
-                      <circle cx="22" cy="-31" r="3" fill="#FFFDF7" opacity="0.85" />
-                      <circle cx="27" cy="-37" r="4" fill="#FFFDF7" opacity="0.7" />
-
-                      <path d="M-19 11 L-17 -6 L17 -6 L19 11 C9 14, -9 14, -19 11 Z" fill="#FFF8EB" stroke={ink} strokeWidth="2" />
-                      <path d="M-5.5 12 L-5.5 1 C-5.5 -3, 5.5 -3, 5.5 1 L5.5 12 Z" fill="#D4884A" stroke={ink} strokeWidth="1.5" />
-                      <circle cx="-11" cy="4" r="3.2" fill="#FFE28A" stroke={ink} strokeWidth="1.3" />
-                      <circle cx="11" cy="4" r="3.2" fill="#FFE28A" stroke={ink} strokeWidth="1.3" />
-
-                      <path d="M-24 -4 C-24 -22, 24 -22, 24 -4 C11 -1, -11 -1, -24 -4 Z" fill="#E87A90" stroke={ink} strokeWidth="2.1" />
-                      <circle cx="-10" cy="-11" r="3.2" fill="#FFFDF7" opacity="0.9" />
-                      <circle cx="4" cy="-14" r="3.8" fill="#FFFDF7" opacity="0.9" />
-                      <circle cx="14" cy="-9" r="2.8" fill="#FFFDF7" opacity="0.9" />
-                    </g>
-
-                    {/* Zumi's Family Waving with Telescope Outside Cottage */}
-                    <g transform="translate(26, -13)">
-                      <line x1="0" y1="-9" x2="0" y2="-15" stroke="#6EB897" strokeWidth="2" />
-                      <circle cx="0" cy="-16" r="2.2" fill="#FFE07D" />
-                      <ellipse cx="0" cy="0" rx="7.5" ry="9.5" fill="#9EDBB8" stroke={ink} strokeWidth="1.5" />
-                      <circle cx="-2.8" cy="-2" r="1.8" fill={ink} />
-                      <circle cx="2.8" cy="-2" r="1.8" fill={ink} />
-                    </g>
-                    <g transform="translate(-26, -11)">
-                      <line x1="0" y1="-8" x2="0" y2="-13" stroke="#6EB897" strokeWidth="1.8" />
-                      <circle cx="0" cy="-14" r="2" fill="#F29CA8" />
-                      <ellipse cx="0" cy="0" rx="6.5" ry="8" fill="#B8F2D0" stroke={ink} strokeWidth="1.5" />
-                      <circle cx="-2.2" cy="-1.5" r="1.6" fill={ink} />
-                      <circle cx="2.2" cy="-1.5" r="1.6" fill={ink} />
-                    </g>
+                    <image
+                      href="/assets/sprites/zumi-home-planet.png"
+                      x="-64"
+                      y="-54"
+                      width="128"
+                      height="108"
+                    />
                   </g>
 
                   {/* Front Half of 3D Rainbow Crystal Ring */}
@@ -557,15 +529,19 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                   </g>
                 </g>
 
-                {/* TRAVELLING 3D PIRILTI-7 SPACESHIP ALONG THE PATH */}
+                {/* TRAVELLING STORYBOOK PIRILTI-7 SPACESHIP ALONG THE PATH */}
                 <g
                   transform={`translate(${shipPos.x}, ${shipPos.y}) rotate(${shipPos.angle})`}
                   className="transition-all duration-1000 ease-out"
                 >
                   <circle cx="0" cy="0" r="30" fill="#FFE07D" fillOpacity="0.35" className="animate-pulse" />
-                  <g transform="translate(-30, -32) scale(0.26)">
-                    <SpaceshipIllustration fuelPercent={targetPercent} isCharging={true} />
-                  </g>
+                  <image
+                    href="/assets/sprites/pirilti-spaceship.png"
+                    x="-34"
+                    y="-36"
+                    width="68"
+                    height="68"
+                  />
                 </g>
               </svg>
             </div>
