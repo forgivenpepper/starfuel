@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
 import { MissionConfig } from '../types/game';
+import { GalaxyId } from '../data/galaxies';
+import {
+  EXTRA_GALAXY_LEVEL_DEFINITIONS,
+  EXTRA_GALAXY_LEVEL_LAYOUTS,
+} from '../data/galaxyLevels';
+import {
+  loadAllAudiosFromIdb,
+  removeAudioFromIdb,
+  saveAudioToIdb,
+} from './geminiTts';
 
 export type EditableSceneId = string;
 
@@ -17,6 +27,10 @@ export interface StoryBookPage {
   title: string;
   text: string;
   illustration: string;
+  /** Optional user-recorded voice or uploaded MP3/WAV audio data URL */
+  audioUrl?: string;
+  /** Optional soft sound effect played when turning onto this page */
+  sfxOnOpen?: NodeSoundEffect;
 }
 
 export interface RoomStoryBookConfig {
@@ -71,6 +85,8 @@ export interface SceneNodeConfig {
   isCustomProp?: boolean;
   /** For custom scenes (or added items): whether this prop is an interactive task item */
   isInteractiveTask?: boolean;
+  /** Optional decoy/healthy-choice flag: tapping gives gentle feedback without completing the stage */
+  isDecoy?: boolean;
   /** Optional voice line spoken by Zumi when tapped/collected */
   voiceHint?: string;
 }
@@ -104,6 +120,10 @@ export interface SceneAtmosphereConfig {
 
 export interface CustomSceneDefinition {
   id: string;
+  /** Which Galaxy this level belongs to (e.g., 'ev-isleri', 'el-lezzeti', 'carsi-saglik', 'masal-gece') */
+  galaxyId?: GalaxyId;
+  /** Ordering inside its Galaxy (1, 2, 3...) */
+  levelOrder?: number;
   title: string;
   subtitle: string;
   backgroundUrl: string;
@@ -298,28 +318,40 @@ export const DEFAULT_SCENE_DEFINITIONS: Record<string, CustomSceneDefinition> = 
         {
           id: 'p1',
           title: '1. Sayfa: Küçük Kaşif Zumi',
-          text: 'Bir varmış bir yokmuş, yıldızların arasında Pırıltı-7 adlı bakır gemisiyle gezen sevimli uzaylı Zumi varmış.',
+          text: 'Bir varmış, bir yokmuş... Pırıl pırıl yıldızların arasında, Pırıltı-7 adlı bakır gemisiyle dolaşan neşeli bir uzaylı yaşarmış! Adı Zumi’ymiş.',
           illustration: '/assets/sprites/zumi-normal.png',
+          sfxOnOpen: 'sparkle',
         },
         {
           id: 'p2',
-          title: '2. Sayfa: Biten Yıldız Yakıtı',
-          text: 'Bir gün Pırıltı-7’nin yıldız yakıtı azalmış ve Zumi parlayan kristallerle dolu mor bir asteroide inmiş.',
+          title: '2. Sayfa: Mor Asteroide İniş',
+          text: 'Bir akşam gemisinin ışıkları yavaşça sönmüş. “Eyvah! Yıldız yakıtım azaldı!” demiş Zumi ve mor kristallerle parlayan yumuşacık bir asteroide konmuş.',
           illustration: '/assets/sprites/pirilti-spaceship.png',
+          sfxOnOpen: 'bounce',
         },
         {
           id: 'p3',
-          title: '3. Sayfa: İyilikten Doğan Yakıt',
-          text: 'Çocuklar odalarını topladıkça, sağlıklı beslendikçe parlayan iyilik yıldızları Pırıltı-7’ye yakıt olmuş ve Zumi evine uçmuş!',
+          title: '3. Sayfa: Uzaktaki Mantar Ev',
+          text: 'Çok uzaklarda, yemyeşil Zumi-Yuvası gezegeninde annesi ve babası teleskopla gökyüzüne bakıyormuş. “Acaba Zumi ne zaman gelecek?” diye fısıldamışlar.',
           illustration: '/assets/sprites/zumi-home-planet.png',
+          sfxOnOpen: 'sparkle',
+        },
+        {
+          id: 'p4',
+          title: '4. Sayfa: İyilikten Doğan Yakıt',
+          text: 'Sen odanı topladıkça ve güzel alışkanlıklar kazandıkça altın yıldızlar gökyüzüne yükselmiş! Pırıltı-7 yeniden parlamış ve Zumi ailesine kavuşmuş!',
+          illustration: '/assets/sprites/zumi-cheering.png',
+          sfxOnOpen: 'bell',
         },
       ],
     },
   },
   'room-cleanup': {
     id: 'room-cleanup',
-    title: '1. Oda: Çocuk Odası',
-    subtitle: 'Odamızı Toplayalım',
+    galaxyId: 'ev-isleri',
+    levelOrder: 1,
+    title: 'Çocuk Odasını Topla',
+    subtitle: 'Odamızı Pırıl Pırıl Yapalım',
     backgroundUrl: '/assets/bedroom-3d.jpg',
     fuelReward: 40,
     isBuiltIn: true,
@@ -347,27 +379,39 @@ export const DEFAULT_SCENE_DEFINITIONS: Record<string, CustomSceneDefinition> = 
         {
           id: 'p1',
           title: '1. Sayfa: Dağınık Odanın Sırrı',
-          text: 'Bir sabah peluş ayıcık Pofuduk, yerdeki oyuncakların ve kıyafetlerin arasında yolunu kaybetmiş.',
+          text: 'Bir varmış, bir yokmuş... Güneşli bir sabah kırmızı kurdeleli peluş ayıcık Pofuduk, halının üzerindeki çorapların arasında yolunu kaybetmiş! “Kimse beni duyuyor mu?” diye seslenmiş.',
           illustration: '/assets/sprites/teddy-bear.png',
+          sfxOnOpen: 'pickup',
         },
         {
           id: 'p2',
           title: '2. Sayfa: Her Eşyanın Bir Yuvası Var',
-          text: 'Çoraplar hasır çamaşır sepetine, masal kitapları ve roket ahşap kitaplığa yerleşince oda neşeyle parlamış.',
+          text: 'Zumi gülümseyerek gelmiş: “Hiç üzülme Pofuduk! Çizgili çorap hasır sepete, oyuncak roket ve kitaplar ahşap kitaplığa yerleşince her yer pırıl pırıl olur!” demiş.',
           illustration: '/assets/sprites/bookshelf.png',
+          sfxOnOpen: 'sparkle',
         },
         {
           id: 'p3',
-          title: '3. Sayfa: Mırıldayan Tekir Kedi',
-          text: 'Yatak toplanıp mantar gece lambası yanınca, pencere önündeki tekir kedi mutlulukla mırıldanarak uykuya dalmış.',
+          title: '3. Sayfa: Puf Puf Bulut Yastık',
+          text: 'Renkli yorgan özenle katlanmış, bulut yastık puf puf kabartılmış. Oda öyle ferahlamış ki yıldız tozları neşeyle dans etmiş!',
+          illustration: '/assets/sprites/pillow-blanket.png',
+          sfxOnOpen: 'sparkle',
+        },
+        {
+          id: 'p4',
+          title: '4. Sayfa: Mırıldayan Tekir Kedi',
+          text: 'Mantar gece lambası sıcacık yanınca pencere kenarındaki turuncu tekir kedi gözlerini kısmış. “Mırrr... Artık en güzel rüyaları görebiliriz!” diyerek uykuya dalmış.',
           illustration: '/assets/sprites/ginger-cat.png',
+          sfxOnOpen: 'meow',
         },
       ],
     },
   },
   'grocery-milk': {
     id: 'grocery-milk',
-    title: '2. Market: Süt & Manav',
+    galaxyId: 'carsi-saglik',
+    levelOrder: 1,
+    title: 'Mahalle Marketinden Süt Al',
     subtitle: 'Sağlıklı Alışveriş',
     backgroundUrl: '/assets/market-3d.jpg',
     fuelReward: 30,
@@ -396,27 +440,39 @@ export const DEFAULT_SCENE_DEFINITIONS: Record<string, CustomSceneDefinition> = 
         {
           id: 'p1',
           title: '1. Sayfa: Sabah Çiyi ve Taze Süt',
-          text: 'Yeşil tepelerin ardındaki çiftlikten gelen taze sütler, sabah erkenden mahalle marketinin serin dolabına dizilirmiş.',
+          text: 'Bir varmış, bir yokmuş... Yeşil tepelerin ardındaki Bulut Çiftliği’nden gelen cam süt şişeleri, sabah erkenden mahalle marketinin serin dolabına dizilirmiş.',
           illustration: '/assets/sprites/milk-1.png',
+          sfxOnOpen: 'sparkle',
         },
         {
           id: 'p2',
-          title: '2. Sayfa: Elma Bahçesi ve Köy Fırını',
-          text: 'Al yanaklı sulu elmalar terazide tartılır, taş fırından çıkan mis kokulu köy ekmeği sepetleri ısıtırmış.',
+          title: '2. Sayfa: Elma Bahçesi ve Terazi',
+          text: 'Kırmızı elmalar parıl parıl gülümserken sarı terazi “Tıkır tıkır!” diye tartım yaparmış. “En taze meyveler ve sıcacık köy ekmeği burada!” dermiş manav amca.',
           illustration: '/assets/sprites/apple.png',
+          sfxOnOpen: 'pickup',
         },
         {
           id: 'p3',
-          title: '3. Sayfa: Güçlü Kemikler, Parlak Yıldızlar',
-          text: 'Sağlıklı beslenen çocukların enerjisi o kadar güçlüymüş ki Zumi’nin roketine otuz yıldız yakıtı kazandırmış!',
+          title: '3. Sayfa: Akıllı Alışveriş Listesi',
+          text: 'Zumi renkli şekerlemelere bakıp gülümsemiş: “Bugün listemizde süt, peynir, elma ve ekmek var! Sağlıklı yiyecekler bizi çok güçlü yapar!” demiş.',
+          illustration: '/assets/sprites/cheese.png',
+          sfxOnOpen: 'drop',
+        },
+        {
+          id: 'p4',
+          title: '4. Sayfa: Çınlayan Altın Zil',
+          text: 'Hasır sepet sağlıklı yiyeceklerle dolunca kasadaki altın zil “Çın çın!” diye çalmış! Zumi’nin roketi otuz yıldız yakıtı daha kazanmış!',
           illustration: '/assets/sprites/shopping-basket.png',
+          sfxOnOpen: 'bell',
         },
       ],
     },
   },
   'breakfast-prep': {
     id: 'breakfast-prep',
-    title: '3. Mutfak: Kahvaltı',
+    galaxyId: 'el-lezzeti',
+    levelOrder: 1,
+    title: 'Güneşli Sabah Kahvaltısı',
     subtitle: 'Güneşli Mutfak',
     backgroundUrl: '/assets/kitchen-3d.jpg',
     fuelReward: 30,
@@ -444,25 +500,36 @@ export const DEFAULT_SCENE_DEFINITIONS: Record<string, CustomSceneDefinition> = 
       pages: [
         {
           id: 'p1',
-          title: '1. Sayfa: Kızarmış Ekmek Kokusu',
-          text: 'Güneş mutfak penceresinden süzülürken nane yeşili ekmek kızartma makinesi “Ting!” diye neşeyle şarkı söylemiş.',
+          title: '1. Sayfa: Kızarmış Ekmek Şarkısı',
+          text: 'Bir varmış, bir yokmuş... Altın güneş ışıkları mutfağa dolarken nane yeşili ekmek kızartma makinesi “Ting!” diye zıplamış! Mis gibi tereyağlı ekmek kokusu her yanı sarmış.',
           illustration: '/assets/sprites/toaster-toast.png',
+          sfxOnOpen: 'sparkle',
         },
         {
           id: 'p2',
-          title: '2. Sayfa: Bahçeden Taze Sebzeler',
-          text: 'Ahşap tahtada dilimlenen kırmızı domatesler, çıtır salatalıklar ve beyaz peynir tabağı sofraya renk katmış.',
-          illustration: '/assets/sprites/tomato-cucumber.png',
+          title: '2. Sayfa: Güneş Gibi Yumurta',
+          text: 'Döküm tavada cızırdayan yumurta tıpkı küçük bir sabah güneşine benziyormuş. Zumi neşeyle alkışlamış: “Harika kokuyor!” demiş.',
+          illustration: '/assets/sprites/skillet-egg.png',
+          sfxOnOpen: 'pickup',
         },
         {
           id: 'p3',
-          title: '3. Sayfa: Paylaşılan En Güzel Sofra',
-          text: 'Çiçekli sürahiden bardaklara süt dolunca Zumi ve arkadaşları güne enerji dolu başlamışlar!',
+          title: '3. Sayfa: Bahçeden Renkli Dilimler',
+          text: 'Ahşap tahtada kırmızı domatesler, çıtır yeşil salatalıklar ve beyaz peynir tabağı maydanoz yapraklarıyla süslenmiş. Sofra adeta bir gökkuşağına dönüşmüş!',
+          illustration: '/assets/sprites/tomato-cucumber.png',
+          sfxOnOpen: 'drop',
+        },
+        {
+          id: 'p4',
+          title: '4. Sayfa: En Neşeli Kahvaltı',
+          text: 'Mavi çiçekli sürahiden taze sütler bardaklara dolmuş. “Afiyet olsun!” demiş Zumi. Güne sağlıklı kahvaltıyla başlayan çocuklar tüm gün yıldız gibi parlamış!',
           illustration: '/assets/sprites/milk-pitcher.png',
+          sfxOnOpen: 'bell',
         },
       ],
     },
   },
+  ...EXTRA_GALAXY_LEVEL_DEFINITIONS,
 };
 
 export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
@@ -477,33 +544,43 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       rotation: -6,
       zIndex: 25,
     },
-    'portal-room': {
-      id: 'portal-room',
-      label: '1. Portal: Çocuk Odası',
+    'portal-galaxy-ev-isleri': {
+      id: 'portal-galaxy-ev-isleri',
+      label: '🧹 Galaksi: Ev İşleri',
       sprite: '/assets/sprites/teddy-bear.png',
-      x: 50,
-      y: 31,
-      size: 108,
+      x: 28,
+      y: 26,
+      size: 96,
       rotation: 0,
       zIndex: 20,
     },
-    'portal-market': {
-      id: 'portal-market',
-      label: '2. Portal: Market',
+    'portal-galaxy-el-lezzeti': {
+      id: 'portal-galaxy-el-lezzeti',
+      label: '🍳 Galaksi: El Lezzeti',
+      sprite: '/assets/sprites/skillet-egg.png',
+      x: 72,
+      y: 26,
+      size: 96,
+      rotation: 0,
+      zIndex: 20,
+    },
+    'portal-galaxy-carsi-saglik': {
+      id: 'portal-galaxy-carsi-saglik',
+      label: '🛒 Galaksi: Çarşı & Sağlık',
       sprite: '/assets/sprites/milk-1.png',
-      x: 24,
+      x: 26,
       y: 50,
-      size: 86,
+      size: 92,
       rotation: 0,
       zIndex: 20,
     },
-    'portal-kitchen': {
-      id: 'portal-kitchen',
-      label: '3. Portal: Mutfak',
-      sprite: '/assets/sprites/toaster-toast.png',
-      x: 76,
+    'portal-galaxy-masal-gece': {
+      id: 'portal-galaxy-masal-gece',
+      label: '🌙 Galaksi: Masal & Gece',
+      sprite: '/assets/sprites/mushroom-lamp.png',
+      x: 74,
       y: 50,
-      size: 86,
+      size: 92,
       rotation: 0,
       zIndex: 20,
     },
@@ -512,8 +589,8 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       label: 'Uzaylı Zumi',
       sprite: '/assets/sprites/zumi-normal.png',
       x: 28,
-      y: 82,
-      size: 104,
+      y: 80,
+      size: 126,
       rotation: 0,
       zIndex: 22,
     },
@@ -522,8 +599,8 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       label: 'Pırıltı-7 Uzay Gemisi',
       sprite: '/assets/sprites/pirilti-spaceship.png',
       x: 72,
-      y: 80,
-      size: 120,
+      y: 78,
+      size: 136,
       rotation: 0,
       zIndex: 22,
     },
@@ -934,10 +1011,12 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       zIndex: 25,
     },
   },
+  ...EXTRA_GALAXY_LEVEL_LAYOUTS,
 };
 
 const LAYOUTS_STORAGE_KEY = 'yildiz_yakiti_scene_layouts_v2';
-const DEFINITIONS_STORAGE_KEY = 'yildiz_yakiti_scene_defs_v2';
+const DEFINITIONS_STORAGE_KEY = 'yildiz_yakiti_scene_defs_v3';
+const LEGACY_DEFS_V2_KEY = 'yildiz_yakiti_scene_defs_v2';
 
 interface HistorySnapshot {
   layouts: AllScenesLayoutMap;
@@ -954,6 +1033,44 @@ class SceneLayoutStore {
   constructor() {
     this.definitions = this.loadDefinitionsFromStorage();
     this.layouts = this.loadLayoutsFromStorage();
+    this.hydrateIdbAudios();
+  }
+
+  private hydrateIdbAudios() {
+    if (typeof window === 'undefined') return;
+    loadAllAudiosFromIdb()
+      .then((audioMap) => {
+        const keys = Object.keys(audioMap);
+        if (keys.length === 0) return;
+        let changed = false;
+        const nextDefs = { ...this.definitions };
+        keys.forEach((key) => {
+          const sepIdx = key.indexOf('::');
+          if (sepIdx === -1) return;
+          const sceneId = key.slice(0, sepIdx);
+          const pageId = key.slice(sepIdx + 2);
+          const def = nextDefs[sceneId];
+          if (!def?.storyBook?.pages) return;
+          const nextPages = def.storyBook.pages.map((p) => {
+            if (p.id === pageId && (!p.audioUrl || p.audioUrl === '__idb__')) {
+              changed = true;
+              return { ...p, audioUrl: audioMap[key] };
+            }
+            return p;
+          });
+          if (changed) {
+            nextDefs[sceneId] = {
+              ...def,
+              storyBook: { ...def.storyBook, pages: nextPages },
+            };
+          }
+        });
+        if (changed) {
+          this.definitions = nextDefs;
+          this.listeners.forEach((fn) => fn());
+        }
+      })
+      .catch(() => {});
   }
 
   private cloneDefaultLayouts(): AllScenesLayoutMap {
@@ -1013,15 +1130,40 @@ class SceneLayoutStore {
     if (typeof window === 'undefined') return base;
     try {
       const raw = window.localStorage.getItem(DEFINITIONS_STORAGE_KEY);
-      if (!raw) return base;
+      if (!raw) {
+        // One-time migration from v2: preserve user-created custom scenes & custom backgrounds,
+        // while upgrading built-in rooms to the new 4-page Gemini TTS storybooks!
+        const legacyRaw = window.localStorage.getItem(LEGACY_DEFS_V2_KEY);
+        if (legacyRaw) {
+          const legacyParsed = JSON.parse(legacyRaw) as Record<string, CustomSceneDefinition>;
+          Object.keys(legacyParsed).forEach((sceneId) => {
+            if (!base[sceneId]) {
+              base[sceneId] = legacyParsed[sceneId];
+            } else if (legacyParsed[sceneId]?.backgroundUrl) {
+              base[sceneId] = {
+                ...base[sceneId],
+                backgroundUrl: legacyParsed[sceneId].backgroundUrl,
+                atmosphere: {
+                  ...DEFAULT_ATMOSPHERE,
+                  ...(legacyParsed[sceneId].atmosphere || {}),
+                },
+              };
+            }
+          });
+        }
+        return base;
+      }
       const parsed = JSON.parse(raw) as Record<string, CustomSceneDefinition>;
       Object.keys(parsed).forEach((sceneId) => {
+        const defaultDef = base[sceneId];
         base[sceneId] = {
-          ...(base[sceneId] || {}),
+          ...(defaultDef || {}),
           ...parsed[sceneId],
+          galaxyId: parsed[sceneId]?.galaxyId || defaultDef?.galaxyId,
+          levelOrder: parsed[sceneId]?.levelOrder ?? defaultDef?.levelOrder,
           atmosphere: {
             ...DEFAULT_ATMOSPHERE,
-            ...(base[sceneId]?.atmosphere || {}),
+            ...(defaultDef?.atmosphere || {}),
             ...(parsed[sceneId]?.atmosphere || {}),
           },
         };
@@ -1045,6 +1187,12 @@ class SceneLayoutStore {
           ...parsed[sceneId],
         };
       });
+      // Remove legacy 3-portal nodes from space-base now replaced by the 4 Galaxy Portals
+      if (base['space-base']) {
+        delete base['space-base']['portal-room'];
+        delete base['space-base']['portal-market'];
+        delete base['space-base']['portal-kitchen'];
+      }
       return base;
     } catch {
       return base;
@@ -1055,7 +1203,31 @@ class SceneLayoutStore {
     if (typeof window === 'undefined') return;
     try {
       window.localStorage.setItem(LAYOUTS_STORAGE_KEY, JSON.stringify(this.layouts));
-      window.localStorage.setItem(DEFINITIONS_STORAGE_KEY, JSON.stringify(this.definitions));
+
+      // Offload large data:audio/... URLs to IndexedDB so localStorage never hits 5MB quota
+      const lightDefs: Record<string, CustomSceneDefinition> = {};
+      Object.entries(this.definitions).forEach(([sceneId, def]) => {
+        const lightPages = (def.storyBook?.pages || []).map((p) => {
+          const idbKey = `${sceneId}::${p.id}`;
+          if (p.audioUrl && p.audioUrl.startsWith('data:audio/')) {
+            saveAudioToIdb(idbKey, p.audioUrl);
+            return { ...p, audioUrl: '__idb__' };
+          }
+          if (!p.audioUrl) {
+            removeAudioFromIdb(idbKey);
+          }
+          return p;
+        });
+        lightDefs[sceneId] = {
+          ...def,
+          storyBook: {
+            ...def.storyBook,
+            pages: lightPages,
+          },
+        };
+      });
+
+      window.localStorage.setItem(DEFINITIONS_STORAGE_KEY, JSON.stringify(lightDefs));
     } catch {
       // ignore storage quota errors
     }
@@ -1075,6 +1247,16 @@ class SceneLayoutStore {
 
   public getAllSceneDefinitions(): CustomSceneDefinition[] {
     return Object.values(this.definitions);
+  }
+
+  public getScenesForGalaxy(galaxyId: GalaxyId): CustomSceneDefinition[] {
+    return Object.values(this.definitions)
+      .filter((def) => {
+        if (def.id === 'space-base') return false;
+        const assignedGalaxy = def.galaxyId || 'ev-isleri';
+        return assignedGalaxy === galaxyId;
+      })
+      .sort((a, b) => (a.levelOrder ?? 99) - (b.levelOrder ?? 99));
   }
 
   public getSceneDefinition(sceneId: string): CustomSceneDefinition {
@@ -1174,9 +1356,12 @@ class SceneLayoutStore {
     title: string;
     backgroundUrl: string;
     fuelReward: number;
+    galaxyId?: GalaxyId;
     cloneFromSceneId?: string;
   }): string {
     this.pushUndoSnapshot();
+    const targetGalaxy: GalaxyId = params.galaxyId || 'ev-isleri';
+    const existingInGalaxy = this.getScenesForGalaxy(targetGalaxy).length;
     const existingCount = Object.keys(this.definitions).filter((k) => k !== 'space-base').length;
     const newNumber = existingCount + 1;
     const sceneId = `custom-scene-${Date.now().toString().slice(-5)}`;
@@ -1214,7 +1399,9 @@ class SceneLayoutStore {
       const clonedDef: CustomSceneDefinition = {
         ...sourceDef,
         id: sceneId,
-        title: params.title.trim() || `${newNumber}. Oda: ${sourceDef.title} (Kopya)`,
+        galaxyId: params.galaxyId || sourceDef.galaxyId || targetGalaxy,
+        levelOrder: existingInGalaxy + 1,
+        title: params.title.trim() || `${sourceDef.title} (Kopya)`,
         backgroundUrl: params.backgroundUrl || sourceDef.backgroundUrl,
         fuelReward: params.fuelReward || sourceDef.fuelReward,
         isBuiltIn: false,
@@ -1257,7 +1444,9 @@ class SceneLayoutStore {
 
     const newDef: CustomSceneDefinition = {
       id: sceneId,
-      title: params.title.trim() || `${newNumber}. Oda: Yeni Bölüm`,
+      galaxyId: targetGalaxy,
+      levelOrder: existingInGalaxy + 1,
+      title: params.title.trim() || `${existingInGalaxy + 1}. Bölüm: Yeni Görev`,
       subtitle: 'Özel Tasarım Bölümü',
       backgroundUrl: params.backgroundUrl || '/assets/bedroom-3d.jpg',
       fuelReward: params.fuelReward || 30,

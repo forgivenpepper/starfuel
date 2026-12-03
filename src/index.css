@@ -10,28 +10,53 @@
   }
 
   body {
-    font-family: 'Quicksand', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Nunito', 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
     touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-storybook {
+    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   }
 }
 
-/* AAA Boutique 3D Clay-Watercolor Surfaces & Tactile Bevels */
+/* Boutique Storybook Gold Embossed Title */
+.storybook-title-gold {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFE799 52%, #F5B445 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(58, 34, 18, 0.82))
+          drop-shadow(0 8px 18px rgba(255, 210, 100, 0.4));
+}
+
+/* Solid Crisp White Elevated Storybook Surface (Zero Transparency!) */
+.cosmic-glass {
+  background: #FFFFFF;
+  box-shadow:
+    0 12px 26px -6px rgba(14, 10, 36, 0.36),
+    0 3px 8px -2px rgba(14, 10, 36, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(215, 198, 172, 0.28);
+}
+
+/* AAA Boutique 3D Pure White Storybook Surfaces & Tactile Bevels */
 .soft-3d-pill {
   border-radius: 9999px;
   box-shadow:
-    0 10px 24px -4px rgba(18, 12, 38, 0.42),
-    0 4px 8px -2px rgba(18, 12, 38, 0.25),
-    inset 0 2.5px 5px rgba(255, 255, 255, 0.92),
-    inset 0 -3.5px 7px rgba(175, 138, 95, 0.32);
+    0 10px 24px -5px rgba(14, 9, 34, 0.38),
+    0 3px 8px -2px rgba(14, 9, 34, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 6px rgba(196, 168, 130, 0.24);
 }
 
 .soft-3d-card {
-  border-radius: 34px;
+  border-radius: 30px;
   box-shadow:
-    0 20px 44px -10px rgba(15, 10, 35, 0.5),
-    0 6px 14px -3px rgba(15, 10, 35, 0.28),
-    inset 0 3px 6px rgba(255, 255, 255, 0.92),
-    inset 0 -5px 12px rgba(180, 142, 100, 0.28);
+    0 22px 48px -10px rgba(10, 6, 30, 0.48),
+    0 6px 14px -3px rgba(10, 6, 30, 0.24),
+    inset 0 2px 4px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 10px rgba(200, 174, 140, 0.22);
 }
 
 /* Physical 3D Toy Object Drop Shadow on the 3D Room Floor */
@@ -145,4 +170,190 @@
   animation: zumi-blink 4.5s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center center;
+}
+
+/* Cinematic GPU-Accelerated Galaxy Zoom, Float & Starfield Animations */
+@keyframes zero-g-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes shooting-star {
+  0% {
+    transform: translate3d(-40px, -20px, 0) rotate(24deg) scaleX(0.2);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate3d(40px, 18px, 0) rotate(24deg) scaleX(1);
+  }
+  30% {
+    transform: translate3d(180px, 82px, 0) rotate(24deg) scaleX(0.4);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes star-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -38;
+  }
+}
+
+@keyframes galaxy-levels-enter {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.74);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes galaxy-levels-exit {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.76);
+    opacity: 0;
+  }
+}
+
+@keyframes galaxy-card-pop {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.84);
+    opacity: 0;
+  }
+  70% {
+    transform: translate3d(0, -2px, 0) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes galaxy-warp-flash {
+  0% {
+    transform: translate(-50%, -50%) scale(0.18);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4.8);
+    opacity: 0;
+  }
+}
+
+@keyframes galaxy-star-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.32) rotate(0deg);
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.5) rotate(130deg);
+    opacity: 0;
+  }
+}
+
+.animate-zero-g-float {
+  animation: zero-g-float 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shooting-star {
+  animation: shooting-star 6.5s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-star-flow {
+  animation: star-flow 2.4s linear infinite;
+}
+
+.animate-galaxy-levels-enter {
+  animation: galaxy-levels-enter 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-galaxy-levels-exit {
+  animation: galaxy-levels-exit 0.42s cubic-bezier(0.32, 0, 0.25, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-galaxy-card-pop {
+  opacity: 0;
+  animation: galaxy-card-pop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-galaxy-warp-flash {
+  animation: galaxy-warp-flash 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-galaxy-star-ring {
+  animation: galaxy-star-ring 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 3.4s ease-in-out infinite;
+  will-change: transform;
 }

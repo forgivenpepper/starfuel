@@ -408,8 +408,8 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
             }
           />
 
-          {/* 3-STAGE STORYBOOK PROGRESS BAR (Aşama 1: Süt Dolabı ➜ Aşama 2: Manav Tartı ➜ Aşama 3: Kasa) */}
-          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-[#FFF9ED]/92 backdrop-blur-sm border-2 border-[#E2C285] shadow-md flex items-center justify-between gap-1.5">
+          {/* 3-STAGE STORYBOOK PROGRESS BAR (Solid White) */}
+          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-white border-2 border-[#E8C882] shadow-md flex items-center justify-between gap-1.5">
             <div
               className={`flex-1 py-0.5 px-2 rounded-full flex items-center justify-center gap-1 text-[11px] font-black transition-all ${
                 isStage1Done
@@ -496,13 +496,13 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
             top: `${scaleNode.y}%`,
             transform: `translate(-50%, -50%) rotate(${scaleNode.rotation}deg)`,
           }}
-          className={`absolute z-25 soft-3d-pill px-2.5 py-1.5 border-2 flex items-center gap-1 shadow-xl transition cursor-pointer ${
-            isProduceWeighed
-              ? 'bg-[#DDF7E8]/95 border-[#52AD82] scale-95'
-              : currentStage === 2
-              ? 'bg-[#FFF9ED] border-[#E5A232] ring-4 ring-[#FAD47B] animate-bounce'
-              : 'bg-[#FFF9ED]/90 border-[#D9C8B2]'
-          }`}
+            className={`absolute z-25 soft-3d-pill px-2.5 py-1.5 border-2 flex items-center gap-1 shadow-xl transition cursor-pointer ${
+              isProduceWeighed
+                ? 'bg-[#E6FAEE] border-[#52AD82] scale-95'
+                : currentStage === 2
+                ? 'bg-white border-[#E5A232] ring-4 ring-[#FAD47B] animate-gentle-bob'
+                : 'bg-white border-[#E5D3B3]'
+            }`}
           aria-label="Manav Terazisinde Tart"
           title="Manav Terazisi"
         >
@@ -637,7 +637,7 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
               const item = GROCERY_ITEMS.find((i) => i.id === selectedId);
               if (item) attemptCollectItem(item);
             }}
-            className={`flex-1 soft-3d-card bg-gradient-to-b from-[#FFF8E6]/95 to-[#F2D49C]/95 border-[2.5px] px-2.5 py-1.5 flex items-center justify-between gap-2 cursor-pointer transition-all ${
+            className={`flex-1 soft-3d-card bg-white border-[2.5px] px-2.5 py-1.5 flex items-center justify-between gap-2 cursor-pointer transition-all ${
               isBasketHovered
                 ? 'scale-105 -translate-y-1.5 border-[#3E3242] shadow-[0_14px_24px_rgba(245,204,126,0.9)]'
                 : 'border-[#D4A052]'
@@ -689,10 +689,10 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
             onClick={handleRingCheckoutBell}
             className={`w-18 h-18 soft-3d-card border-[2.5px] flex flex-col items-center justify-center gap-0.5 transition-all ${
               isAllListCollected && isBasketScanned
-                ? 'bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[#3E3242] animate-bounce shadow-[0_0_20px_#FAD066]'
+                ? 'bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[#3E3242] animate-gentle-bob shadow-[0_0_20px_#FAD066]'
                 : isAllListCollected
                 ? 'bg-[#FFF4B8] border-[#E5A232] animate-pulse'
-                : 'bg-[#FFF9ED]/95 border-[#D9C8B2]'
+                : 'bg-white border-[#E5D3B3]'
             }`}
             aria-label="Kasa Ziline Bas"
           >
@@ -719,10 +719,10 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
         )}
       </div>
 
-      {/* VICTORY MODAL */}
+      {/* VICTORY MODAL (Solid White) */}
       {showVictoryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18152E]/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xs soft-3d-card bg-[#FFF9ED] border-4 border-[#E5C278] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
+          <div className="w-full max-w-xs soft-3d-card bg-white border-4 border-[#F0C869] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
             <div className="flex items-center justify-center gap-3 mb-1 z-10">
               <GroceryItemSVG id="milk-1" className="w-12 h-12 animate-bounce" />
               <Star3DIcon className="w-12 h-12 animate-pulse" />

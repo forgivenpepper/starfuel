@@ -15,7 +15,18 @@ import {
   useSceneLayout,
 } from '../utils/sceneLayoutStore';
 import { RoomStoryBookletModal } from './RoomStoryBookletModal';
-import { soundEngine } from '../utils/soundEngine';
+import { StoryVoicePreset, soundEngine } from '../utils/soundEngine';
+import { GALAXIES, GalaxyId } from '../data/galaxies';
+import {
+  GEMINI_STYLE_PRESETS,
+  GEMINI_TTS_VOICES,
+  GeminiTtsModel,
+  generateGeminiTtsAudio,
+  loadGeminiApiKey,
+  loadGeminiTtsConfig,
+  saveGeminiApiKey,
+  saveGeminiTtsConfig,
+} from '../utils/geminiTts';
 
 /**
  * Compresses an uploaded image file on an offscreen canvas so custom backgrounds
@@ -581,6 +592,7 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
   } = useSceneLayout(activeSceneId);
 
   const [studioTab, setStudioTab] = useState<StudioSubTab>('objects');
+  const [studioGalaxyFilter, setStudioGalaxyFilter] = useState<GalaxyId | 'all'>('all');
   const [showLibrary, setShowLibrary] = useState<boolean>(false);
   const [showChangeSpritePicker, setShowChangeSpritePicker] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
@@ -590,16 +602,41 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
   const [newSceneTitle, setNewSceneTitle] = useState<string>('');
   const [newSceneBg, setNewSceneBg] = useState<string>('/assets/bedroom-3d.jpg');
   const [newSceneFuel, setNewSceneFuel] = useState<number>(30);
+  const [newSceneGalaxyId, setNewSceneGalaxyId] = useState<GalaxyId>('ev-isleri');
   const [newSceneCloneFrom, setNewSceneCloneFrom] = useState<string>('');
   const [bgUrlInput, setBgUrlInput] = useState<string>('');
   const [previewBookletOpen, setPreviewBookletOpen] = useState<boolean>(false);
   const [pageUploadIdx, setPageUploadIdx] = useState<number>(0);
+  const [pageAudioUploadIdx, setPageAudioUploadIdx] = useState<number>(0);
+  const [recordingPageIdx, setRecordingPageIdx] = useState<number | null>(null);
+  const [studioVoicePreset, setStudioVoicePreset] = useState<StoryVoicePreset>(() =>
+    soundEngine.getVoicePreset()
+  );
+
+  // Gemini TTS API Studio State
+  const [geminiApiKey, setGeminiApiKey] = useState<string>(() => loadGeminiApiKey());
+  const [showApiKey, setShowApiKey] = useState<boolean>(false);
+  const [geminiModel, setGeminiModel] = useState<GeminiTtsModel>(
+    () => loadGeminiTtsConfig().model
+  );
+  const [geminiVoice, setGeminiVoice] = useState<string>(
+    () => loadGeminiTtsConfig().voiceName
+  );
+  const [geminiStylePrompt, setGeminiStylePrompt] = useState<string>(
+    () => loadGeminiTtsConfig().stylePrompt
+  );
+  const [geminiBusyPageIdx, setGeminiBusyPageIdx] = useState<number | null>(null);
+  const [geminiBatchProgress, setGeminiBatchProgress] = useState<string | null>(null);
+  const [geminiError, setGeminiError] = useState<string | null>(null);
 
   const bgFileInputRef = useRef<HTMLInputElement | null>(null);
   const newSceneBgInputRef = useRef<HTMLInputElement | null>(null);
   const customSpriteInputRef = useRef<HTMLInputElement | null>(null);
   const replaceSpriteInputRef = useRef<HTMLInputElement | null>(null);
   const pageImageInputRef = useRef<HTMLInputElement | null>(null);
+  const pageAudioInputRef = useRef<HTMLInputElement | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordedChunksRef = useRef<Blob[]>([]);
 
   const nodeList = Object.values(nodes);
   const selectedNode: SceneNodeConfig | null =
@@ -694,18 +731,83 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
     showToast('Masal Sayfası Görseli Yüklendi ✓');
   };
 
+  const handleUploadStoryPageAudio = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        handleUpdateStoryPage(pageAudioUploadIdx, { audioUrl: reader.result });
+        showToast('Özel Masal Ses Dosyası Yüklendi ✓');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleToggleRecordPageAudio = async (idx: number) => {
+    // Stop active recording
+    if (recordingPageIdx !== null) {
+      try {
+        mediaRecorderRef.current?.stop();
+      } catch {
+        // ignore
+      }
+      setRecordingPageIdx(null);
+      return;
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      showToast('Bu tarayıcıda mikrofon kaydı desteklenmiyor');
+      return;
+    }
+
+    try {
+      soundEngine.stopNarration();
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      recordedChunksRef.current = [];
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) {
+          recordedChunksRef.current.push(ev.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(recordedChunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          if (typeof reader.result === 'string') {
+            handleUpdateStoryPage(idx, { audioUrl: reader.result });
+            showToast(`Sayfa ${idx + 1} Ses Kaydı Kaydedildi ✓`);
+          }
+        };
+        reader.readAsDataURL(blob);
+      };
+
+      recorder.start();
+      setRecordingPageIdx(idx);
+      showToast('🎙️ Kayıt Başladı — Masalı okuyup ⏹ Durdur’a basın!');
+    } catch {
+      showToast('Mikrofon izni verilmedi veya mikrofon bulunamadı');
+    }
+  };
+
   const handleCreateNewScene = () => {
     const createdId = sceneLayoutStore.createCustomScene({
       title: newSceneTitle,
       backgroundUrl: newSceneBg,
       fuelReward: newSceneFuel,
+      galaxyId: newSceneGalaxyId,
       cloneFromSceneId: newSceneCloneFrom || undefined,
     });
     setShowNewSceneModal(false);
     setNewSceneTitle('');
     setNewSceneCloneFrom('');
     onSelectScene(createdId);
-    showToast('Yeni Sahne Kuruldu ve Uzay Üssüne Portalı Eklendi ✓');
+    showToast('Yeni Bölüm Oluşturuldu ve Seçilen Galaksiye Eklendi ✓');
   };
 
   const handleCloneCurrentScene = () => {
@@ -713,6 +815,7 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
       title: `${sceneDef.title} (Kopya)`,
       backgroundUrl: sceneDef.backgroundUrl,
       fuelReward: sceneDef.fuelReward || 30,
+      galaxyId: sceneDef.galaxyId || 'ev-isleri',
       cloneFromSceneId: activeSceneId,
     });
     onSelectScene(createdId);
@@ -764,6 +867,71 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
       ...sceneDef.storyBook,
       pages: nextPages,
     });
+  };
+
+  const handleGeneratePageWithGemini = async (idx: number) => {
+    const page = sceneDef.storyBook.pages[idx];
+    if (!page) return;
+    setGeminiError(null);
+    setGeminiBusyPageIdx(idx);
+    try {
+      const { audioDataUrl } = await generateGeminiTtsAudio({
+        apiKey: geminiApiKey,
+        text: page.text,
+        voiceName: geminiVoice,
+        stylePrompt: geminiStylePrompt,
+        model: geminiModel,
+      });
+      handleUpdateStoryPage(idx, { audioUrl: audioDataUrl });
+      soundEngine.narrateStoryPage(page.text, audioDataUrl);
+      showToast(`✨ Sayfa ${idx + 1} Gemini TTS (${geminiVoice}) ile seslendirildi!`);
+    } catch (err) {
+      setGeminiError(err instanceof Error ? err.message : 'Gemini TTS hatası oluştu.');
+    } finally {
+      setGeminiBusyPageIdx(null);
+    }
+  };
+
+  const handleGenerateAllPagesWithGemini = async () => {
+    const pages = sceneDef.storyBook.pages;
+    if (pages.length === 0) return;
+    setGeminiError(null);
+
+    const updatedPages = [...pages];
+    try {
+      for (let i = 0; i < pages.length; i++) {
+        setGeminiBusyPageIdx(i);
+        setGeminiBatchProgress(`${i + 1} / ${pages.length} sayfa üretiliyor...`);
+        const { audioDataUrl } = await generateGeminiTtsAudio({
+          apiKey: geminiApiKey,
+          text: pages[i].text,
+          voiceName: geminiVoice,
+          stylePrompt: geminiStylePrompt,
+          model: geminiModel,
+        });
+        updatedPages[i] = { ...updatedPages[i], audioUrl: audioDataUrl };
+        updateStoryBook({
+          ...sceneDef.storyBook,
+          pages: [...updatedPages],
+        });
+      }
+      showToast(`🎉 Tüm ${pages.length} sayfa Gemini TTS ile seslendirildi!`);
+      soundEngine.narrateStoryPage(updatedPages[0].text, updatedPages[0].audioUrl);
+    } catch (err) {
+      setGeminiError(err instanceof Error ? err.message : 'Gemini TTS hatası oluştu.');
+    } finally {
+      setGeminiBusyPageIdx(null);
+      setGeminiBatchProgress(null);
+    }
+  };
+
+  const handleDownloadPageAudio = (page: StoryBookPage, idx: number) => {
+    if (!page.audioUrl || page.audioUrl === '__idb__') return;
+    const a = document.createElement('a');
+    a.href = page.audioUrl;
+    const ext = page.audioUrl.includes('audio/wav') ? 'wav' : 'webm';
+    a.download = `${activeSceneId}-sayfa-${idx + 1}.${ext}`;
+    a.click();
   };
 
   return (
@@ -819,30 +987,64 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
         </div>
       </div>
 
-      {/* 1. Dynamic Scrollable Scene Switcher + "➕ Yeni Sahne" + "📑 Klonla" */}
+      {/* 1. Galaxy Filter Bar + Dynamic Scrollable Scene Switcher */}
+      <div className="flex items-center gap-1 px-2 pt-1.5 pb-1 bg-[#0F172A]/90 border-b border-[#1E293B] overflow-x-auto">
+        <button
+          type="button"
+          onClick={() => setStudioGalaxyFilter('all')}
+          className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black transition ${
+            studioGalaxyFilter === 'all'
+              ? 'bg-[#F59E0B] text-[#0F172A]'
+              : 'bg-[#1E293B] text-[#94A3B8] hover:text-white'
+          }`}
+        >
+          🌌 Tümü ({allScenes.length})
+        </button>
+        {GALAXIES.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            onClick={() => setStudioGalaxyFilter(g.id)}
+            className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black transition ${
+              studioGalaxyFilter === g.id
+                ? 'bg-[#38BDF8] text-[#0F172A]'
+                : 'bg-[#1E293B] text-[#94A3B8] hover:text-white'
+            }`}
+          >
+            {g.emoji} {g.shortTitle}
+          </button>
+        ))}
+      </div>
+
       <div className="flex items-center gap-1.5 p-2 bg-[#1E293B]/80 border-b border-[#334155] overflow-x-auto">
-        {allScenes.map((scene) => {
-          const isActive = scene.id === activeSceneId;
-          return (
-            <button
-              key={scene.id}
-              type="button"
-              onClick={() => onSelectScene(scene.id)}
-              className={`shrink-0 py-1.5 px-2.5 rounded-xl flex items-center gap-1.5 text-[11px] font-bold transition ${
-                isActive
-                  ? 'bg-[#38BDF8] text-[#0F172A] shadow-md scale-[1.02]'
-                  : 'bg-[#0F172A]/70 text-[#CBD5E1] hover:bg-[#0F172A]'
-              }`}
-            >
-              <img
-                src={scene.storyBook?.coverIllustration || '/assets/sprites/storybook.png'}
-                alt=""
-                className="w-4 h-4 object-contain"
-              />
-              <span className="max-w-[95px] truncate">{scene.title}</span>
-            </button>
-          );
-        })}
+        {allScenes
+          .filter((scene) => {
+            if (studioGalaxyFilter === 'all') return true;
+            if (scene.id === 'space-base') return true;
+            return (scene.galaxyId || 'ev-isleri') === studioGalaxyFilter;
+          })
+          .map((scene) => {
+            const isActive = scene.id === activeSceneId;
+            return (
+              <button
+                key={scene.id}
+                type="button"
+                onClick={() => onSelectScene(scene.id)}
+                className={`shrink-0 py-1.5 px-2.5 rounded-xl flex items-center gap-1.5 text-[11px] font-bold transition ${
+                  isActive
+                    ? 'bg-[#38BDF8] text-[#0F172A] shadow-md scale-[1.02]'
+                    : 'bg-[#0F172A]/70 text-[#CBD5E1] hover:bg-[#0F172A]'
+                }`}
+              >
+                <img
+                  src={scene.storyBook?.coverIllustration || '/assets/sprites/storybook.png'}
+                  alt=""
+                  className="w-4 h-4 object-contain"
+                />
+                <span className="max-w-[105px] truncate">{scene.title}</span>
+              </button>
+            );
+          })}
 
         <button
           type="button"
@@ -967,6 +1169,23 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
                   className="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-center text-xs font-bold text-[#FDE047]"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="text-[10px] font-bold text-[#CBD5E1] block mb-1">
+                Hangi Galaksinin İçine Eklensin?
+              </label>
+              <select
+                value={newSceneGalaxyId}
+                onChange={(e) => setNewSceneGalaxyId(e.target.value as GalaxyId)}
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs font-bold text-[#FDE68A]"
+              >
+                {GALAXIES.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.emoji} {g.title}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -2113,6 +2332,44 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
               </div>
             </div>
 
+            {activeSceneId !== 'space-base' && (
+              <div className="grid grid-cols-3 gap-2">
+                <div className="col-span-2">
+                  <label className="text-[10px] font-bold text-[#94A3B8] block mb-1">
+                    Bağlı Olduğu Galaksi:
+                  </label>
+                  <select
+                    value={sceneDef.galaxyId || 'ev-isleri'}
+                    onChange={(e) =>
+                      updateSceneDef({ galaxyId: e.target.value as GalaxyId })
+                    }
+                    className="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs font-bold text-[#FDE68A]"
+                  >
+                    {GALAXIES.map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {g.emoji} {g.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-[#94A3B8] block mb-1">
+                    Bölüm Sırası:
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="20"
+                    value={sceneDef.levelOrder ?? 1}
+                    onChange={(e) =>
+                      updateSceneDef({ levelOrder: parseInt(e.target.value, 10) || 1 })
+                    }
+                    className="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs font-bold text-white text-center"
+                  />
+                </div>
+              </div>
+            )}
+
             {/* UI Visibility Toggles inside this Scene */}
             <div className="p-2.5 rounded-xl bg-[#1E293B]/60 border border-[#334155] space-y-1.5">
               <span className="text-[10px] font-bold text-[#94A3B8] block">
@@ -2203,17 +2460,17 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
         )}
 
         {/* ============================================================
-            TAB 4: ROOM FAIRY-TALE BOOKLET AUTHORING STUDIO
+            TAB 4: ROOM FAIRY-TALE BOOKLET AUTHORING & VOICE RECORDING STUDIO
            ============================================================ */}
         {studioTab === 'storybook' && (
           <div className="p-3 rounded-2xl bg-[#0F172A] border border-[#F59E0B]/60 space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-black text-[#FDE68A] uppercase">
-                  📖 Odanın Masal Kitapçığı Stüdyosu
+                  📖 Masal Kitapçığı & Seslendirme Stüdyosu
                 </h3>
                 <p className="text-[10px] text-[#94A3B8]">
-                  Sayfa Sırası, Sesli Test ve Özel Sayfa Çizimi Yükleme
+                  Mikrofonla Ses Kaydet, MP3 Yükle veya Masalcı Tonunu Seç
                 </p>
               </div>
               <button
@@ -2225,6 +2482,7 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
               </button>
             </div>
 
+            {/* Book Title, Subtitle & Leather Cover Theme */}
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-[10px] font-bold text-[#94A3B8] block mb-1">
@@ -2241,17 +2499,204 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
               </div>
               <div>
                 <label className="text-[10px] font-bold text-[#94A3B8] block mb-1">
-                  Alt Başlık:
+                  Kapak Cilt Teması:
                 </label>
-                <input
-                  type="text"
-                  value={sceneDef.storyBook.subtitle}
+                <select
+                  value={sceneDef.storyBook.themeColor || 'crimson-gold'}
                   onChange={(e) =>
-                    updateStoryBook({ ...sceneDef.storyBook, subtitle: e.target.value })
+                    updateStoryBook({
+                      ...sceneDef.storyBook,
+                      themeColor: e.target.value as
+                        | 'crimson-gold'
+                        | 'emerald-forest'
+                        | 'royal-night'
+                        | 'honey-amber',
+                    })
                   }
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs text-white"
+                  className="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs text-white"
+                >
+                  <option value="crimson-gold">📕 Bordo & Altın</option>
+                  <option value="emerald-forest">📗 Zümrüt Orman</option>
+                  <option value="royal-night">📘 Gece Yıldızı</option>
+                  <option value="honey-amber">📙 Bal Kehribar</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Expressive Storyteller Voice Tone Preset Selector */}
+            <div className="p-2 rounded-xl bg-[#1E293B]/80 border border-[#334155] flex items-center justify-between gap-2">
+              <span className="text-[10px] font-bold text-[#CBD5E1]">Anlatıcı Tonu:</span>
+              <div className="flex items-center gap-1">
+                {(
+                  [
+                    { id: 'masalci', label: '✨ Masalcı' },
+                    { id: 'zumi', label: '👽 Zumi' },
+                    { id: 'ninni', label: '🌙 Ninni' },
+                  ] as { id: StoryVoicePreset; label: string }[]
+                ).map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => {
+                      setStudioVoicePreset(preset.id);
+                      soundEngine.setVoicePreset(preset.id);
+                      soundEngine.narrateStoryPage(
+                        'Bir varmış, bir yokmuş! Zumi ile masal zamanı başladı!'
+                      );
+                    }}
+                    className={`px-2 py-1 rounded-lg text-[10px] font-black transition ${
+                      studioVoicePreset === preset.id
+                        ? 'bg-[#F59E0B] text-[#0F172A]'
+                        : 'bg-[#0F172A] text-[#94A3B8] hover:text-white'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* ============================================================
+                GEMINI TTS API STUDIO PANEL (Direct Live AI Voice Authoring)
+               ============================================================ */}
+            <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#1A203C] to-[#11162B] border border-[#818CF8]/70 space-y-2 shadow-inner">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h4 className="text-[11px] font-black text-[#C7D2FE] flex items-center gap-1">
+                    <span>✨</span>
+                    <span>Gemini TTS API ile Canlı Seslendir</span>
+                  </h4>
+                  <p className="text-[9px] text-[#94A3B8]">
+                    Anahtar sadece bu tarayıcıda saklanır (aistudio.google.com)
+                  </p>
+                </div>
+                <span className="px-1.5 py-0.5 rounded bg-[#4F46E5]/30 border border-[#818CF8]/50 text-[9px] font-black text-[#C7D2FE]">
+                  API Modu
+                </span>
+              </div>
+
+              {/* API Key Input */}
+              <div className="flex items-center gap-1">
+                <input
+                  type={showApiKey ? 'text' : 'password'}
+                  value={geminiApiKey}
+                  onChange={(e) => {
+                    setGeminiApiKey(e.target.value);
+                    saveGeminiApiKey(e.target.value);
+                    setGeminiError(null);
+                  }}
+                  placeholder="Gemini API Anahtarı yapıştırın (AIza...)"
+                  className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0F172A] border border-[#475569] focus:border-[#818CF8] focus:outline-none text-xs font-mono text-white"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowApiKey((p) => !p)}
+                  className="px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs"
+                  title={showApiKey ? 'Gizle' : 'Göster'}
+                >
+                  {showApiKey ? '🙈' : '👁️'}
+                </button>
+              </div>
+
+              {/* Model & Prebuilt Voice Selectors */}
+              <div className="grid grid-cols-2 gap-1.5">
+                <div>
+                  <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                    Gemini Modeli:
+                  </label>
+                  <select
+                    value={geminiModel}
+                    onChange={(e) => {
+                      const val = e.target.value as GeminiTtsModel;
+                      setGeminiModel(val);
+                      saveGeminiTtsConfig({ model: val });
+                    }}
+                    className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
+                  >
+                    <option value="gemini-2.5-flash-preview-tts">⚡ Flash TTS (Hızlı)</option>
+                    <option value="gemini-2.5-pro-preview-tts">🌟 Pro TTS (En Doğal)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                    Anlatıcı Sesi:
+                  </label>
+                  <select
+                    value={geminiVoice}
+                    onChange={(e) => {
+                      setGeminiVoice(e.target.value);
+                      saveGeminiTtsConfig({ voiceName: e.target.value });
+                    }}
+                    className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
+                  >
+                    {GEMINI_TTS_VOICES.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Style / Emotion Prompt Presets + Custom Prompt */}
+              <div>
+                <div className="flex items-center gap-1 overflow-x-auto pb-1">
+                  {GEMINI_STYLE_PRESETS.map((sp) => (
+                    <button
+                      key={sp.id}
+                      type="button"
+                      onClick={() => {
+                        setGeminiStylePrompt(sp.prompt);
+                        saveGeminiTtsConfig({ stylePrompt: sp.prompt });
+                      }}
+                      className={`shrink-0 px-2 py-0.5 rounded-full text-[9px] font-bold border transition ${
+                        geminiStylePrompt === sp.prompt
+                          ? 'bg-[#6366F1] border-[#A5B4FC] text-white'
+                          : 'bg-[#0F172A] border-[#334155] text-[#CBD5E1] hover:text-white'
+                      }`}
+                    >
+                      {sp.label}
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  rows={2}
+                  value={geminiStylePrompt}
+                  onChange={(e) => {
+                    setGeminiStylePrompt(e.target.value);
+                    saveGeminiTtsConfig({ stylePrompt: e.target.value });
+                  }}
+                  placeholder="Duygu ve okuma tarzı komutu (örn: 5 yaş çocuğa sıcak masalcı sesiyle oku...)"
+                  className="w-full p-1.5 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-[#E2E8F0]"
                 />
               </div>
+
+              {geminiError && (
+                <div className="p-2 rounded-lg bg-[#7F1D1D]/70 border border-[#F87171] text-[#FECACA] text-[10px] font-bold">
+                  ⚠️ {geminiError}
+                </div>
+              )}
+
+              <button
+                type="button"
+                disabled={geminiBusyPageIdx !== null}
+                onClick={handleGenerateAllPagesWithGemini}
+                className={`w-full py-2 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow transition ${
+                  geminiBusyPageIdx !== null
+                    ? 'bg-[#334155] text-[#94A3B8] cursor-wait'
+                    : 'bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white hover:brightness-110 active:scale-98'
+                }`}
+              >
+                {geminiBatchProgress ? (
+                  <span>⏳ {geminiBatchProgress}</span>
+                ) : (
+                  <>
+                    <span>🚀</span>
+                    <span>Odanın Tüm Sayfalarını Gemini ile Seslendir</span>
+                  </>
+                )}
+              </button>
             </div>
 
             <input
@@ -2261,102 +2706,202 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
               onChange={handleUploadStoryPageImage}
               className="hidden"
             />
+            <input
+              ref={pageAudioInputRef}
+              type="file"
+              accept="audio/*"
+              onChange={handleUploadStoryPageAudio}
+              className="hidden"
+            />
 
             {/* Pages Editor */}
             <div className="space-y-2.5">
-              {sceneDef.storyBook.pages.map((page, idx) => (
-                <div
-                  key={page.id || idx}
-                  className="p-2.5 rounded-xl bg-[#1E293B] border border-[#334155] space-y-2"
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <input
-                      type="text"
-                      value={page.title}
-                      onChange={(e) => handleUpdateStoryPage(idx, { title: e.target.value })}
-                      className="flex-1 px-2 py-1 rounded bg-[#0F172A] border border-[#475569] text-xs font-bold text-[#FDE68A]"
+              {sceneDef.storyBook.pages.map((page, idx) => {
+                const isRecordingThis = recordingPageIdx === idx;
+                return (
+                  <div
+                    key={page.id || idx}
+                    className="p-2.5 rounded-xl bg-[#1E293B] border border-[#334155] space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <input
+                        type="text"
+                        value={page.title}
+                        onChange={(e) => handleUpdateStoryPage(idx, { title: e.target.value })}
+                        className="flex-1 px-2 py-1 rounded bg-[#0F172A] border border-[#475569] text-xs font-bold text-[#FDE68A]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => soundEngine.narrateStoryPage(page.text, page.audioUrl)}
+                        title="Bu Sayfayı Masalcı Sesiyle Dinle"
+                        className="px-2 py-1 rounded bg-[#38BDF8]/20 text-[#38BDF8] text-[10px] font-bold"
+                      >
+                        🔊
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveStoryPage(idx, -1)}
+                        disabled={idx === 0}
+                        title="Sayfayı Yukarı Taşı"
+                        className="px-1.5 py-1 rounded bg-[#0F172A] text-[10px] disabled:opacity-30"
+                      >
+                        ⬆️
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveStoryPage(idx, 1)}
+                        disabled={idx === sceneDef.storyBook.pages.length - 1}
+                        title="Sayfayı Aşağı Taşı"
+                        className="px-1.5 py-1 rounded bg-[#0F172A] text-[10px] disabled:opacity-30"
+                      >
+                        ⬇️
+                      </button>
+                      {sceneDef.storyBook.pages.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveStoryPage(idx)}
+                          className="px-2 py-1 rounded bg-[#EF4444]/20 text-[#FCA5A5] text-[10px] font-bold"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+
+                    <textarea
+                      rows={2}
+                      value={page.text}
+                      onChange={(e) => handleUpdateStoryPage(idx, { text: e.target.value })}
+                      placeholder="Bu sayfada masalcının okuyacağı metin..."
+                      className="w-full p-2 rounded bg-[#0F172A] border border-[#475569] text-xs text-white"
                     />
-                    <button
-                      type="button"
-                      onClick={() => soundEngine.speakTurkish(page.text)}
-                      title="Bu Sayfayı Sesli Dinle"
-                      className="px-2 py-1 rounded bg-[#38BDF8]/20 text-[#38BDF8] text-[10px] font-bold"
-                    >
-                      🔊
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleMoveStoryPage(idx, -1)}
-                      disabled={idx === 0}
-                      title="Sayfayı Yukarı Taşı"
-                      className="px-1.5 py-1 rounded bg-[#0F172A] text-[10px] disabled:opacity-30"
-                    >
-                      ⬆️
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleMoveStoryPage(idx, 1)}
-                      disabled={idx === sceneDef.storyBook.pages.length - 1}
-                      title="Sayfayı Aşağı Taşı"
-                      className="px-1.5 py-1 rounded bg-[#0F172A] text-[10px] disabled:opacity-30"
-                    >
-                      ⬇️
-                    </button>
-                    {sceneDef.storyBook.pages.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveStoryPage(idx)}
-                        className="px-2 py-1 rounded bg-[#EF4444]/20 text-[#FCA5A5] text-[10px] font-bold"
-                      >
-                        ✕
-                      </button>
-                    )}
-                  </div>
 
-                  <textarea
-                    rows={2}
-                    value={page.text}
-                    onChange={(e) => handleUpdateStoryPage(idx, { text: e.target.value })}
-                    placeholder="Bu sayfada Zumi'nin sesli okuyacağı masal metni..."
-                    className="w-full p-2 rounded bg-[#0F172A] border border-[#475569] text-xs text-white"
-                  />
+                    {/* Custom Human Voice Recording, Gemini TTS, MP3 Upload & Opening SFX Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 bg-[#0F172A]/80 p-1.5 rounded-lg border border-[#334155]">
+                      <div className="flex flex-wrap items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={geminiBusyPageIdx !== null}
+                          onClick={() => handleGeneratePageWithGemini(idx)}
+                          className={`px-2 py-1 rounded text-[10px] font-black transition ${
+                            geminiBusyPageIdx === idx
+                              ? 'bg-[#6366F1] text-white animate-pulse'
+                              : 'bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white hover:brightness-110 disabled:opacity-40'
+                          }`}
+                          title="Bu sayfayı Gemini TTS API ile anında seslendir"
+                        >
+                          {geminiBusyPageIdx === idx ? '⏳ Üretiliyor...' : '✨ Gemini TTS'}
+                        </button>
 
-                  {/* Page Illustration Selector + Upload */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPageUploadIdx(idx);
-                        pageImageInputRef.current?.click();
-                      }}
-                      className="shrink-0 px-2 py-1 rounded-lg bg-[#38BDF8] text-[#0F172A] text-[9px] font-black"
-                    >
-                      💻 Görsel Yükle
-                    </button>
-                    {STORYBOOK_ASSET_LIBRARY.map((asset) => (
-                      <button
-                        key={asset.id}
-                        type="button"
-                        onClick={() =>
-                          handleUpdateStoryPage(idx, { illustration: asset.sprite })
+                        <button
+                          type="button"
+                          onClick={() => handleToggleRecordPageAudio(idx)}
+                          className={`px-2 py-1 rounded text-[10px] font-black transition ${
+                            isRecordingThis
+                              ? 'bg-[#EF4444] text-white animate-pulse'
+                              : 'bg-[#F59E0B]/20 hover:bg-[#F59E0B]/35 border border-[#F59E0B] text-[#FDE68A]'
+                          }`}
+                        >
+                          {isRecordingThis ? '⏹ Bitir' : '🎙️ Kaydet'}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPageAudioUploadIdx(idx);
+                            pageAudioInputRef.current?.click();
+                          }}
+                          className="px-2 py-1 rounded bg-[#334155] hover:bg-[#475569] text-[10px] font-bold text-[#E2E8F0]"
+                        >
+                          📁 MP3
+                        </button>
+
+                        {page.audioUrl && page.audioUrl !== '__idb__' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleDownloadPageAudio(page, idx)}
+                              className="px-1.5 py-1 rounded bg-[#065F46]/60 hover:bg-[#065F46] text-[#A7F3D0] text-[9px] font-bold"
+                              title="Üretilen ses dosyasını bilgisayara indir"
+                            >
+                              ⬇️ WAV
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleUpdateStoryPage(idx, { audioUrl: undefined })}
+                              className="px-1.5 py-1 rounded bg-[#EF4444]/20 text-[#FCA5A5] text-[9px] font-bold"
+                              title="Özel Ses Kaydını Sil (Emel Nöral Sese Dön)"
+                            >
+                              🗑️
+                            </button>
+                          </>
+                        )}
+                      </div>
+
+                      <select
+                        value={page.sfxOnOpen || ''}
+                        onChange={(e) =>
+                          handleUpdateStoryPage(idx, {
+                            sfxOnOpen: (e.target.value || undefined) as
+                              | NodeSoundEffect
+                              | undefined,
+                          })
                         }
-                        className={`shrink-0 w-7 h-7 rounded-lg border p-0.5 flex items-center justify-center ${
-                          page.illustration === asset.sprite
-                            ? 'border-[#F59E0B] bg-[#F59E0B]/25 scale-110'
-                            : 'border-[#334155] bg-[#0F172A]'
-                        }`}
-                        title={asset.label}
+                        title="Bu sayfa açılınca çalacak masal efekti"
+                        className="px-1.5 py-1 rounded bg-[#1E293B] border border-[#475569] text-[9px] text-[#CBD5E1]"
                       >
-                        <img
-                          src={asset.sprite}
-                          alt={asset.label}
-                          className="w-full h-full object-contain"
-                        />
+                        <option value="">Efekt: Yok</option>
+                        <option value="sparkle">✨ Parıltı</option>
+                        <option value="meow">🐱 Kedi Miyavı</option>
+                        <option value="bell">🔔 Masal Zili</option>
+                        <option value="drop">⭐ Yıldız Sesi</option>
+                        <option value="pickup">🎵 Dokunuş</option>
+                      </select>
+                    </div>
+
+                    {page.audioUrl && page.audioUrl !== '__idb__' && (
+                      <div className="text-[10px] font-bold text-[#34D399] flex items-center gap-1 px-1">
+                        <span>✓</span>
+                        <span>Bu sayfada Gemini TTS / Özel ses kaydı aktif (IndexedDB kayıtlı)</span>
+                      </div>
+                    )}
+
+                    {/* Page Illustration Selector + Upload */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPageUploadIdx(idx);
+                          pageImageInputRef.current?.click();
+                        }}
+                        className="shrink-0 px-2 py-1 rounded-lg bg-[#38BDF8] text-[#0F172A] text-[9px] font-black"
+                      >
+                        💻 Görsel Yükle
                       </button>
-                    ))}
+                      {STORYBOOK_ASSET_LIBRARY.map((asset) => (
+                        <button
+                          key={asset.id}
+                          type="button"
+                          onClick={() =>
+                            handleUpdateStoryPage(idx, { illustration: asset.sprite })
+                          }
+                          className={`shrink-0 w-7 h-7 rounded-lg border p-0.5 flex items-center justify-center ${
+                            page.illustration === asset.sprite
+                              ? 'border-[#F59E0B] bg-[#F59E0B]/25 scale-110'
+                              : 'border-[#334155] bg-[#0F172A]'
+                          }`}
+                          title={asset.label}
+                        >
+                          <img
+                            src={asset.sprite}
+                            alt={asset.label}
+                            className="w-full h-full object-contain"
+                          />
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
 
               <button
                 type="button"

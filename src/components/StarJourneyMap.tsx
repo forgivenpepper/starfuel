@@ -132,7 +132,7 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
 
     // Narrate welcome or homecoming
     if (initialTab === 'story') {
-      soundEngine.speakTurkish(STORY_SCENES[0].voice);
+      soundEngine.narrateStoryPage(STORY_SCENES[0].voice);
     } else if (targetPercent >= 100) {
       soundEngine.speakTurkish(
         'Yaşasın! Yakıtımız tamamen doldu ve Zumi Ev Gezegenindeki ailesine kavuştu!'
@@ -141,7 +141,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
       soundEngine.speakTurkish(STOP_VOICE_LINES['home-planet']);
     }
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      soundEngine.stopNarration();
+    };
   }, [targetPercent, initialTab]);
 
   const handleSelectStop = (stopId: MapStopId) => {
@@ -151,9 +154,9 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
   };
 
   const handleChangeStoryStep = (nextStep: number) => {
-    soundEngine.playPickup();
+    soundEngine.playPageTurn();
     setStoryStep(nextStep);
-    soundEngine.speakTurkish(STORY_SCENES[nextStep].voice);
+    soundEngine.narrateStoryPage(STORY_SCENES[nextStep].voice);
   };
 
   const handleLaunchMissionById = (missionId: string) => {
@@ -243,7 +246,7 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 onClose();
               }}
               aria-label="Haritayı Kapat"
-              className="w-11 h-11 soft-3d-pill bg-[#FFF9ED] hover:bg-[#FFF0D4] active:scale-90 border-2 border-[#E2C285] flex items-center justify-center text-[#4A3A4E] text-lg font-black shadow-md transition"
+              className="w-11 h-11 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center text-[#4A3A4E] text-lg font-black shadow-md transition"
             >
               ✕
             </button>
@@ -550,15 +553,15 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 BOTTOM INTERACTIVE 3D PLANET CLOSE-UP DIORAMA CARD
                 (Shows detailed visual preview of whichever planet is tapped!)
                ============================================================ */}
-            <div className="relative z-30 mx-3 mb-3 soft-3d-card bg-[#FFF9ED] border-[3px] border-[#E5C278] p-3 shadow-2xl">
+            <div className="relative z-30 mx-3 mb-3 soft-3d-card bg-white border-[3px] border-[#E8C882] p-3 shadow-2xl">
               {selectedStop === 'home-planet' && (
                 <div className="flex flex-col items-center">
                   {/* Visual Close-Up Diorama of Zumi's Family Waiting at the Mushroom House */}
                   <div className="w-full flex items-center justify-between gap-2 bg-gradient-to-r from-[#E2F7EC] via-[#F2FCF6] to-[#E2F7EC] rounded-2xl p-2.5 border-2 border-[#8AD1B0] mb-2">
                     {/* Left: Zumi in Rocket */}
                     <div className="flex items-center gap-1">
-                      <div className="w-12 h-12">
-                        <AlienCharacter mood={isHomeReached ? 'cheering' : 'excited'} className="w-12 h-12" />
+                      <div className="w-16 h-16">
+                        <AlienCharacter mood={isHomeReached ? 'cheering' : 'excited'} className="w-16 h-16" />
                       </div>
                     </div>
 
@@ -721,7 +724,7 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
              ============================================================ */
           <div className="relative z-20 flex-1 flex flex-col justify-between p-3.5">
             {/* Large 3D Watercolor Illustrated Storyboard Canvas */}
-            <div className="relative flex-1 soft-3d-card bg-[#FFF9ED] border-4 border-[#E5C278] overflow-hidden flex flex-col items-center justify-center p-4 shadow-xl">
+            <div className="relative flex-1 soft-3d-card bg-white border-4 border-[#E8C882] overflow-hidden flex flex-col items-center justify-center p-4 shadow-xl">
               {/* Scene Progress Dots at Top */}
               <div className="absolute top-3 inset-x-0 flex items-center justify-center gap-2.5">
                 {[0, 1, 2].map((idx) => (
@@ -742,21 +745,21 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
               {storyStep === 0 && (
                 <div className="flex flex-col items-center justify-center gap-3 mt-4">
                   <div className="relative flex items-center justify-center gap-2">
-                    <SpaceshipIllustration fuelPercent={10} isCharging={false} className="w-36 h-36" />
+                    <SpaceshipIllustration fuelPercent={10} isCharging={false} className="w-44 h-44" />
                     {/* Custom 3D Empty Fuel Gauge Warning Bubble */}
-                    <div className="soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-3 py-1.5 flex items-center gap-1.5 animate-bounce">
+                    <div className="soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-3.5 py-1.5 flex items-center gap-1.5 animate-gentle-bob">
                       <Star3DIcon className="w-6 h-6 opacity-35 grayscale" />
                       <span className="text-sm font-black text-[#B8324F]">%0</span>
                     </div>
                   </div>
-                  <AlienCharacter mood="normal" className="w-28 h-28" />
+                  <AlienCharacter mood="normal" className="w-38 h-38" />
                 </div>
               )}
 
               {/* SCENE 2 ILLUSTRATION: Zumi's Family Waiting on the Green Home Planet */}
               {storyStep === 1 && (
                 <div className="flex flex-col items-center justify-center gap-3 mt-4">
-                  <svg viewBox="0 0 220 180" className="w-56 h-48" fill="none" filter="url(#wc-soft)">
+                  <svg viewBox="0 0 220 180" className="w-64 h-56" fill="none" filter="url(#wc-soft)">
                     <circle cx="110" cy="115" r="65" fill="#74C99C" stroke={ink} strokeWidth="3" />
                     {/* Mushroom Cottage */}
                     <path d="M78 88 L82 48 L138 48 L142 88 Z" fill="#FFF8EB" stroke={ink} strokeWidth="2.5" />
@@ -787,18 +790,18 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
               {/* SCENE 3 ILLUSTRATION: Clean Room -> Earn Star Fuel -> Fly Home! */}
               {storyStep === 2 && (
                 <div className="flex flex-col items-center justify-center gap-4 mt-4">
-                  <div className="flex items-center justify-center gap-2 bg-[#F6EEFC] p-3 rounded-3xl border-2 border-[#C5B3EE]">
-                    <RoomItemIllustration iconId="teddy-bear" className="w-14 h-14" />
+                  <div className="flex items-center justify-center gap-2.5 bg-[#F6EEFC] p-3.5 rounded-3xl border-2 border-[#C5B3EE]">
+                    <RoomItemIllustration iconId="teddy-bear" className="w-16 h-16" />
                     <span className="text-xl font-black text-[#7C64C2]">➜</span>
-                    <DropZoneIllustration category="bookshelf" isHighlighted className="w-16 h-16" />
+                    <DropZoneIllustration category="bookshelf" isHighlighted className="w-18 h-18" />
                     <span className="text-xl font-black text-[#C27A32]">➜</span>
-                    <Star3DIcon className="w-10 h-10 animate-spin" />
+                    <Star3DIcon className="w-11 h-11 animate-spin" />
                   </div>
 
-                  <div className="flex items-center justify-center gap-3 bg-[#E6FAEE] px-5 py-2.5 rounded-3xl border-2 border-[#7ED9A6]">
-                    <SpaceshipIllustration fuelPercent={100} isCharging={true} className="w-24 h-24" />
+                  <div className="flex items-center justify-center gap-3 bg-[#E6FAEE] px-6 py-3 rounded-3xl border-2 border-[#7ED9A6]">
+                    <SpaceshipIllustration fuelPercent={100} isCharging={true} className="w-28 h-28" />
                     <span className="text-2xl font-black text-[#2A5C45]">➜</span>
-                    <HomePlanet3DIcon className="w-14 h-14 animate-bounce" />
+                    <HomePlanet3DIcon className="w-16 h-16 animate-gentle-bob" />
                   </div>
                 </div>
               )}

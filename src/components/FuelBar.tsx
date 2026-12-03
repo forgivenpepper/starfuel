@@ -36,20 +36,20 @@ export const FuelBar: React.FC<FuelBarProps> = ({
   const percentage = Math.min(100, Math.max(0, Math.round((fuel / maxFuel) * 100)));
 
   return (
-    <header className="w-full px-3.5 pt-3 pb-1 z-30 flex items-center gap-2">
-      {/* Big Friendly 3D Home Button (Only shown inside Mission Room) */}
+    <header className="w-full px-3 pt-2.5 pb-1 z-30 flex items-center gap-1.5">
+      {/* Big Friendly 3D Back Button */}
       {showHomeButton && onBackToBase && (
         <button
           type="button"
           onClick={onBackToBase}
-          aria-label="Uzay Üssüne Dön"
-          className="w-12 h-12 p-2 soft-3d-pill bg-[#FFF9ED] hover:bg-[#FFF2D6] active:scale-90 border-2 border-[#E2C285] flex items-center justify-center shrink-0 transition-transform"
+          aria-label="Geri Dön"
+          className="w-10 h-10 p-2 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center shrink-0 transition-transform"
         >
-          <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
+          <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none">
             <path
               d="M16 7 L6 18 L16 29 M7 18 L30 18"
               stroke="#5A465C"
-              strokeWidth="4"
+              strokeWidth="4.2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -57,7 +57,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         </button>
       )}
 
-      {/* Main 3D Glass & Watercolor Star-Fuel Capsule (Tapping it also opens the Journey Map!) */}
+      {/* Main 3D Glass & Watercolor Star-Fuel Capsule */}
       <div
         onClick={onOpenMap}
         role="button"
@@ -65,16 +65,16 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') onOpenMap();
         }}
-        className="flex-1 soft-3d-pill bg-[#FFF9ED]/95 border-2 border-[#E5C98E] px-2.5 py-1.5 flex items-center gap-2.5 cursor-pointer hover:brightness-102 active:scale-[0.99] transition"
+        className="flex-1 soft-3d-pill bg-white border-2 border-[#E8C882] px-2 py-1 flex items-center gap-2 cursor-pointer hover:brightness-102 active:scale-[0.99] transition"
         title="Yolculuk Haritasını Gör"
       >
-        {/* 3D Spinning/Glowing Star Medallion */}
+        {/* 3D Glowing Star Medallion */}
         <div
-          className={`relative w-10 h-10 rounded-full bg-gradient-to-b from-[#FFF3B8] via-[#FAD06C] to-[#E29B38] border-2 border-[#6B4E2E] shadow-[0_4px_10px_rgba(226,155,56,0.45),inset_0_2px_4px_#FFFFFF] flex items-center justify-center shrink-0 transition-transform duration-300 ${
-            isCharging ? 'scale-115 animate-bounce' : ''
+          className={`relative w-9 h-9 rounded-full bg-gradient-to-b from-[#FFF3B8] via-[#FAD06C] to-[#E29B38] border-2 border-[#6B4E2E] shadow-[0_4px_10px_rgba(226,155,56,0.45),inset_0_2px_4px_#FFFFFF] flex items-center justify-center shrink-0 transition-transform duration-300 ${
+            isCharging ? 'scale-115 animate-gentle-bob' : ''
           }`}
         >
-          <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
+          <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none">
             <path
               d="M18 4 L22 12.8 L31.5 14 L24.5 20.5 L26.3 30 L18 25.2 L9.7 30 L11.5 20.5 L4.5 14 L14 12.8 Z"
               fill="#FFFDF8"
@@ -85,13 +85,12 @@ export const FuelBar: React.FC<FuelBarProps> = ({
           </svg>
         </div>
 
-        {/* 3D Cylindrical Liquid Star-Fuel Tube */}
-        <div className="flex-1 h-7 bg-[#E5D9C3] rounded-full p-1 border-2 border-[#7A6352]/60 shadow-[inset_0_3px_6px_rgba(70,50,35,0.28)] relative overflow-hidden flex items-center">
-          {/* 3D Glowing Liquid Fill */}
+        {/* 3D Cylindrical Liquid Star-Fuel Tube with Shimmer */}
+        <div className="flex-1 h-6 bg-[#E5D9C3] rounded-full p-0.5 border-2 border-[#7A6352]/55 shadow-[inset_0_3px_6px_rgba(70,50,35,0.28)] relative overflow-hidden flex items-center">
           <div
             className="h-full rounded-full transition-all duration-500 ease-out relative overflow-hidden"
             style={{
-              width: `${Math.max(12, percentage)}%`,
+              width: `${Math.max(14, percentage)}%`,
               background:
                 percentage >= 100
                   ? 'linear-gradient(180deg, #C8F7DC 0%, #7ED9A6 50%, #4FB380 100%)'
@@ -101,7 +100,8 @@ export const FuelBar: React.FC<FuelBarProps> = ({
                 : '0 2px 6px rgba(229, 152, 56, 0.45)',
             }}
           >
-            <div className="absolute inset-x-2 top-0.5 h-2 bg-white/70 rounded-full" />
+            <div className="absolute inset-x-1.5 top-0.5 h-1.5 bg-white/75 rounded-full" />
+            <div className="pointer-events-none absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-shimmer-sweep" />
           </div>
 
           {/* Milestone Dots inside the Tube */}
@@ -111,7 +111,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
               return (
                 <div
                   key={idx}
-                  className={`w-3 h-3 rounded-full transition-transform duration-300 flex items-center justify-center ${
+                  className={`w-2.5 h-2.5 rounded-full transition-transform duration-300 flex items-center justify-center ${
                     reached ? 'bg-white scale-110 shadow-[0_0_6px_#FFF]' : 'bg-[#8C7765]/35'
                   }`}
                 >
@@ -126,17 +126,16 @@ export const FuelBar: React.FC<FuelBarProps> = ({
           </div>
         </div>
 
-        {/* Destination Home Planet Mini Emblem at End of Fuel Bar! */}
+        {/* Destination Home Planet Mini Emblem */}
         <div
-          className={`w-9 h-9 rounded-full border-2 border-[#3E3242] flex items-center justify-center shrink-0 shadow-sm transition-transform ${
+          className={`w-8 h-8 rounded-full border-2 border-[#3E3242] flex items-center justify-center shrink-0 shadow-sm transition-transform ${
             percentage >= 100
-              ? 'bg-[#8CE8B8] scale-110 animate-bounce'
+              ? 'bg-[#8CE8B8] scale-110 animate-gentle-bob'
               : 'bg-[#D6F2E2]'
           }`}
         >
-          <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
+          <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none">
             <circle cx="18" cy="20" r="10" fill="#68C496" stroke="#3E3242" strokeWidth="1.6" />
-            {/* Tiny Mushroom Roof House on Top of Home Planet */}
             <path d="M13 11 L13 7 L23 7 L23 11 Z" fill="#FFF8EB" stroke="#3E3242" strokeWidth="1.3" />
             <path d="M11 7 C11 1, 25 1, 25 7 Z" fill="#E87A90" stroke="#3E3242" strokeWidth="1.4" />
             <ellipse
@@ -158,11 +157,10 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         type="button"
         onClick={onOpenMap}
         aria-label="Zumi'nin Gezegen Haritasını Aç"
-        className="w-12 h-12 p-2 soft-3d-pill bg-gradient-to-b from-[#FFF8DC] to-[#F5D68E] hover:brightness-105 active:scale-90 border-2 border-[#C99B42] flex items-center justify-center shrink-0 transition-transform relative"
+        className="w-10 h-10 p-1.5 soft-3d-pill bg-gradient-to-b from-[#FFF8DC] to-[#F5D68E] hover:brightness-105 active:scale-90 border-2 border-[#C99B42] flex items-center justify-center shrink-0 transition-transform relative"
         title="Gezegen Haritası"
       >
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
-          {/* Rolled 3D Watercolor Map Scroll & Dotted Planet Trail */}
+        <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
           <path
             d="M6 9 L14 6 L22 9 L30 6 L30 27 L22 30 L14 27 L6 30 Z"
             fill="#FFF9EB"
@@ -172,7 +170,6 @@ export const FuelBar: React.FC<FuelBarProps> = ({
           />
           <line x1="14" y1="6" x2="14" y2="27" stroke="#D9B882" strokeWidth="1.5" />
           <line x1="22" y1="9" x2="22" y2="30" stroke="#D9B882" strokeWidth="1.5" />
-          {/* Dotted route to green home planet on map icon */}
           <path
             d="M10 23 Q18 19 25 13"
             stroke="#D96B82"
@@ -190,7 +187,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         type="button"
         onClick={onToggleMute}
         aria-label={isMuted ? 'Sesi Aç' : 'Sesi Kapat'}
-        className="w-11 h-11 p-2 soft-3d-pill bg-[#FFF9ED] hover:bg-[#FFF2D6] active:scale-90 border-2 border-[#E2C285] flex items-center justify-center text-[#5A465C] shrink-0 transition-transform"
+        className="w-10 h-10 p-2 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center text-[#5A465C] shrink-0 transition-transform"
       >
         {isMuted ? (
           <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#D96B82]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -207,21 +204,20 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         )}
       </button>
 
-      {/* Level Design Studio (Bölüm Tasarla) Toggle Button */}
+      {/* Harmonized Storybook Level Design Studio Button */}
       {onToggleEditMode && (
         <button
           type="button"
           onClick={onToggleEditMode}
-          aria-label="Bölüm Tasarım Aracını Aç/Kapat"
-          title="🛠️ Bölüm Tasarım Stüdyosu (Konum ve Boyut Ayarla)"
-          className={`h-11 px-2.5 soft-3d-pill border-2 flex items-center justify-center gap-1 shrink-0 font-black text-xs transition-all ${
+          aria-label="Bölüm Tasarım Stüdyosunu Aç/Kapat"
+          title="🛠️ Bölüm Tasarım Stüdyosu"
+          className={`w-10 h-10 rounded-full border-2 flex items-center justify-center shrink-0 text-sm transition-all active:scale-90 ${
             isEditMode
-              ? 'bg-[#38BDF8] border-[#0F172A] text-[#0F172A] shadow-[0_0_16px_#38BDF8] scale-105'
-              : 'bg-[#1E293B] hover:bg-[#334155] border-[#38BDF8]/80 text-[#38BDF8]'
+              ? 'bg-gradient-to-b from-[#7DD3FC] to-[#38BDF8] border-white text-[#0F172A] shadow-[0_0_16px_rgba(56,189,248,0.8)] scale-105'
+              : 'soft-3d-pill bg-white border-[#E8C882] text-[#4A3219] hover:bg-[#FFF9ED]'
           }`}
         >
           <span>🛠️</span>
-          <span className="hidden sm:inline">{isEditMode ? 'Editör Açık' : 'Tasarla'}</span>
         </button>
       )}
     </header>

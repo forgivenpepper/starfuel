@@ -545,8 +545,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
             }
           />
 
-          {/* 3-STAGE STORYBOOK PROGRESS BAR (Aşama 1 ➜ Aşama 2 ➜ Aşama 3) */}
-          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-[#FFF9ED]/92 backdrop-blur-sm border-2 border-[#E2C285] shadow-md flex items-center justify-between gap-1.5">
+          {/* 3-STAGE STORYBOOK PROGRESS BAR (Solid White) */}
+          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-white border-2 border-[#E8C882] shadow-md flex items-center justify-between gap-1.5">
             {/* Stage 1 Pill: Sort Items */}
             <div
               className={`flex-1 py-0.5 px-2 rounded-full flex items-center justify-center gap-1 text-[11px] font-black transition-all ${
@@ -839,9 +839,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   dropZoneRefs.current[zone.id] = el;
                 }}
                 onClick={() => handleTapDropZone(zone.id)}
-                className={`relative rounded-[24px] pt-1 pb-1.5 px-1.5 border-2 bg-gradient-to-b ${
-                  zone.bgGradient
-                }/92 backdrop-blur-[3px] flex flex-col items-center justify-between transition-all duration-200 cursor-pointer ${
+                className={`relative rounded-[24px] pt-1 pb-1.5 px-1.5 border-2 bg-white flex flex-col items-center justify-between transition-all duration-200 cursor-pointer ${
                   isHovered
                     ? 'scale-105 -translate-y-2 shadow-[0_14px_26px_rgba(245,204,126,0.9)]'
                     : isCelebrating
@@ -928,10 +926,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
         )}
       </div>
 
-      {/* CHILD-FRIENDLY VISUAL CELEBRATION MODAL */}
+      {/* CHILD-FRIENDLY VISUAL CELEBRATION MODAL (Solid White) */}
       {showVictoryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18152E]/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xs soft-3d-card bg-[#FFF9ED] border-4 border-[#E5C278] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
+          <div className="w-full max-w-xs soft-3d-card bg-white border-4 border-[#F0C869] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
             <div className="pointer-events-none absolute -top-10 -left-10 w-36 h-36 rounded-full bg-[#FAD47B]/35 blur-2xl" />
             <div className="pointer-events-none absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-[#A9E5C3]/40 blur-2xl" />
 

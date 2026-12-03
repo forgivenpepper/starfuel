@@ -418,8 +418,8 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
             }
           />
 
-          {/* 3-STAGE STORYBOOK PROGRESS BAR (Aşama 1: Pişir ➜ Aşama 2: Doğra & Süsle ➜ Aşama 3: Servis Et) */}
-          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-[#FFF9ED]/92 backdrop-blur-sm border-2 border-[#E2C285] shadow-md flex items-center justify-between gap-1.5">
+          {/* 3-STAGE STORYBOOK PROGRESS BAR (Solid White) */}
+          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-white border-2 border-[#E8C882] shadow-md flex items-center justify-between gap-1.5">
             <div
               className={`flex-1 py-0.5 px-2 rounded-full flex items-center justify-center gap-1 text-[11px] font-black transition-all ${
                 isStage1Done
@@ -702,10 +702,10 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
         )}
       </div>
 
-      {/* VICTORY MODAL */}
+      {/* VICTORY MODAL (Solid White) */}
       {showVictoryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18152E]/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xs soft-3d-card bg-[#FFF9ED] border-4 border-[#E5C278] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
+          <div className="w-full max-w-xs soft-3d-card bg-white border-4 border-[#F0C869] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
             <div className="flex items-center justify-center gap-3 mb-1 z-10">
               <Star3DIcon className="w-10 h-10 animate-bounce" />
               <Star3DIcon className="w-13 h-13 animate-pulse" />

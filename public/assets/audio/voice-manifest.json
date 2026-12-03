@@ -1,0 +1,2981 @@
+{
+  "voice": "Gemini-2.5-Flash-TTS (Aoede) + EmelNeural",
+  "byText": {
+    "bir varmış, bir yokmuş... pırıl pırıl yıldızların arasında, pırıltı-7 adlı bakır gemisiyle dolaşan neşeli bir uzaylı yaşarmış! adı zumi’ymiş.": {
+      "url": "/assets/audio/gemini-space-p1.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Bir"
+        },
+        {
+          "t": 352,
+          "w": "varmış"
+        },
+        {
+          "t": 970,
+          "w": "bir"
+        },
+        {
+          "t": 1258,
+          "w": "yokmuş"
+        },
+        {
+          "t": 2925,
+          "w": "Pırıl"
+        },
+        {
+          "t": 3200,
+          "w": "pırıl"
+        },
+        {
+          "t": 3502,
+          "w": "yıldızların"
+        },
+        {
+          "t": 4162,
+          "w": "arasında"
+        },
+        {
+          "t": 4890,
+          "w": "Pırıltı-7"
+        },
+        {
+          "t": 5686,
+          "w": "adlı"
+        },
+        {
+          "t": 6030,
+          "w": "bakır"
+        },
+        {
+          "t": 6332,
+          "w": "gemisiyle"
+        },
+        {
+          "t": 6881,
+          "w": "dolaşan"
+        },
+        {
+          "t": 7390,
+          "w": "neşeli"
+        },
+        {
+          "t": 7761,
+          "w": "bir"
+        },
+        {
+          "t": 7857,
+          "w": "uzaylı"
+        },
+        {
+          "t": 8269,
+          "w": "yaşarmış"
+        },
+        {
+          "t": 10315,
+          "w": "Adı"
+        },
+        {
+          "t": 10590,
+          "w": "Zumi’ymiş"
+        }
+      ]
+    },
+    "bir akşam gemisinin ışıkları yavaşça sönmüş. “eyvah! yıldız yakıtım azaldı!” demiş zumi ve mor kristallerle parlayan yumuşacık bir asteroide konmuş.": {
+      "url": "/assets/audio/gemini-space-p2.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Bir"
+        },
+        {
+          "t": 324,
+          "w": "akşam"
+        },
+        {
+          "t": 778,
+          "w": "gemisinin"
+        },
+        {
+          "t": 1354,
+          "w": "ışıkları"
+        },
+        {
+          "t": 1890,
+          "w": "yavaşça"
+        },
+        {
+          "t": 2412,
+          "w": "sönmüş"
+        },
+        {
+          "t": 4162,
+          "w": "Eyvah"
+        },
+        {
+          "t": 5700,
+          "w": "Yıldız"
+        },
+        {
+          "t": 6153,
+          "w": "yakıtım"
+        },
+        {
+          "t": 6565,
+          "w": "azaldı"
+        },
+        {
+          "t": 7376,
+          "w": "demiş"
+        },
+        {
+          "t": 7774,
+          "w": "Zumi"
+        },
+        {
+          "t": 8131,
+          "w": "ve"
+        },
+        {
+          "t": 8310,
+          "w": "mor"
+        },
+        {
+          "t": 8585,
+          "w": "kristallerle"
+        },
+        {
+          "t": 9464,
+          "w": "parlayan"
+        },
+        {
+          "t": 10013,
+          "w": "yumuşacık"
+        },
+        {
+          "t": 10563,
+          "w": "bir"
+        },
+        {
+          "t": 10714,
+          "w": "asteroide"
+        },
+        {
+          "t": 11332,
+          "w": "konmuş"
+        }
+      ]
+    },
+    "çok uzaklarda, yemyeşil zumi-yuvası gezegeninde annesi ve babası teleskopla gökyüzüne bakıyormuş. “acaba zumi ne zaman gelecek?” diye fısıldamışlar.": {
+      "url": "/assets/audio/gemini-space-p3.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Çok"
+        },
+        {
+          "t": 311,
+          "w": "uzaklarda"
+        },
+        {
+          "t": 1162,
+          "w": "yemyeşil"
+        },
+        {
+          "t": 1712,
+          "w": "Zumi-Yuvası"
+        },
+        {
+          "t": 2398,
+          "w": "gezegeninde"
+        },
+        {
+          "t": 3195,
+          "w": "annesi"
+        },
+        {
+          "t": 3813,
+          "w": "ve"
+        },
+        {
+          "t": 3978,
+          "w": "babası"
+        },
+        {
+          "t": 4376,
+          "w": "teleskopla"
+        },
+        {
+          "t": 5036,
+          "w": "gökyüzüne"
+        },
+        {
+          "t": 5558,
+          "w": "bakıyormuş"
+        },
+        {
+          "t": 7719,
+          "w": "Acaba"
+        },
+        {
+          "t": 8131,
+          "w": "Zumi"
+        },
+        {
+          "t": 8434,
+          "w": "ne"
+        },
+        {
+          "t": 8612,
+          "w": "zaman"
+        },
+        {
+          "t": 8997,
+          "w": "gelecek"
+        },
+        {
+          "t": 9656,
+          "w": "diye"
+        },
+        {
+          "t": 9986,
+          "w": "fısıldamışlar"
+        }
+      ]
+    },
+    "sen odanı topladıkça ve güzel alışkanlıklar kazandıkça altın yıldızlar gökyüzüne yükselmiş! pırıltı-7 yeniden parlamış ve zumi ailesine kavuşmuş!": {
+      "url": "/assets/audio/gemini-space-p4.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Sen"
+        },
+        {
+          "t": 407,
+          "w": "odanı"
+        },
+        {
+          "t": 709,
+          "w": "topladıkça"
+        },
+        {
+          "t": 1437,
+          "w": "ve"
+        },
+        {
+          "t": 1602,
+          "w": "güzel"
+        },
+        {
+          "t": 1959,
+          "w": "alışkanlıklar"
+        },
+        {
+          "t": 2852,
+          "w": "kazandıkça"
+        },
+        {
+          "t": 3580,
+          "w": "altın"
+        },
+        {
+          "t": 3992,
+          "w": "yıldızlar"
+        },
+        {
+          "t": 4637,
+          "w": "gökyüzüne"
+        },
+        {
+          "t": 5214,
+          "w": "yükselmiş"
+        },
+        {
+          "t": 7225,
+          "w": "Pırıltı-7"
+        },
+        {
+          "t": 7994,
+          "w": "yeniden"
+        },
+        {
+          "t": 8461,
+          "w": "parlamış"
+        },
+        {
+          "t": 9107,
+          "w": "ve"
+        },
+        {
+          "t": 9244,
+          "w": "Zumi"
+        },
+        {
+          "t": 9560,
+          "w": "ailesine"
+        },
+        {
+          "t": 10164,
+          "w": "kavuşmuş"
+        }
+      ]
+    },
+    "bir varmış, bir yokmuş... güneşli bir sabah kırmızı kurdeleli peluş ayıcık pofuduk, halının üzerindeki çorapların arasında yolunu kaybetmiş! “kimse beni duyuyor mu?” diye seslenmiş.": {
+      "url": "/assets/audio/gemini-room-p1.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Bir"
+        },
+        {
+          "t": 352,
+          "w": "varmış"
+        },
+        {
+          "t": 970,
+          "w": "bir"
+        },
+        {
+          "t": 1258,
+          "w": "yokmuş"
+        },
+        {
+          "t": 2925,
+          "w": "Güneşli"
+        },
+        {
+          "t": 3379,
+          "w": "bir"
+        },
+        {
+          "t": 3516,
+          "w": "sabah"
+        },
+        {
+          "t": 3901,
+          "w": "kırmızı"
+        },
+        {
+          "t": 4340,
+          "w": "kurdeleli"
+        },
+        {
+          "t": 4876,
+          "w": "peluş"
+        },
+        {
+          "t": 5247,
+          "w": "ayıcık"
+        },
+        {
+          "t": 5576,
+          "w": "Pofuduk"
+        },
+        {
+          "t": 6387,
+          "w": "halının"
+        },
+        {
+          "t": 6785,
+          "w": "üzerindeki"
+        },
+        {
+          "t": 7348,
+          "w": "çorapların"
+        },
+        {
+          "t": 7939,
+          "w": "arasında"
+        },
+        {
+          "t": 8434,
+          "w": "yolunu"
+        },
+        {
+          "t": 8777,
+          "w": "kaybetmiş"
+        },
+        {
+          "t": 10659,
+          "w": "Kimse"
+        },
+        {
+          "t": 11098,
+          "w": "beni"
+        },
+        {
+          "t": 11346,
+          "w": "duyuyor"
+        },
+        {
+          "t": 11881,
+          "w": "mu"
+        },
+        {
+          "t": 12211,
+          "w": "diye"
+        },
+        {
+          "t": 12541,
+          "w": "seslenmiş"
+        }
+      ]
+    },
+    "zumi gülümseyerek gelmiş: “hiç üzülme pofuduk! çizgili çorap hasır sepete, oyuncak roket ve kitaplar ahşap kitaplığa yerleşince her yer pırıl pırıl olur!” demiş.": {
+      "url": "/assets/audio/gemini-room-p2.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Zumi"
+        },
+        {
+          "t": 393,
+          "w": "gülümseyerek"
+        },
+        {
+          "t": 1107,
+          "w": "gelmiş"
+        },
+        {
+          "t": 1863,
+          "w": "Hiç"
+        },
+        {
+          "t": 2096,
+          "w": "üzülme"
+        },
+        {
+          "t": 2481,
+          "w": "Pofuduk"
+        },
+        {
+          "t": 4148,
+          "w": "Çizgili"
+        },
+        {
+          "t": 4587,
+          "w": "çorap"
+        },
+        {
+          "t": 4945,
+          "w": "hasır"
+        },
+        {
+          "t": 5288,
+          "w": "sepete"
+        },
+        {
+          "t": 6002,
+          "w": "oyuncak"
+        },
+        {
+          "t": 6497,
+          "w": "roket"
+        },
+        {
+          "t": 6881,
+          "w": "ve"
+        },
+        {
+          "t": 7019,
+          "w": "kitaplar"
+        },
+        {
+          "t": 7582,
+          "w": "ahşap"
+        },
+        {
+          "t": 7994,
+          "w": "kitaplığa"
+        },
+        {
+          "t": 8530,
+          "w": "yerleşince"
+        },
+        {
+          "t": 9217,
+          "w": "her"
+        },
+        {
+          "t": 9491,
+          "w": "yer"
+        },
+        {
+          "t": 9739,
+          "w": "pırıl"
+        },
+        {
+          "t": 10000,
+          "w": "pırıl"
+        },
+        {
+          "t": 10274,
+          "w": "olur"
+        },
+        {
+          "t": 10645,
+          "w": "demiş"
+        }
+      ]
+    },
+    "renkli yorgan özenle katlanmış, bulut yastık puf puf kabartılmış. oda öyle ferahlamış ki yıldız tozları neşeyle dans etmiş!": {
+      "url": "/assets/audio/gemini-room-p3.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Renkli"
+        },
+        {
+          "t": 571,
+          "w": "yorgan"
+        },
+        {
+          "t": 984,
+          "w": "özenle"
+        },
+        {
+          "t": 1437,
+          "w": "katlanmış"
+        },
+        {
+          "t": 2343,
+          "w": "bulut"
+        },
+        {
+          "t": 2701,
+          "w": "yastık"
+        },
+        {
+          "t": 3113,
+          "w": "puf"
+        },
+        {
+          "t": 3346,
+          "w": "puf"
+        },
+        {
+          "t": 3566,
+          "w": "kabartılmış"
+        },
+        {
+          "t": 5563,
+          "w": "Oda"
+        },
+        {
+          "t": 5865,
+          "w": "öyle"
+        },
+        {
+          "t": 6222,
+          "w": "ferahlamış"
+        },
+        {
+          "t": 6936,
+          "w": "ki"
+        },
+        {
+          "t": 7060,
+          "w": "yıldız"
+        },
+        {
+          "t": 7472,
+          "w": "tozları"
+        },
+        {
+          "t": 7925,
+          "w": "neşeyle"
+        },
+        {
+          "t": 8434,
+          "w": "dans"
+        },
+        {
+          "t": 8791,
+          "w": "etmiş"
+        }
+      ]
+    },
+    "mantar gece lambası sıcacık yanınca pencere kenarındaki turuncu tekir kedi gözlerini kısmış. “mırrr... artık en güzel rüyaları görebiliriz!” diyerek uykuya dalmış.": {
+      "url": "/assets/audio/gemini-room-p4.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Mantar"
+        },
+        {
+          "t": 599,
+          "w": "gece"
+        },
+        {
+          "t": 887,
+          "w": "lambası"
+        },
+        {
+          "t": 1519,
+          "w": "sıcacık"
+        },
+        {
+          "t": 2028,
+          "w": "yanınca"
+        },
+        {
+          "t": 2481,
+          "w": "pencere"
+        },
+        {
+          "t": 3003,
+          "w": "kenarındaki"
+        },
+        {
+          "t": 3648,
+          "w": "turuncu"
+        },
+        {
+          "t": 4033,
+          "w": "tekir"
+        },
+        {
+          "t": 4376,
+          "w": "kedi"
+        },
+        {
+          "t": 4624,
+          "w": "gözlerini"
+        },
+        {
+          "t": 5146,
+          "w": "kısmış"
+        },
+        {
+          "t": 7225,
+          "w": "Mırrr"
+        },
+        {
+          "t": 8804,
+          "w": "Artık"
+        },
+        {
+          "t": 9244,
+          "w": "en"
+        },
+        {
+          "t": 9464,
+          "w": "güzel"
+        },
+        {
+          "t": 9862,
+          "w": "rüyaları"
+        },
+        {
+          "t": 10398,
+          "w": "görebiliriz"
+        },
+        {
+          "t": 11318,
+          "w": "diyerek"
+        },
+        {
+          "t": 11799,
+          "w": "uykuya"
+        },
+        {
+          "t": 12184,
+          "w": "dalmış"
+        }
+      ]
+    },
+    "bir varmış, bir yokmuş... yeşil tepelerin ardındaki bulut çiftliği’nden gelen cam süt şişeleri, sabah erkenden mahalle marketinin serin dolabına dizilirmiş.": {
+      "url": "/assets/audio/gemini-market-p1.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Bir"
+        },
+        {
+          "t": 352,
+          "w": "varmış"
+        },
+        {
+          "t": 970,
+          "w": "bir"
+        },
+        {
+          "t": 1258,
+          "w": "yokmuş"
+        },
+        {
+          "t": 2925,
+          "w": "Yeşil"
+        },
+        {
+          "t": 3310,
+          "w": "tepelerin"
+        },
+        {
+          "t": 3859,
+          "w": "ardındaki"
+        },
+        {
+          "t": 4450,
+          "w": "Bulut"
+        },
+        {
+          "t": 4752,
+          "w": "Çiftliği’nden"
+        },
+        {
+          "t": 5467,
+          "w": "gelen"
+        },
+        {
+          "t": 5796,
+          "w": "cam"
+        },
+        {
+          "t": 6098,
+          "w": "süt"
+        },
+        {
+          "t": 6318,
+          "w": "şişeleri"
+        },
+        {
+          "t": 7197,
+          "w": "sabah"
+        },
+        {
+          "t": 7568,
+          "w": "erkenden"
+        },
+        {
+          "t": 8228,
+          "w": "mahalle"
+        },
+        {
+          "t": 8640,
+          "w": "marketinin"
+        },
+        {
+          "t": 9285,
+          "w": "serin"
+        },
+        {
+          "t": 9615,
+          "w": "dolabına"
+        },
+        {
+          "t": 10054,
+          "w": "dizilirmiş"
+        }
+      ]
+    },
+    "kırmızı elmalar parıl parıl gülümserken sarı terazi “tıkır tıkır!” diye tartım yaparmış. “en taze meyveler ve sıcacık köy ekmeği burada!” dermiş manav amca.": {
+      "url": "/assets/audio/story-market-p2.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Kırmızı"
+        },
+        {
+          "t": 544,
+          "w": "elmalar"
+        },
+        {
+          "t": 1080,
+          "w": "parıl"
+        },
+        {
+          "t": 1396,
+          "w": "parıl"
+        },
+        {
+          "t": 1712,
+          "w": "gülümserken"
+        },
+        {
+          "t": 2550,
+          "w": "sarı"
+        },
+        {
+          "t": 2797,
+          "w": "terazi"
+        },
+        {
+          "t": 3415,
+          "w": "Tıkır"
+        },
+        {
+          "t": 3731,
+          "w": "tıkır"
+        },
+        {
+          "t": 4335,
+          "w": "diye"
+        },
+        {
+          "t": 4651,
+          "w": "tartım"
+        },
+        {
+          "t": 5063,
+          "w": "yaparmış"
+        },
+        {
+          "t": 7129,
+          "w": "En"
+        },
+        {
+          "t": 7335,
+          "w": "taze"
+        },
+        {
+          "t": 7706,
+          "w": "meyveler"
+        },
+        {
+          "t": 8269,
+          "w": "ve"
+        },
+        {
+          "t": 8420,
+          "w": "sıcacık"
+        },
+        {
+          "t": 8914,
+          "w": "köy"
+        },
+        {
+          "t": 9134,
+          "w": "ekmeği"
+        },
+        {
+          "t": 9505,
+          "w": "burada"
+        },
+        {
+          "t": 10082,
+          "w": "dermiş"
+        },
+        {
+          "t": 10549,
+          "w": "manav"
+        },
+        {
+          "t": 10851,
+          "w": "amca"
+        }
+      ]
+    },
+    "zumi renkli şekerlemelere bakıp gülümsemiş: “bugün listemizde süt, peynir, elma ve ekmek var! sağlıklı yiyecekler bizi çok güçlü yapar!” demiş.": {
+      "url": "/assets/audio/gemini-market-p3.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Zumi"
+        },
+        {
+          "t": 407,
+          "w": "renkli"
+        },
+        {
+          "t": 764,
+          "w": "şekerlemelere"
+        },
+        {
+          "t": 1602,
+          "w": "bakıp"
+        },
+        {
+          "t": 1931,
+          "w": "gülümsemiş"
+        },
+        {
+          "t": 2893,
+          "w": "Bugün"
+        },
+        {
+          "t": 3250,
+          "w": "listemizde"
+        },
+        {
+          "t": 3909,
+          "w": "süt"
+        },
+        {
+          "t": 4376,
+          "w": "peynir"
+        },
+        {
+          "t": 5063,
+          "w": "elma"
+        },
+        {
+          "t": 5407,
+          "w": "ve"
+        },
+        {
+          "t": 5517,
+          "w": "ekmek"
+        },
+        {
+          "t": 5860,
+          "w": "var"
+        },
+        {
+          "t": 7458,
+          "w": "Sağlıklı"
+        },
+        {
+          "t": 8008,
+          "w": "yiyecekler"
+        },
+        {
+          "t": 8667,
+          "w": "bizi"
+        },
+        {
+          "t": 8956,
+          "w": "çok"
+        },
+        {
+          "t": 9189,
+          "w": "güçlü"
+        },
+        {
+          "t": 9560,
+          "w": "yapar"
+        },
+        {
+          "t": 10054,
+          "w": "demiş"
+        }
+      ]
+    },
+    "hasır sepet sağlıklı yiyeceklerle dolunca kasadaki altın zil “çın çın!” diye çalmış! zumi’nin roketi otuz yıldız yakıtı daha kazanmış!": {
+      "url": "/assets/audio/gemini-market-p4.wav",
+      "provider": "gemini",
+      "words": [
+        {
+          "t": 104,
+          "w": "Hasır"
+        },
+        {
+          "t": 475,
+          "w": "sepet"
+        },
+        {
+          "t": 846,
+          "w": "sağlıklı"
+        },
+        {
+          "t": 1327,
+          "w": "yiyeceklerle"
+        },
+        {
+          "t": 2055,
+          "w": "dolunca"
+        },
+        {
+          "t": 2495,
+          "w": "kasadaki"
+        },
+        {
+          "t": 3017,
+          "w": "altın"
+        },
+        {
+          "t": 3429,
+          "w": "zil"
+        },
+        {
+          "t": 3813,
+          "w": "Çın"
+        },
+        {
+          "t": 4074,
+          "w": "çın"
+        },
+        {
+          "t": 4500,
+          "w": "diye"
+        },
+        {
+          "t": 4802,
+          "w": "çalmış"
+        },
+        {
+          "t": 6730,
+          "w": "Zumi’nin"
+        },
+        {
+          "t": 7225,
+          "w": "roketi"
+        },
+        {
+          "t": 7692,
+          "w": "otuz"
+        },
+        {
+          "t": 8063,
+          "w": "yıldız"
+        },
+        {
+          "t": 8447,
+          "w": "yakıtı"
+        },
+        {
+          "t": 8832,
+          "w": "daha"
+        },
+        {
+          "t": 9093,
+          "w": "kazanmış"
+        }
+      ]
+    },
+    "bir varmış, bir yokmuş... altın güneş ışıkları mutfağa dolarken nane yeşili ekmek kızartma makinesi “ting!” diye zıplamış! mis gibi tereyağlı ekmek kokusu her yanı sarmış.": {
+      "url": "/assets/audio/story-kitchen-p1.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Bir"
+        },
+        {
+          "t": 352,
+          "w": "varmış"
+        },
+        {
+          "t": 970,
+          "w": "bir"
+        },
+        {
+          "t": 1258,
+          "w": "yokmuş"
+        },
+        {
+          "t": 2925,
+          "w": "Altın"
+        },
+        {
+          "t": 3296,
+          "w": "güneş"
+        },
+        {
+          "t": 3653,
+          "w": "ışıkları"
+        },
+        {
+          "t": 4134,
+          "w": "mutfağa"
+        },
+        {
+          "t": 4532,
+          "w": "dolarken"
+        },
+        {
+          "t": 5206,
+          "w": "nane"
+        },
+        {
+          "t": 5576,
+          "w": "yeşili"
+        },
+        {
+          "t": 5920,
+          "w": "ekmek"
+        },
+        {
+          "t": 6277,
+          "w": "kızartma"
+        },
+        {
+          "t": 6785,
+          "w": "makinesi"
+        },
+        {
+          "t": 7417,
+          "w": "Ting"
+        },
+        {
+          "t": 7815,
+          "w": "diye"
+        },
+        {
+          "t": 8090,
+          "w": "zıplamış"
+        },
+        {
+          "t": 9972,
+          "w": "Mis"
+        },
+        {
+          "t": 10261,
+          "w": "gibi"
+        },
+        {
+          "t": 10508,
+          "w": "tereyağlı"
+        },
+        {
+          "t": 11140,
+          "w": "ekmek"
+        },
+        {
+          "t": 11524,
+          "w": "kokusu"
+        },
+        {
+          "t": 12060,
+          "w": "her"
+        },
+        {
+          "t": 12390,
+          "w": "yanı"
+        },
+        {
+          "t": 12623,
+          "w": "sarmış"
+        }
+      ]
+    },
+    "döküm tavada cızırdayan yumurta tıpkı küçük bir sabah güneşine benziyormuş. zumi neşeyle alkışlamış: “harika kokuyor!” demiş.": {
+      "url": "/assets/audio/story-kitchen-p2.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Döküm"
+        },
+        {
+          "t": 462,
+          "w": "tavada"
+        },
+        {
+          "t": 846,
+          "w": "cızırdayan"
+        },
+        {
+          "t": 1519,
+          "w": "yumurta"
+        },
+        {
+          "t": 2000,
+          "w": "tıpkı"
+        },
+        {
+          "t": 2357,
+          "w": "küçük"
+        },
+        {
+          "t": 2701,
+          "w": "bir"
+        },
+        {
+          "t": 2811,
+          "w": "sabah"
+        },
+        {
+          "t": 3181,
+          "w": "güneşine"
+        },
+        {
+          "t": 3690,
+          "w": "benziyormuş"
+        },
+        {
+          "t": 5851,
+          "w": "Zumi"
+        },
+        {
+          "t": 6153,
+          "w": "neşeyle"
+        },
+        {
+          "t": 6593,
+          "w": "alkışlamış"
+        },
+        {
+          "t": 7554,
+          "w": "Harika"
+        },
+        {
+          "t": 8035,
+          "w": "kokuyor"
+        },
+        {
+          "t": 8750,
+          "w": "demiş"
+        }
+      ]
+    },
+    "ahşap tahtada kırmızı domatesler, çıtır yeşil salatalıklar ve beyaz peynir tabağı maydanoz yapraklarıyla süslenmiş. sofra adeta bir gökkuşağına dönüşmüş!": {
+      "url": "/assets/audio/story-kitchen-p3.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Ahşap"
+        },
+        {
+          "t": 558,
+          "w": "tahtada"
+        },
+        {
+          "t": 1011,
+          "w": "kırmızı"
+        },
+        {
+          "t": 1451,
+          "w": "domatesler"
+        },
+        {
+          "t": 2495,
+          "w": "çıtır"
+        },
+        {
+          "t": 2852,
+          "w": "yeşil"
+        },
+        {
+          "t": 3195,
+          "w": "salatalıklar"
+        },
+        {
+          "t": 4102,
+          "w": "ve"
+        },
+        {
+          "t": 4253,
+          "w": "beyaz"
+        },
+        {
+          "t": 4637,
+          "w": "peynir"
+        },
+        {
+          "t": 4995,
+          "w": "tabağı"
+        },
+        {
+          "t": 5352,
+          "w": "maydanoz"
+        },
+        {
+          "t": 5901,
+          "w": "yapraklarıyla"
+        },
+        {
+          "t": 6657,
+          "w": "süslenmiş"
+        },
+        {
+          "t": 9230,
+          "w": "Sofra"
+        },
+        {
+          "t": 9711,
+          "w": "adeta"
+        },
+        {
+          "t": 10315,
+          "w": "bir"
+        },
+        {
+          "t": 10480,
+          "w": "gökkuşağına"
+        },
+        {
+          "t": 11195,
+          "w": "dönüşmüş"
+        }
+      ]
+    },
+    "mavi çiçekli sürahiden taze sütler bardaklara dolmuş. “afiyet olsun!” demiş zumi. güne sağlıklı kahvaltıyla başlayan çocuklar tüm gün yıldız gibi parlamış!": {
+      "url": "/assets/audio/story-kitchen-p4.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Mavi"
+        },
+        {
+          "t": 475,
+          "w": "çiçekli"
+        },
+        {
+          "t": 984,
+          "w": "sürahiden"
+        },
+        {
+          "t": 1712,
+          "w": "taze"
+        },
+        {
+          "t": 2110,
+          "w": "sütler"
+        },
+        {
+          "t": 2563,
+          "w": "bardaklara"
+        },
+        {
+          "t": 3195,
+          "w": "dolmuş"
+        },
+        {
+          "t": 4972,
+          "w": "Afiyet"
+        },
+        {
+          "t": 5412,
+          "w": "olsun"
+        },
+        {
+          "t": 6030,
+          "w": "demiş"
+        },
+        {
+          "t": 6428,
+          "w": "Zumi"
+        },
+        {
+          "t": 7953,
+          "w": "Güne"
+        },
+        {
+          "t": 8228,
+          "w": "sağlıklı"
+        },
+        {
+          "t": 8708,
+          "w": "kahvaltıyla"
+        },
+        {
+          "t": 9450,
+          "w": "başlayan"
+        },
+        {
+          "t": 10013,
+          "w": "çocuklar"
+        },
+        {
+          "t": 10631,
+          "w": "tüm"
+        },
+        {
+          "t": 10920,
+          "w": "gün"
+        },
+        {
+          "t": 11126,
+          "w": "yıldız"
+        },
+        {
+          "t": 11524,
+          "w": "gibi"
+        },
+        {
+          "t": 11717,
+          "w": "parlamış"
+        }
+      ]
+    },
+    "küçük uzaylı zumi uzayda gezerken gemisi pırıltı yedi nin yıldız yakıtı bitti ve küçük mor bir asteroide indi.": {
+      "url": "/assets/audio/map-story-1.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Küçük"
+        },
+        {
+          "t": 434,
+          "w": "uzaylı"
+        },
+        {
+          "t": 846,
+          "w": "Zumi"
+        },
+        {
+          "t": 1148,
+          "w": "uzayda"
+        },
+        {
+          "t": 1602,
+          "w": "gezerken"
+        },
+        {
+          "t": 2220,
+          "w": "gemisi"
+        },
+        {
+          "t": 2604,
+          "w": "Pırıltı"
+        },
+        {
+          "t": 3044,
+          "w": "Yedi"
+        },
+        {
+          "t": 3319,
+          "w": "nin"
+        },
+        {
+          "t": 3539,
+          "w": "yıldız"
+        },
+        {
+          "t": 3951,
+          "w": "yakıtı"
+        },
+        {
+          "t": 4321,
+          "w": "bitti"
+        },
+        {
+          "t": 4885,
+          "w": "ve"
+        },
+        {
+          "t": 5063,
+          "w": "küçük"
+        },
+        {
+          "t": 5393,
+          "w": "mor"
+        },
+        {
+          "t": 5640,
+          "w": "bir"
+        },
+        {
+          "t": 5778,
+          "w": "asteroide"
+        },
+        {
+          "t": 6409,
+          "w": "indi"
+        }
+      ]
+    },
+    "çok uzaktaki yemyeşil ev gezegeninde, zumi nin ailesi mantar evlerinin önünde teleskopla yolunu gözlüyor.": {
+      "url": "/assets/audio/map-story-2.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Çok"
+        },
+        {
+          "t": 297,
+          "w": "uzaktaki"
+        },
+        {
+          "t": 901,
+          "w": "yemyeşil"
+        },
+        {
+          "t": 1451,
+          "w": "Ev"
+        },
+        {
+          "t": 1670,
+          "w": "Gezegeninde"
+        },
+        {
+          "t": 2701,
+          "w": "Zumi"
+        },
+        {
+          "t": 3017,
+          "w": "nin"
+        },
+        {
+          "t": 3236,
+          "w": "ailesi"
+        },
+        {
+          "t": 3758,
+          "w": "mantar"
+        },
+        {
+          "t": 4184,
+          "w": "evlerinin"
+        },
+        {
+          "t": 4720,
+          "w": "önünde"
+        },
+        {
+          "t": 5132,
+          "w": "teleskopla"
+        },
+        {
+          "t": 5791,
+          "w": "yolunu"
+        },
+        {
+          "t": 6107,
+          "w": "gözlüyor"
+        }
+      ]
+    },
+    "sen odadaki eşyaları doğru kutulara topladıkça yıldız yakıtı kazanacaksın. gemimiz haritada yıldız taşlarını geçerek zumi yi evine ulaştıracak!": {
+      "url": "/assets/audio/map-story-3.mp3",
+      "words": [
+        {
+          "t": 104,
+          "w": "Sen"
+        },
+        {
+          "t": 420,
+          "w": "odadaki"
+        },
+        {
+          "t": 887,
+          "w": "eşyaları"
+        },
+        {
+          "t": 1533,
+          "w": "doğru"
+        },
+        {
+          "t": 1849,
+          "w": "kutulara"
+        },
+        {
+          "t": 2330,
+          "w": "topladıkça"
+        },
+        {
+          "t": 3017,
+          "w": "Yıldız"
+        },
+        {
+          "t": 3415,
+          "w": "Yakıtı"
+        },
+        {
+          "t": 3731,
+          "w": "kazanacaksın"
+        },
+        {
+          "t": 5837,
+          "w": "Gemimiz"
+        },
+        {
+          "t": 6291,
+          "w": "haritada"
+        },
+        {
+          "t": 6758,
+          "w": "yıldız"
+        },
+        {
+          "t": 7197,
+          "w": "taşlarını"
+        },
+        {
+          "t": 7761,
+          "w": "geçerek"
+        },
+        {
+          "t": 8255,
+          "w": "Zumi"
+        },
+        {
+          "t": 8543,
+          "w": "yi"
+        },
+        {
+          "t": 8667,
+          "w": "evine"
+        },
+        {
+          "t": 8969,
+          "w": "ulaştıracak"
+        }
+      ]
+    },
+    "merhaba! ben zumi! ev gezegenimdeki aileme kavuşmam için gezegen görevlerine dokunup yıldız yakıtı toplar mısın?": {
+      "url": "/assets/audio/zumi-base-hello.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Merhaba"
+        },
+        {
+          "t": 1709,
+          "w": "Ben"
+        },
+        {
+          "t": 1977,
+          "w": "Zumi"
+        },
+        {
+          "t": 3443,
+          "w": "Ev"
+        },
+        {
+          "t": 3647,
+          "w": "Gezegenimdeki"
+        },
+        {
+          "t": 4387,
+          "w": "aileme"
+        },
+        {
+          "t": 4910,
+          "w": "kavuşmam"
+        },
+        {
+          "t": 5369,
+          "w": "için"
+        },
+        {
+          "t": 5650,
+          "w": "gezegen"
+        },
+        {
+          "t": 6109,
+          "w": "görevlerine"
+        },
+        {
+          "t": 6696,
+          "w": "dokunup"
+        },
+        {
+          "t": 7117,
+          "w": "yıldız"
+        },
+        {
+          "t": 7449,
+          "w": "yakıtı"
+        },
+        {
+          "t": 7755,
+          "w": "toplar"
+        },
+        {
+          "t": 8163,
+          "w": "mısın"
+        }
+      ]
+    },
+    "yaşasın! yakıtımız doldu! haritaya dokun, ev gezegenime uçalım!": {
+      "url": "/assets/audio/zumi-base-ready.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Yaşasın"
+        },
+        {
+          "t": 1747,
+          "w": "Yakıtımız"
+        },
+        {
+          "t": 2334,
+          "w": "doldu"
+        },
+        {
+          "t": 3864,
+          "w": "Haritaya"
+        },
+        {
+          "t": 4349,
+          "w": "dokun"
+        },
+        {
+          "t": 4872,
+          "w": "Ev"
+        },
+        {
+          "t": 5063,
+          "w": "Gezegenime"
+        },
+        {
+          "t": 5637,
+          "w": "uçalım"
+        }
+      ]
+    },
+    "i̇şte benim ev gezegenim! mantar evimizde annem, babam ve kardeşim teleskopla beni bekliyor. yıldız taşlarını doldurup eve uçalım!": {
+      "url": "/assets/audio/zumi-map-home.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "İşte"
+        },
+        {
+          "t": 432,
+          "w": "benim"
+        },
+        {
+          "t": 777,
+          "w": "Ev"
+        },
+        {
+          "t": 968,
+          "w": "Gezegenim"
+        },
+        {
+          "t": 2640,
+          "w": "Mantar"
+        },
+        {
+          "t": 3048,
+          "w": "evimizde"
+        },
+        {
+          "t": 3520,
+          "w": "annem"
+        },
+        {
+          "t": 4081,
+          "w": "babam"
+        },
+        {
+          "t": 4489,
+          "w": "ve"
+        },
+        {
+          "t": 4617,
+          "w": "kardeşim"
+        },
+        {
+          "t": 5140,
+          "w": "teleskopla"
+        },
+        {
+          "t": 5739,
+          "w": "beni"
+        },
+        {
+          "t": 5943,
+          "w": "bekliyor"
+        },
+        {
+          "t": 7602,
+          "w": "Yıldız"
+        },
+        {
+          "t": 8010,
+          "w": "taşlarını"
+        },
+        {
+          "t": 8545,
+          "w": "doldurup"
+        },
+        {
+          "t": 9081,
+          "w": "eve"
+        },
+        {
+          "t": 9298,
+          "w": "uçalım"
+        }
+      ]
+    },
+    "yaşasın! yakıtımız tamamen doldu ve zumi ev gezegenindeki ailesine kavuştu!": {
+      "url": "/assets/audio/zumi-map-home-done.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Yaşasın"
+        },
+        {
+          "t": 1747,
+          "w": "Yakıtımız"
+        },
+        {
+          "t": 2283,
+          "w": "tamamen"
+        },
+        {
+          "t": 2806,
+          "w": "doldu"
+        },
+        {
+          "t": 3316,
+          "w": "ve"
+        },
+        {
+          "t": 3482,
+          "w": "Zumi"
+        },
+        {
+          "t": 3762,
+          "w": "Ev"
+        },
+        {
+          "t": 3992,
+          "w": "Gezegenindeki"
+        },
+        {
+          "t": 4732,
+          "w": "ailesine"
+        },
+        {
+          "t": 5280,
+          "w": "kavuştu"
+        }
+      ]
+    },
+    "odamızı üç aşamada pırıl pırıl yapalım! birinci aşama: yerdeki kıyafetleri, oyuncakları ve çöpleri doğru kutulara sürükleyelim!": {
+      "url": "/assets/audio/zumi-room-intro.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Odamızı"
+        },
+        {
+          "t": 636,
+          "w": "üç"
+        },
+        {
+          "t": 879,
+          "w": "aşamada"
+        },
+        {
+          "t": 1363,
+          "w": "pırıl"
+        },
+        {
+          "t": 1657,
+          "w": "pırıl"
+        },
+        {
+          "t": 1950,
+          "w": "yapalım"
+        },
+        {
+          "t": 3469,
+          "w": "Birinci"
+        },
+        {
+          "t": 3852,
+          "w": "aşama"
+        },
+        {
+          "t": 4668,
+          "w": "yerdeki"
+        },
+        {
+          "t": 5102,
+          "w": "kıyafetleri"
+        },
+        {
+          "t": 6109,
+          "w": "oyuncakları"
+        },
+        {
+          "t": 6747,
+          "w": "ve"
+        },
+        {
+          "t": 6875,
+          "w": "çöpleri"
+        },
+        {
+          "t": 7283,
+          "w": "doğru"
+        },
+        {
+          "t": 7576,
+          "w": "kutulara"
+        },
+        {
+          "t": 7971,
+          "w": "sürükleyelim"
+        }
+      ]
+    },
+    "muhteşem! her üç aşamayı da tamamladın! odamız masal kitabı gibi tertemiz oldu ve kırk yıldız yakıtı kazandık!": {
+      "url": "/assets/audio/zumi-room-win.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Muhteşem"
+        },
+        {
+          "t": 1798,
+          "w": "Her"
+        },
+        {
+          "t": 2066,
+          "w": "üç"
+        },
+        {
+          "t": 2283,
+          "w": "aşamayı"
+        },
+        {
+          "t": 2704,
+          "w": "da"
+        },
+        {
+          "t": 2857,
+          "w": "tamamladın"
+        },
+        {
+          "t": 4579,
+          "w": "Odamız"
+        },
+        {
+          "t": 5000,
+          "w": "masal"
+        },
+        {
+          "t": 5357,
+          "w": "kitabı"
+        },
+        {
+          "t": 5688,
+          "w": "gibi"
+        },
+        {
+          "t": 5918,
+          "w": "tertemiz"
+        },
+        {
+          "t": 6441,
+          "w": "oldu"
+        },
+        {
+          "t": 6913,
+          "w": "ve"
+        },
+        {
+          "t": 7104,
+          "w": "kırk"
+        },
+        {
+          "t": 7359,
+          "w": "yıldız"
+        },
+        {
+          "t": 7704,
+          "w": "yakıtı"
+        },
+        {
+          "t": 7997,
+          "w": "kazandık"
+        }
+      ]
+    },
+    "yaşasın! birinci aşama tamamlandı, yerdeki tüm eşyaları topladın! şimdi ikinci aşamadayız: yatağın üzerindeki yorgana, bulut yastığa ve kediciğe dokun!": {
+      "url": "/assets/audio/zumi-room-stage2.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Yaşasın"
+        },
+        {
+          "t": 1747,
+          "w": "Birinci"
+        },
+        {
+          "t": 2142,
+          "w": "aşama"
+        },
+        {
+          "t": 2500,
+          "w": "tamamlandı"
+        },
+        {
+          "t": 3469,
+          "w": "yerdeki"
+        },
+        {
+          "t": 3941,
+          "w": "tüm"
+        },
+        {
+          "t": 4183,
+          "w": "eşyaları"
+        },
+        {
+          "t": 4719,
+          "w": "topladın"
+        },
+        {
+          "t": 6326,
+          "w": "Şimdi"
+        },
+        {
+          "t": 6734,
+          "w": "ikinci"
+        },
+        {
+          "t": 7117,
+          "w": "aşamadayız"
+        },
+        {
+          "t": 8061,
+          "w": "yatağın"
+        },
+        {
+          "t": 8456,
+          "w": "üzerindeki"
+        },
+        {
+          "t": 9017,
+          "w": "yorgana"
+        },
+        {
+          "t": 9642,
+          "w": "bulut"
+        },
+        {
+          "t": 9961,
+          "w": "yastığa"
+        },
+        {
+          "t": 10420,
+          "w": "ve"
+        },
+        {
+          "t": 10561,
+          "w": "kediciğe"
+        },
+        {
+          "t": 11033,
+          "w": "dokun"
+        }
+      ]
+    },
+    "harika! renkli yorganımızı düzelttik. şimdi başucundaki bulut yastığı kabartalım!": {
+      "url": "/assets/audio/zumi-room-quilt.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Harika"
+        },
+        {
+          "t": 1734,
+          "w": "Renkli"
+        },
+        {
+          "t": 2206,
+          "w": "yorganımızı"
+        },
+        {
+          "t": 2844,
+          "w": "düzelttik"
+        },
+        {
+          "t": 4681,
+          "w": "Şimdi"
+        },
+        {
+          "t": 5051,
+          "w": "başucundaki"
+        },
+        {
+          "t": 5739,
+          "w": "bulut"
+        },
+        {
+          "t": 6058,
+          "w": "yastığı"
+        },
+        {
+          "t": 6441,
+          "w": "kabartalım"
+        }
+      ]
+    },
+    "bulut yastığımız puf puf oldu! şimdi minderindeki kediciğe dokunup onu sevelim!": {
+      "url": "/assets/audio/zumi-room-pillow.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Bulut"
+        },
+        {
+          "t": 419,
+          "w": "yastığımız"
+        },
+        {
+          "t": 1044,
+          "w": "puf"
+        },
+        {
+          "t": 1287,
+          "w": "puf"
+        },
+        {
+          "t": 1491,
+          "w": "oldu"
+        },
+        {
+          "t": 2895,
+          "w": "Şimdi"
+        },
+        {
+          "t": 3278,
+          "w": "minderindeki"
+        },
+        {
+          "t": 3928,
+          "w": "kediciğe"
+        },
+        {
+          "t": 4400,
+          "w": "dokunup"
+        },
+        {
+          "t": 4834,
+          "w": "onu"
+        },
+        {
+          "t": 5038,
+          "w": "sevelim"
+        }
+      ]
+    },
+    "kediciğimiz çok mutlu oldu! i̇kinci aşama tamamlandı! şimdi halıdaki yıldız tozlarını süpürüp gece lambasını kontrol edelim!": {
+      "url": "/assets/audio/zumi-room-cat.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Kediciğimiz"
+        },
+        {
+          "t": 726,
+          "w": "çok"
+        },
+        {
+          "t": 955,
+          "w": "mutlu"
+        },
+        {
+          "t": 1274,
+          "w": "oldu"
+        },
+        {
+          "t": 2755,
+          "w": "İkinci"
+        },
+        {
+          "t": 3201,
+          "w": "aşama"
+        },
+        {
+          "t": 3584,
+          "w": "tamamlandı"
+        },
+        {
+          "t": 5420,
+          "w": "Şimdi"
+        },
+        {
+          "t": 5803,
+          "w": "halıdaki"
+        },
+        {
+          "t": 6301,
+          "w": "yıldız"
+        },
+        {
+          "t": 6670,
+          "w": "tozlarını"
+        },
+        {
+          "t": 7206,
+          "w": "süpürüp"
+        },
+        {
+          "t": 7653,
+          "w": "gece"
+        },
+        {
+          "t": 7908,
+          "w": "lambasını"
+        },
+        {
+          "t": 8469,
+          "w": "kontrol"
+        },
+        {
+          "t": 8966,
+          "w": "edelim"
+        }
+      ]
+    },
+    "mantar gece lambamız sıcacık parlıyor!": {
+      "url": "/assets/audio/zumi-room-lamp.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Mantar"
+        },
+        {
+          "t": 585,
+          "w": "gece"
+        },
+        {
+          "t": 866,
+          "w": "lambamız"
+        },
+        {
+          "t": 1427,
+          "w": "sıcacık"
+        },
+        {
+          "t": 1886,
+          "w": "parlıyor"
+        }
+      ]
+    },
+    "markete hoş geldin! üç aşamada alışveriş yapacağız. birinci aşama: sol taraftaki süt dolabının kapısını açıp sütleri ve peyniri sepete koyalım!": {
+      "url": "/assets/audio/zumi-market-intro.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Markete"
+        },
+        {
+          "t": 624,
+          "w": "hoş"
+        },
+        {
+          "t": 942,
+          "w": "geldin"
+        },
+        {
+          "t": 2461,
+          "w": "Üç"
+        },
+        {
+          "t": 2678,
+          "w": "aşamada"
+        },
+        {
+          "t": 3150,
+          "w": "alışveriş"
+        },
+        {
+          "t": 3762,
+          "w": "yapacağız"
+        },
+        {
+          "t": 5497,
+          "w": "Birinci"
+        },
+        {
+          "t": 5892,
+          "w": "aşama"
+        },
+        {
+          "t": 6619,
+          "w": "sol"
+        },
+        {
+          "t": 6900,
+          "w": "taraftaki"
+        },
+        {
+          "t": 7397,
+          "w": "süt"
+        },
+        {
+          "t": 7614,
+          "w": "dolabının"
+        },
+        {
+          "t": 8061,
+          "w": "kapısını"
+        },
+        {
+          "t": 8507,
+          "w": "açıp"
+        },
+        {
+          "t": 8775,
+          "w": "sütleri"
+        },
+        {
+          "t": 9362,
+          "w": "ve"
+        },
+        {
+          "t": 9528,
+          "w": "peyniri"
+        },
+        {
+          "t": 9897,
+          "w": "sepete"
+        },
+        {
+          "t": 10293,
+          "w": "koyalım"
+        }
+      ]
+    },
+    "süt dolabı açıldı! şimdi iki taze sütü ve peyniri hasır sepete sürükleyelim!": {
+      "url": "/assets/audio/zumi-market-fridge.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Süt"
+        },
+        {
+          "t": 368,
+          "w": "dolabı"
+        },
+        {
+          "t": 726,
+          "w": "açıldı"
+        },
+        {
+          "t": 2257,
+          "w": "Şimdi"
+        },
+        {
+          "t": 2704,
+          "w": "iki"
+        },
+        {
+          "t": 2920,
+          "w": "taze"
+        },
+        {
+          "t": 3303,
+          "w": "sütü"
+        },
+        {
+          "t": 3673,
+          "w": "ve"
+        },
+        {
+          "t": 3826,
+          "w": "peyniri"
+        },
+        {
+          "t": 4272,
+          "w": "hasır"
+        },
+        {
+          "t": 4604,
+          "w": "sepete"
+        },
+        {
+          "t": 4987,
+          "w": "sürükleyelim"
+        }
+      ]
+    },
+    "terazide tartım tamam! elmamız ve köy ekmeğimiz tam kıvamında. şimdi ikisini de sepete sürükleyebilirsin!": {
+      "url": "/assets/audio/zumi-market-weigh.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Terazide"
+        },
+        {
+          "t": 713,
+          "w": "tartım"
+        },
+        {
+          "t": 1159,
+          "w": "tamam"
+        },
+        {
+          "t": 2614,
+          "w": "Elmamız"
+        },
+        {
+          "t": 3137,
+          "w": "ve"
+        },
+        {
+          "t": 3290,
+          "w": "köy"
+        },
+        {
+          "t": 3507,
+          "w": "ekmeğimiz"
+        },
+        {
+          "t": 4043,
+          "w": "tam"
+        },
+        {
+          "t": 4311,
+          "w": "kıvamında"
+        },
+        {
+          "t": 5994,
+          "w": "Şimdi"
+        },
+        {
+          "t": 6428,
+          "w": "ikisini"
+        },
+        {
+          "t": 6900,
+          "w": "de"
+        },
+        {
+          "t": 7066,
+          "w": "sepete"
+        },
+        {
+          "t": 7487,
+          "w": "sürükleyebilirsin"
+        }
+      ]
+    },
+    "bip! tüm sağlıklı ürünlerimizi kasada kontrol ettik! şimdi sağ alttaki altın kasa ziline dokun!": {
+      "url": "/assets/audio/zumi-market-scan.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Bip"
+        },
+        {
+          "t": 1326,
+          "w": "Tüm"
+        },
+        {
+          "t": 1517,
+          "w": "sağlıklı"
+        },
+        {
+          "t": 1964,
+          "w": "ürünlerimizi"
+        },
+        {
+          "t": 2627,
+          "w": "kasada"
+        },
+        {
+          "t": 2997,
+          "w": "kontrol"
+        },
+        {
+          "t": 3520,
+          "w": "ettik"
+        },
+        {
+          "t": 5063,
+          "w": "Şimdi"
+        },
+        {
+          "t": 5459,
+          "w": "sağ"
+        },
+        {
+          "t": 5752,
+          "w": "alttaki"
+        },
+        {
+          "t": 6186,
+          "w": "altın"
+        },
+        {
+          "t": 6556,
+          "w": "kasa"
+        },
+        {
+          "t": 6862,
+          "w": "ziline"
+        },
+        {
+          "t": 7232,
+          "w": "dokun"
+        }
+      ]
+    },
+    "yaşasın! üç aşamalı sağlıklı market alışverişimizi tamamladık ve otuz yıldız yakıtı kazandık!": {
+      "url": "/assets/audio/zumi-market-win.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Yaşasın"
+        },
+        {
+          "t": 1747,
+          "w": "Üç"
+        },
+        {
+          "t": 1938,
+          "w": "aşamalı"
+        },
+        {
+          "t": 2359,
+          "w": "sağlıklı"
+        },
+        {
+          "t": 2844,
+          "w": "market"
+        },
+        {
+          "t": 3227,
+          "w": "alışverişimizi"
+        },
+        {
+          "t": 4017,
+          "w": "tamamladık"
+        },
+        {
+          "t": 4732,
+          "w": "ve"
+        },
+        {
+          "t": 4910,
+          "w": "otuz"
+        },
+        {
+          "t": 5242,
+          "w": "yıldız"
+        },
+        {
+          "t": 5586,
+          "w": "yakıtı"
+        },
+        {
+          "t": 5880,
+          "w": "kazandık"
+        }
+      ]
+    },
+    "güneşli mutfağımıza hoş geldin! üç aşamada kahvaltı hazırlayacağız. birinci aşama: ekmek kızartma makinesine ve tavaya ikişer kez dokunarak ekmeği kızartıp yumurtayı pişirelim!": {
+      "url": "/assets/audio/zumi-kitchen-intro.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Güneşli"
+        },
+        {
+          "t": 547,
+          "w": "mutfağımıza"
+        },
+        {
+          "t": 1287,
+          "w": "hoş"
+        },
+        {
+          "t": 1555,
+          "w": "geldin"
+        },
+        {
+          "t": 3010,
+          "w": "Üç"
+        },
+        {
+          "t": 3227,
+          "w": "aşamada"
+        },
+        {
+          "t": 3711,
+          "w": "kahvaltı"
+        },
+        {
+          "t": 4311,
+          "w": "hazırlayacağız"
+        },
+        {
+          "t": 6339,
+          "w": "Birinci"
+        },
+        {
+          "t": 6734,
+          "w": "aşama"
+        },
+        {
+          "t": 7423,
+          "w": "ekmek"
+        },
+        {
+          "t": 7818,
+          "w": "kızartma"
+        },
+        {
+          "t": 8316,
+          "w": "makinesine"
+        },
+        {
+          "t": 8954,
+          "w": "ve"
+        },
+        {
+          "t": 9107,
+          "w": "tavaya"
+        },
+        {
+          "t": 9451,
+          "w": "ikişer"
+        },
+        {
+          "t": 9961,
+          "w": "kez"
+        },
+        {
+          "t": 10178,
+          "w": "dokunarak"
+        },
+        {
+          "t": 10650,
+          "w": "ekmeği"
+        },
+        {
+          "t": 10994,
+          "w": "kızartıp"
+        },
+        {
+          "t": 11492,
+          "w": "yumurtayı"
+        },
+        {
+          "t": 11964,
+          "w": "pişirelim"
+        }
+      ]
+    },
+    "üç aşamayı da tamamlayıp harika bir kahvaltı tepsisi hazırladın! otuz yıldız yakıtı daha kazandık!": {
+      "url": "/assets/audio/zumi-kitchen-win.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Üç"
+        },
+        {
+          "t": 292,
+          "w": "aşamayı"
+        },
+        {
+          "t": 713,
+          "w": "da"
+        },
+        {
+          "t": 866,
+          "w": "tamamlayıp"
+        },
+        {
+          "t": 1440,
+          "w": "harika"
+        },
+        {
+          "t": 1874,
+          "w": "bir"
+        },
+        {
+          "t": 1988,
+          "w": "kahvaltı"
+        },
+        {
+          "t": 2537,
+          "w": "tepsisi"
+        },
+        {
+          "t": 2983,
+          "w": "hazırladın"
+        },
+        {
+          "t": 4681,
+          "w": "Otuz"
+        },
+        {
+          "t": 5000,
+          "w": "yıldız"
+        },
+        {
+          "t": 5382,
+          "w": "yakıtı"
+        },
+        {
+          "t": 5739,
+          "w": "daha"
+        },
+        {
+          "t": 5982,
+          "w": "kazandık"
+        }
+      ]
+    },
+    "çizgili çorap yıkanmak için çamaşır sepetine gitmek istiyor!": {
+      "url": "/assets/audio/zumi-hint-sock.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Çizgili"
+        },
+        {
+          "t": 560,
+          "w": "çorap"
+        },
+        {
+          "t": 904,
+          "w": "yıkanmak"
+        },
+        {
+          "t": 1376,
+          "w": "için"
+        },
+        {
+          "t": 1657,
+          "w": "Çamaşır"
+        },
+        {
+          "t": 2078,
+          "w": "Sepetine"
+        },
+        {
+          "t": 2562,
+          "w": "gitmek"
+        },
+        {
+          "t": 2894,
+          "w": "istiyor"
+        }
+      ]
+    },
+    "uzay tişörtü kirlenmiş, onu çamaşır sepetine bırakalım mı?": {
+      "url": "/assets/audio/zumi-hint-tshirt.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Uzay"
+        },
+        {
+          "t": 394,
+          "w": "tişörtü"
+        },
+        {
+          "t": 840,
+          "w": "kirlenmiş"
+        },
+        {
+          "t": 1746,
+          "w": "onu"
+        },
+        {
+          "t": 1950,
+          "w": "Çamaşır"
+        },
+        {
+          "t": 2358,
+          "w": "Sepetine"
+        },
+        {
+          "t": 2856,
+          "w": "bırakalım"
+        },
+        {
+          "t": 3328,
+          "w": "mı"
+        }
+      ]
+    },
+    "masal kitabı rafta durmayı çok sever! kitaplığı deneyelim.": {
+      "url": "/assets/audio/zumi-hint-book.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Masal"
+        },
+        {
+          "t": 496,
+          "w": "kitabı"
+        },
+        {
+          "t": 879,
+          "w": "rafta"
+        },
+        {
+          "t": 1223,
+          "w": "durmayı"
+        },
+        {
+          "t": 1657,
+          "w": "çok"
+        },
+        {
+          "t": 1861,
+          "w": "sever"
+        },
+        {
+          "t": 3380,
+          "w": "Kitaplığı"
+        },
+        {
+          "t": 3928,
+          "w": "deneyelim"
+        }
+      ]
+    },
+    "oyuncak roketin yeri kitaplık rafı!": {
+      "url": "/assets/audio/zumi-hint-rocket.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Oyuncak"
+        },
+        {
+          "t": 572,
+          "w": "roketin"
+        },
+        {
+          "t": 1070,
+          "w": "yeri"
+        },
+        {
+          "t": 1312,
+          "w": "Kitaplık"
+        },
+        {
+          "t": 1759,
+          "w": "rafı"
+        }
+      ]
+    },
+    "peluş ayıcık kitaplıktaki arkadaşlarının yanına gitmek istiyor.": {
+      "url": "/assets/audio/zumi-hint-teddy.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Peluş"
+        },
+        {
+          "t": 458,
+          "w": "ayıcık"
+        },
+        {
+          "t": 789,
+          "w": "Kitaplıktaki"
+        },
+        {
+          "t": 1491,
+          "w": "arkadaşlarının"
+        },
+        {
+          "t": 2371,
+          "w": "yanına"
+        },
+        {
+          "t": 2690,
+          "w": "gitmek"
+        },
+        {
+          "t": 3047,
+          "w": "istiyor"
+        }
+      ]
+    },
+    "muz kabuğu bir atık, onu çöp kutusuna atabiliriz!": {
+      "url": "/assets/audio/zumi-hint-banana.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Muz"
+        },
+        {
+          "t": 330,
+          "w": "kabuğu"
+        },
+        {
+          "t": 649,
+          "w": "bir"
+        },
+        {
+          "t": 802,
+          "w": "atık"
+        },
+        {
+          "t": 1338,
+          "w": "onu"
+        },
+        {
+          "t": 1542,
+          "w": "Çöp"
+        },
+        {
+          "t": 1784,
+          "w": "Kutusuna"
+        },
+        {
+          "t": 2205,
+          "w": "atabiliriz"
+        }
+      ]
+    },
+    "buruşuk kağıdı çöp kutusuna atarak odayı tertemiz yapalım!": {
+      "url": "/assets/audio/zumi-hint-paper.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Buruşuk"
+        },
+        {
+          "t": 470,
+          "w": "kağıdı"
+        },
+        {
+          "t": 840,
+          "w": "Çöp"
+        },
+        {
+          "t": 1070,
+          "w": "Kutusuna"
+        },
+        {
+          "t": 1529,
+          "w": "atarak"
+        },
+        {
+          "t": 1925,
+          "w": "odayı"
+        },
+        {
+          "t": 2218,
+          "w": "tertemiz"
+        },
+        {
+          "t": 2754,
+          "w": "yapalım"
+        }
+      ]
+    },
+    "boş meyve suyu kutusunun yeri çöp kutusu!": {
+      "url": "/assets/audio/zumi-hint-juice.mp3",
+      "words": [
+        {
+          "t": 101,
+          "w": "Boş"
+        },
+        {
+          "t": 407,
+          "w": "meyve"
+        },
+        {
+          "t": 726,
+          "w": "suyu"
+        },
+        {
+          "t": 981,
+          "w": "kutusunun"
+        },
+        {
+          "t": 1516,
+          "w": "yeri"
+        },
+        {
+          "t": 1759,
+          "w": "Çöp"
+        },
+        {
+          "t": 1976,
+          "w": "Kutusu"
+        }
+      ]
+    }
+  }
+}

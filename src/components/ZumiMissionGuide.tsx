@@ -62,16 +62,16 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
           <div className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#FFE07D] animate-ping opacity-70" />
         )}
 
-        {/* Zumi Character Illustration */}
+        {/* Zumi Character Illustration (Enlarged In-Mission Plan!) */}
         <AlienCharacter
           mood={isSpeaking || mood === 'cheering' ? 'cheering' : mood}
-          className="w-14 h-14 sm:w-16 sm:h-16 drop-shadow-[0_6px_8px_rgba(25,18,44,0.45)] relative z-10"
+          className="w-18 h-18 sm:w-20 sm:h-20 drop-shadow-[0_6px_8px_rgba(25,18,44,0.45)] relative z-10"
         />
 
         {/* 3D Floating Star Hover-Disk under Zumi's Boots */}
         <svg
           viewBox="0 0 80 22"
-          className="w-12 h-3.5 -mt-2 relative z-0"
+          className="w-15 h-4 -mt-2.5 relative z-0"
           fill="none"
           filter="url(#wc-soft)"
         >
@@ -110,10 +110,10 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
       <button
         type="button"
         onClick={handleTapZumi}
-        className={`relative flex-1 soft-3d-pill px-3.5 py-2 border-[2.5px] flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
+        className={`relative flex-1 soft-3d-pill px-4 py-2.5 border-[2.5px] flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
           isSpeaking
-            ? 'bg-[#FFFDF5] border-[#52AD82] shadow-[0_8px_22px_rgba(82,173,130,0.4)] scale-[1.01]'
-            : 'bg-[#FFF9ED]/95 border-[#E2C285] hover:bg-[#FFFDF5]'
+            ? 'bg-white border-[#52AD82] shadow-[0_8px_22px_rgba(82,173,130,0.4)] scale-[1.01]'
+            : 'bg-white border-[#E8C882] hover:bg-[#FFFDF8]'
         }`}
         title="Tekrar Dinlemek İçin Dokun"
       >
@@ -121,8 +121,8 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
         <div
           className={`w-3.5 h-3.5 rotate-45 absolute -left-2 top-1/2 -translate-y-1/2 border-l-[2.5px] border-b-[2.5px] ${
             isSpeaking
-              ? 'bg-[#FFFDF5] border-[#52AD82]'
-              : 'bg-[#FFF9ED] border-[#E2C285]'
+              ? 'bg-white border-[#52AD82]'
+              : 'bg-white border-[#E8C882]'
           }`}
         />
 
