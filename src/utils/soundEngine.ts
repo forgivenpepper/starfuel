@@ -6,9 +6,22 @@
 // - Smart fallback to Natural/Neural browser Web Speech API for custom user-edited texts
 // - Soft procedural fairy-tale music box / celesta ambience & papery page-turn SFX
 
+import {
+  generateGeminiTtsAudio,
+  loadAudioFromIdb,
+  loadGeminiApiKey,
+  loadGeminiTtsConfig,
+  saveAudioToIdb,
+} from './geminiTts';
+import {
+  generateElevenLabsTtsAudio,
+  loadElevenLabsConfig,
+} from './elevenLabsTts';
+
 type SpeakingListener = (isSpeaking: boolean) => void;
 
 export type StoryVoicePreset = 'masalci' | 'zumi' | 'ninni';
+export type LiveTtsProvider = 'elevenlabs' | 'gemini' | 'off';
 
 export interface VoiceOptionInfo {
   name: string;
@@ -50,7 +63,12 @@ interface NarrationSegment {
 const VOICE_PREFS_KEY = 'yildiz_yakiti_voice_prefs_v1';
 
 function normalizeLookupText(text: string): string {
-  return text.trim().toLowerCase().replace(/\s+/g, ' ');
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/\s+/g, ' ');
 }
 
 class SoundEngine {
@@ -60,11 +78,14 @@ class SoundEngine {
   private listeners: Set<SpeakingListener> = new Set();
   private fallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
-  // Storyteller preferences
+  // Storyteller & Studio Voice preferences
   private voicePreset: StoryVoicePreset = 'masalci';
   private preferredVoiceName: string = '';
   private storyMusicEnabled: boolean = true;
+  private liveTtsProvider: LiveTtsProvider = 'off';
   private cachedVoices: SpeechSynthesisVoice[] = [];
+  private liveCooldownUntil: number = 0;
+  private memoryAudioCache: Map<string, string> = new Map();
 
   // Pre-generated `tr-TR-EmelNeural` MP3 manifest
   private manifest: VoiceManifest | null = null;
@@ -114,7 +135,14 @@ class SoundEngine {
       .then((res) => (res.ok ? (res.json() as Promise<VoiceManifest>) : null))
       .then((data) => {
         if (data && data.byText) {
-          this.manifest = data;
+          const normalizedByText: Record<string, ManifestVoiceEntry> = {};
+          Object.entries(data.byText).forEach(([k, v]) => {
+            normalizedByText[normalizeLookupText(k)] = v;
+          });
+          this.manifest = {
+            voice: data.voice,
+            byText: normalizedByText,
+          };
         }
         return this.manifest;
       })
@@ -156,6 +184,15 @@ class SoundEngine {
       if (typeof parsed.storyMusicEnabled === 'boolean') {
         this.storyMusicEnabled = parsed.storyMusicEnabled;
       }
+      if (
+        parsed.liveTtsProvider === 'elevenlabs' ||
+        parsed.liveTtsProvider === 'gemini' ||
+        parsed.liveTtsProvider === 'off'
+      ) {
+        this.liveTtsProvider = parsed.liveTtsProvider;
+      } else if (loadElevenLabsConfig().apiKey) {
+        this.liveTtsProvider = 'elevenlabs';
+      }
     } catch {
       // ignore
     }
@@ -170,11 +207,87 @@ class SoundEngine {
           voicePreset: this.voicePreset,
           preferredVoiceName: this.preferredVoiceName,
           storyMusicEnabled: this.storyMusicEnabled,
+          liveTtsProvider: this.liveTtsProvider,
         })
       );
     } catch {
       // ignore
     }
+  }
+
+  public getLiveTtsProvider(): LiveTtsProvider {
+    return this.liveTtsProvider;
+  }
+
+  public setLiveTtsProvider(provider: LiveTtsProvider) {
+    this.liveTtsProvider = provider;
+    this.saveVoicePrefs();
+  }
+
+  /**
+   * Checks IndexedDB / memory cache for a previously live-synthesized natural studio voice,
+   * or synthesizes one on-the-fly with ElevenLabs / Gemini 2.5 Director TTS and caches it!
+   */
+  private async tryLiveStudioVoice(
+    text: string,
+    sessionId: number,
+    callbacks?: StoryNarrationCallbacks
+  ): Promise<boolean> {
+    if (this.liveTtsProvider === 'off' || this.muted) return false;
+    const normKey = normalizeLookupText(text);
+    const cacheKey = `live::${this.liveTtsProvider}::${normKey}`;
+
+    // 1. Instant memory or IndexedDB hit
+    let cachedUrl = this.memoryAudioCache.get(cacheKey) || (await loadAudioFromIdb(cacheKey));
+    if (cachedUrl) {
+      this.memoryAudioCache.set(cacheKey, cachedUrl);
+      if (this.narrationSessionId !== sessionId) return true;
+      this.playMasteredAudio(cachedUrl, sessionId, 1.0, text, undefined, callbacks);
+      return true;
+    }
+
+    // Respect rate-limit cooldown if API recently returned 429
+    if (Date.now() < this.liveCooldownUntil) {
+      return false;
+    }
+
+    try {
+      const elCfg = loadElevenLabsConfig();
+      const geminiKey = loadGeminiApiKey();
+
+      if (this.liveTtsProvider === 'elevenlabs' && elCfg.apiKey) {
+        const res = await generateElevenLabsTtsAudio({ text });
+        if (res.audioDataUrl) {
+          this.memoryAudioCache.set(cacheKey, res.audioDataUrl);
+          saveAudioToIdb(cacheKey, res.audioDataUrl);
+          if (this.narrationSessionId !== sessionId) return true;
+          this.playMasteredAudio(res.audioDataUrl, sessionId, 1.0, text, undefined, callbacks);
+          return true;
+        }
+      } else if (this.liveTtsProvider === 'gemini' && geminiKey) {
+        const gCfg = loadGeminiTtsConfig();
+        const res = await generateGeminiTtsAudio({
+          apiKey: geminiKey,
+          text,
+          voiceName: gCfg.voiceName,
+          stylePrompt: gCfg.stylePrompt,
+          model: gCfg.model,
+        });
+        if (res.audioDataUrl) {
+          this.memoryAudioCache.set(cacheKey, res.audioDataUrl);
+          saveAudioToIdb(cacheKey, res.audioDataUrl);
+          if (this.narrationSessionId !== sessionId) return true;
+          this.playMasteredAudio(res.audioDataUrl, sessionId, 1.0, text, undefined, callbacks);
+          return true;
+        }
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.includes('429') || msg.toLowerCase().includes('quota') || msg.toLowerCase().includes('rate')) {
+        this.liveCooldownUntil = Date.now() + 25000;
+      }
+    }
+    return false;
   }
 
   private getContext(): AudioContext | null {
@@ -361,19 +474,9 @@ class SoundEngine {
     }
   }
 
-  private getNeuralPlaybackRate(isStoryMode: boolean): number {
-    if (!isStoryMode) {
-      return this.voicePreset === 'ninni' ? 0.94 : 1.02;
-    }
-    switch (this.voicePreset) {
-      case 'zumi':
-        return 1.06;
-      case 'ninni':
-        return 0.89;
-      case 'masalci':
-      default:
-        return 0.98;
-    }
+  private getNeuralPlaybackRate(_isStoryMode: boolean, _isNaturalStudioAudio: boolean = false): number {
+    // Keep strictly 1.0x for natural un-warped playback (zero metallic browser time-stretch artifacts!)
+    return this.voicePreset === 'ninni' ? 0.95 : 1.0;
   }
 
   private clearNarrationTimers() {
@@ -594,11 +697,18 @@ class SoundEngine {
       if (this.narrationSessionId !== sessionId) return;
 
       const neuralMatch = manifest?.byText[normalizeLookupText(text)];
-      if (neuralMatch && !this.preferredVoiceName) {
+      const isStudioHumanMatch = Boolean(
+        neuralMatch &&
+          (neuralMatch.provider === 'gemini' ||
+            neuralMatch.url.includes('gemini-') ||
+            neuralMatch.url.includes('eleven-'))
+      );
+
+      if (neuralMatch && !this.preferredVoiceName && (isStudioHumanMatch || this.liveTtsProvider !== 'elevenlabs')) {
         this.playMasteredAudio(
           neuralMatch.url,
           sessionId,
-          this.getNeuralPlaybackRate(false),
+          this.getNeuralPlaybackRate(false, isStudioHumanMatch),
           text,
           neuralMatch.words,
           undefined,
@@ -607,7 +717,25 @@ class SoundEngine {
         return;
       }
 
-      this.speakViaBrowserTTS(text, sessionId);
+      // If missing from pre-generated manifest (e.g., new galaxy/level line) or user enabled ElevenLabs,
+      // try cached/live realistic studio TTS before falling back to browser TTS!
+      this.tryLiveStudioVoice(text, sessionId).then((played) => {
+        if (!played && this.narrationSessionId === sessionId) {
+          if (neuralMatch) {
+            this.playMasteredAudio(
+              neuralMatch.url,
+              sessionId,
+              1.0,
+              text,
+              neuralMatch.words,
+              undefined,
+              () => this.speakViaBrowserTTS(text, sessionId)
+            );
+          } else {
+            this.speakViaBrowserTTS(text, sessionId);
+          }
+        }
+      });
     };
 
     if (this.manifest) {
@@ -706,13 +834,20 @@ class SoundEngine {
     const runWithManifest = (manifest: VoiceManifest | null) => {
       if (this.narrationSessionId !== sessionId) return;
 
-      // Priority 2: Pre-generated `tr-TR-EmelNeural` MP3 with exact word-boundary karaoke sync!
+      // Priority 2: Pre-generated 24kHz Gemini / ElevenLabs / Neural audio
       const neuralMatch = manifest?.byText[normalizeLookupText(text)];
-      if (neuralMatch && !this.preferredVoiceName) {
+      const isStudioHumanMatch = Boolean(
+        neuralMatch &&
+          (neuralMatch.provider === 'gemini' ||
+            neuralMatch.url.includes('gemini-') ||
+            neuralMatch.url.includes('eleven-'))
+      );
+
+      if (neuralMatch && !this.preferredVoiceName && (isStudioHumanMatch || this.liveTtsProvider !== 'elevenlabs')) {
         this.playMasteredAudio(
           neuralMatch.url,
           sessionId,
-          this.getNeuralPlaybackRate(true),
+          this.getNeuralPlaybackRate(true, isStudioHumanMatch),
           text,
           neuralMatch.words,
           callbacks,
@@ -721,8 +856,24 @@ class SoundEngine {
         return;
       }
 
-      // Priority 3: Expressive sentence-by-sentence browser TTS
-      this.narrateStoryViaBrowserTTS(text, sessionId, callbacks);
+      // Priority 3: Cached or Live Realistic Studio Voice (ElevenLabs / Gemini 2.5 Director)
+      this.tryLiveStudioVoice(text, sessionId, callbacks).then((played) => {
+        if (!played && this.narrationSessionId === sessionId) {
+          if (neuralMatch) {
+            this.playMasteredAudio(
+              neuralMatch.url,
+              sessionId,
+              1.0,
+              text,
+              neuralMatch.words,
+              callbacks,
+              () => this.narrateStoryViaBrowserTTS(text, sessionId, callbacks)
+            );
+          } else {
+            this.narrateStoryViaBrowserTTS(text, sessionId, callbacks);
+          }
+        }
+      });
     };
 
     if (this.manifest) {

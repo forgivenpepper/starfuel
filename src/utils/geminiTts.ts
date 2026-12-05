@@ -1,6 +1,7 @@
-// Gemini TTS API Client (gemini-2.5-flash-preview-tts / gemini-2.5-pro-preview-tts)
-// Converts Gemini's raw 24kHz PCM (audio/L16) output into a clean playable WAV file
-// and persists generated studio voices in IndexedDB so they survive reloads without hitting localStorage limits.
+// Gemini 2.5 Studio Director TTS Client (gemini-2.5-flash-preview-tts / gemini-2.5-pro-preview-tts)
+// Uses structured [Audio Profile] + [Scene] + [Director's Notes] + [Transcript] prompting
+// for authentic, warm, human-sounding Istanbul Turkish narration at full native 24kHz PCM -> WAV,
+// plus IndexedDB persistence for zero-latency replay and zero redundant API calls.
 
 export type GeminiTtsModel =
   | 'gemini-2.5-flash-preview-tts'
@@ -13,48 +14,87 @@ export interface GeminiVoiceOption {
 }
 
 export const GEMINI_TTS_VOICES: GeminiVoiceOption[] = [
-  { id: 'Aoede', label: 'Aoede (Masalcı)', desc: 'Sıcak, masalsı ve akıcı kadın sesi' },
-  { id: 'Kore', label: 'Kore (Sevgi Dolu)', desc: 'Net, güven veren sıcak anlatıcı' },
-  { id: 'Leda', label: 'Leda (Yumuşak)', desc: 'Genç, yumuşak ve nazik ton' },
-  { id: 'Puck', label: 'Puck (Neşeli Zumi)', desc: 'Oyuncu, enerjik ve neşeli karakter' },
-  { id: 'Zephyr', label: 'Zephyr (Canlı)', desc: 'Parlak, berrak ve dinamik ses' },
-  { id: 'Sulafat', label: 'Sulafat (Ninni)', desc: 'Çok sakin, uyku öncesi huzurlu ton' },
+  { id: 'Aoede', label: 'Aoede (Açılış Masalcısı • Önerilen)', desc: 'İlk açılıştaki sıcak, gerçekçi masalcı sesi' },
+  { id: 'Sulafat', label: 'Sulafat (Yumuşak & Sıcak)', desc: 'Çok gerçekçi, yumuşak anne/masalcı tonu' },
+  { id: 'Vindemiatrix', label: 'Vindemiatrix (Huzurlu)', desc: 'Sakin, güven veren ve doğal nefesli ton' },
+  { id: 'Kore', label: 'Kore (Berrak & Sevgi Dolu)', desc: 'Net telaffuzlu, içten ve sıcak anlatıcı' },
+  { id: 'Zephyr', label: 'Zephyr (Canlı & Güler Yüzlü)', desc: 'Parlak, enerjik ve güler yüzlü ton' },
+  { id: 'Puck', label: 'Puck (Oyuncu Zumi)', desc: 'Neşeli, meraklı ve çocuksu arkadaş sesi' },
+  { id: 'Autonoe', label: 'Autonoe (Samimi Hikâyeci)', desc: 'Doğal sohbet havasında sıcak ses' },
 ];
 
 export const GEMINI_STYLE_PRESETS: { id: string; label: string; prompt: string }[] = [
   {
+    id: 'natural-mom',
+    label: '🤱 Gerçek Anne / Doğal Masalcı (Önerilen)',
+    prompt:
+      'Speak like a real, loving Turkish mother sitting right beside her 6-year-old child reading a picture book before sleep. Use completely natural, everyday Istanbul Turkish with gentle organic breathing, a subtle warm smile in the voice, soft natural pauses at commas and ellipses, and ZERO robotic announcer, radio-host, or overly theatrical cartoon tone.',
+  },
+  {
     id: 'storyteller',
     label: '✨ Sıcak Masalcı',
     prompt:
-      '5-7 yaşındaki bir çocuğa sevgi dolu, sıcak, masalsı ve akıcı bir Türkçe sesle oku. Diyalog kısımlarında hafifçe neşelen ve cümle aralarında doğal nefes ver:',
+      'Speak like a warm, intimate Turkish storybook narrator in a quiet cozy studio. Keep the pacing unhurried, human, and conversational with natural micro-pauses and soft emotional warmth on quoted dialogue. Never sound synthetic or rushed.',
   },
   {
     id: 'zumi',
-    label: '👽 Neşeli Zumi',
+    label: '👽 Samimi Arkadaş Zumi',
     prompt:
-      'Sevimli, meraklı ve çok neşeli küçük bir uzaylı arkadaş gibi, heyecanlı ve güler yüzlü bir Türkçe tonla çocuklara seslenerek oku:',
+      'Speak as a friendly, curious, gentle little space companion talking directly to a 6-year-old best friend in natural Istanbul Turkish. Warm, cheerful, genuinely smiling, and human — avoid shrill cartoon exaggeration or robotic pitch spikes.',
   },
   {
     id: 'lullaby',
     label: '🌙 Uyku / Ninni',
     prompt:
-      'Yatmadan önce bir çocuğa masal okur gibi çok yumuşak, yavaş, huzurlu ve rahatlatıcı bir Türkçe ses tonuyla fısıldamaya yakın sıcaklıkta oku:',
-  },
-  {
-    id: 'theatrical',
-    label: '🎭 Tiyatral',
-    prompt:
-      'Çocuk tiyatrosu anlatıcısı gibi canlı, ses efektlerini (Ting, Mırrr, Çın çın) vurgulayarak ve duyguları hissettirerek Türkçe oku:',
+      'Speak in a hushed, tender, unhurried bedtime voice in natural Istanbul Turkish, close to the microphone, soft breathy warmth, deeply soothing and calm.',
   },
 ];
 
 const API_KEY_STORAGE = 'yildiz_yakiti_gemini_api_key_v1';
-const TTS_CONFIG_STORAGE = 'yildiz_yakiti_gemini_tts_cfg_v1';
+const TTS_CONFIG_STORAGE = 'yildiz_yakiti_gemini_tts_cfg_v2';
 
 export interface GeminiTtsSavedConfig {
   model: GeminiTtsModel;
   voiceName: string;
   stylePrompt: string;
+}
+
+/**
+ * Normalizes Turkish text for natural human pronunciation before sending to TTS:
+ * - Expands hyphenated numbers like "Pırıltı-7" -> "Pırıltı Yedi"
+ * - Normalizes Turkish smart quotes and spacing
+ */
+export function prepareTurkishForNaturalSpeech(rawText: string): string {
+  let t = rawText.trim().replace(/\s+/g, ' ');
+  t = t.replace(/Pırıltı-7’nin/gi, 'Pırıltı Yedi’nin');
+  t = t.replace(/Pırıltı-7'nin/gi, 'Pırıltı Yedi’nin');
+  t = t.replace(/Pırıltı-7’yi/gi, 'Pırıltı Yedi’yi');
+  t = t.replace(/Pırıltı-7/gi, 'Pırıltı Yedi');
+  t = t.replace(/5-7/g, 'beş yedi');
+  t = t.replace(/%(\d+)/g, 'yüzde $1');
+  return t;
+}
+
+/**
+ * Builds Google's structured Director's Notes prompt so Gemini 2.5 TTS produces
+ * genuine human vocal acting instead of flat AI reading.
+ */
+export function buildDirectorTtsPrompt(text: string, stylePrompt?: string): string {
+  const spokenText = prepareTurkishForNaturalSpeech(text);
+  const direction = (stylePrompt && stylePrompt.trim()) || GEMINI_STYLE_PRESETS[0].prompt;
+
+  return `[Audio Profile]
+Speaker: A real native Istanbul Turkish speaker with a warm, gentle, intimate, natural human voice. No foreign accent, no robotic cadence, no radio-commercial or AI-assistant flatness.
+
+[Scene]
+Environment: A quiet, cozy, close-microphone home reading corner. Intimate acoustic warmth, relaxed and genuine presence.
+
+[Director's Notes]
+${direction}
+Important: Read ONLY the Turkish transcript below verbatim. Do not add greetings, explanations, or commentary. Take soft, natural human breaths at punctuation and let sentences flow organically.
+
+[Transcript]
+${spokenText}`;
 }
 
 export function loadGeminiApiKey(): string {
@@ -135,8 +175,13 @@ function bytesToBase64(bytes: Uint8Array): string {
 
 /**
  * Wraps raw 16-bit signed little-endian mono PCM bytes in a standard 44-byte RIFF/WAVE header.
+ * Keeps full native 24kHz studio sample rate so human breath & warmth are never lost.
  */
-function wrapPcmInWav(pcmBytes: Uint8Array, sampleRate: number = 24000, channels: number = 1): Uint8Array {
+function wrapPcmInWav(
+  pcmBytes: Uint8Array,
+  sampleRate: number = 24000,
+  channels: number = 1
+): Uint8Array {
   const bitsPerSample = 16;
   const byteRate = (sampleRate * channels * bitsPerSample) / 8;
   const blockAlign = (channels * bitsPerSample) / 8;
@@ -183,8 +228,8 @@ export interface GenerateGeminiTtsResult {
 }
 
 /**
- * Calls the Google Gemini TTS API directly from the browser using the user's API key
- * and returns a ready-to-play `data:audio/wav;base64,...` URL.
+ * Calls the Google Gemini TTS API directly from the browser using Director's Notes prompting
+ * and returns a crisp native 24kHz `data:audio/wav;base64,...` URL.
  */
 export async function generateGeminiTtsAudio({
   apiKey,
@@ -198,9 +243,7 @@ export async function generateGeminiTtsAudio({
     throw new Error('Lütfen önce Gemini API anahtarınızı girin.');
   }
 
-  const promptText = stylePrompt?.trim()
-    ? `Read aloud the following Turkish fairy-tale text only, do not reply or add commentary. Voice style instruction: ${stylePrompt.trim()}\n\n${text.trim()}`
-    : `Read aloud the following Turkish fairy-tale text only:\n\n${text.trim()}`;
+  const promptText = buildDirectorTtsPrompt(text, stylePrompt);
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
@@ -223,7 +266,7 @@ export async function generateGeminiTtsAudio({
         speechConfig: {
           voiceConfig: {
             prebuiltVoiceConfig: {
-              voiceName: voiceName || 'Aoede',
+              voiceName: voiceName || 'Sulafat',
             },
           },
         },
@@ -257,7 +300,6 @@ export async function generateGeminiTtsAudio({
   const rawMime: string = audioPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000';
   const rawBase64: string = audioPart.inlineData.data;
 
-  // If raw PCM (audio/L16 or audio/pcm), wrap in a valid RIFF/WAV header so <audio> plays it cleanly
   if (rawMime.toLowerCase().includes('l16') || rawMime.toLowerCase().includes('pcm')) {
     const rateMatch = rawMime.match(/rate=(\d+)/i);
     const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
@@ -277,8 +319,7 @@ export async function generateGeminiTtsAudio({
 }
 
 // =========================================================================
-// Lightweight IndexedDB Store for Custom / Gemini-Generated Page Audios
-// Prevents hitting the ~5 MB localStorage quota when saving many WAV files!
+// Lightweight IndexedDB Store for Custom / Gemini / ElevenLabs Audios
 // =========================================================================
 const IDB_NAME = 'yildiz_yakiti_audio_db_v1';
 const IDB_STORE = 'page_audios';
@@ -315,6 +356,22 @@ export async function saveAudioToIdb(key: string, dataUrl: string): Promise<void
       tx.onerror = () => resolve();
     } catch {
       resolve();
+    }
+  });
+}
+
+export async function loadAudioFromIdb(key: string): Promise<string | null> {
+  const db = await openAudioDb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(key);
+      req.onsuccess = () =>
+        resolve(typeof req.result === 'string' ? req.result : null);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
     }
   });
 }

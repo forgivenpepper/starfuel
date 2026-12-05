@@ -37,7 +37,7 @@ const INTRO_SLIDES: IntroSlide[] = [
     badge: '2 / 3 • Aileme Kavuşmak İstiyorum!',
     headline: 'Ev Gezegenim Beni Bekliyor',
     speechText:
-      'İşte benim Ev Gezegenim! Mantar evimizde annem, babam ve kardeşim teleskopla beni bekliyor. Yıldız taşlarını doldurup eve uçalım!',
+      'Çok uzaklarda, yemyeşil Zumi-Yuvası gezegeninde annesi ve babası teleskopla gökyüzüne bakıyormuş. “Acaba Zumi ne zaman gelecek?” diye fısıldamışlar.',
     zumiMood: 'excited',
   },
   {
@@ -45,7 +45,7 @@ const INTRO_SLIDES: IntroSlide[] = [
     badge: '3 / 3 • Birlikte Yakıt Toplayalım!',
     headline: 'Galaksilerden Yıldız Yakıtı Kazan!',
     speechText:
-      'Merhaba! Ben Zumi! Ev Gezegenimdeki aileme kavuşmam için gezegen görevlerine dokunup yıldız yakıtı toplar mısın?',
+      'Sen odanı topladıkça ve güzel alışkanlıklar kazandıkça altın yıldızlar gökyüzüne yükselmiş! Pırıltı-7 yeniden parlamış ve Zumi ailesine kavuşmuş!',
     zumiMood: 'cheering',
   },
 ];

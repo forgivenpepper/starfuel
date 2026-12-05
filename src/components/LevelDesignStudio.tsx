@@ -15,7 +15,7 @@ import {
   useSceneLayout,
 } from '../utils/sceneLayoutStore';
 import { RoomStoryBookletModal } from './RoomStoryBookletModal';
-import { StoryVoicePreset, soundEngine } from '../utils/soundEngine';
+import { LiveTtsProvider, StoryVoicePreset, soundEngine } from '../utils/soundEngine';
 import { GALAXIES, GalaxyId } from '../data/galaxies';
 import {
   GEMINI_STYLE_PRESETS,
@@ -27,6 +27,14 @@ import {
   saveGeminiApiKey,
   saveGeminiTtsConfig,
 } from '../utils/geminiTts';
+import {
+  ELEVENLABS_VOICE_PRESETS,
+  ElevenLabsConfig,
+  ElevenLabsModelId,
+  generateElevenLabsTtsAudio,
+  loadElevenLabsConfig,
+  saveElevenLabsConfig,
+} from '../utils/elevenLabsTts';
 
 /**
  * Compresses an uploaded image file on an offscreen canvas so custom backgrounds
@@ -613,6 +621,17 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
     soundEngine.getVoicePreset()
   );
 
+  // Multi-Engine Studio Voice State (ElevenLabs + Gemini 2.5 Director)
+  const [voiceEngineTab, setVoiceEngineTab] = useState<'elevenlabs' | 'gemini'>(() =>
+    loadElevenLabsConfig().apiKey ? 'elevenlabs' : 'gemini'
+  );
+  const [liveTtsProvider, setLiveTtsProvider] = useState<LiveTtsProvider>(() =>
+    soundEngine.getLiveTtsProvider()
+  );
+  const [elConfig, setElConfig] = useState<ElevenLabsConfig>(() => loadElevenLabsConfig());
+  const [showElKey, setShowElKey] = useState<boolean>(false);
+  const [auditioning, setAuditioning] = useState<boolean>(false);
+
   // Gemini TTS API Studio State
   const [geminiApiKey, setGeminiApiKey] = useState<string>(() => loadGeminiApiKey());
   const [showApiKey, setShowApiKey] = useState<boolean>(false);
@@ -869,24 +888,66 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
     });
   };
 
+  const updateElCfg = (patch: Partial<ElevenLabsConfig>) => {
+    setElConfig((prev) => {
+      const next = { ...prev, ...patch };
+      saveElevenLabsConfig(next);
+      return next;
+    });
+    setGeminiError(null);
+  };
+
+  const synthesizeWithActiveEngine = async (text: string): Promise<string> => {
+    if (voiceEngineTab === 'elevenlabs') {
+      const { audioDataUrl } = await generateElevenLabsTtsAudio({ text, config: elConfig });
+      return audioDataUrl;
+    }
+    const { audioDataUrl } = await generateGeminiTtsAudio({
+      apiKey: geminiApiKey,
+      text,
+      voiceName: geminiVoice,
+      stylePrompt: geminiStylePrompt,
+      model: geminiModel,
+    });
+    return audioDataUrl;
+  };
+
+  const handleAuditionVoice = async () => {
+    setGeminiError(null);
+    setAuditioning(true);
+    const sampleText =
+      'Merhaba küçük arkadaşım! Ben Zumi... Ev Gezegenimdeki aileme kavuşmam için bana yıldız yakıtı toplar mısın?';
+    try {
+      const audioDataUrl = await synthesizeWithActiveEngine(sampleText);
+      soundEngine.narrateStoryPage(sampleText, audioDataUrl);
+      showToast(
+        voiceEngineTab === 'elevenlabs'
+          ? '🔥 ElevenLabs gerçekçi örnek ses çalınıyor!'
+          : `✨ Gemini 2.5 Director (${geminiVoice}) örnek ses çalınıyor!`
+      );
+    } catch (err) {
+      setGeminiError(err instanceof Error ? err.message : 'Ses testi sırasında hata oluştu.');
+    } finally {
+      setAuditioning(false);
+    }
+  };
+
   const handleGeneratePageWithGemini = async (idx: number) => {
     const page = sceneDef.storyBook.pages[idx];
     if (!page) return;
     setGeminiError(null);
     setGeminiBusyPageIdx(idx);
     try {
-      const { audioDataUrl } = await generateGeminiTtsAudio({
-        apiKey: geminiApiKey,
-        text: page.text,
-        voiceName: geminiVoice,
-        stylePrompt: geminiStylePrompt,
-        model: geminiModel,
-      });
+      const audioDataUrl = await synthesizeWithActiveEngine(page.text);
       handleUpdateStoryPage(idx, { audioUrl: audioDataUrl });
       soundEngine.narrateStoryPage(page.text, audioDataUrl);
-      showToast(`✨ Sayfa ${idx + 1} Gemini TTS (${geminiVoice}) ile seslendirildi!`);
+      showToast(
+        voiceEngineTab === 'elevenlabs'
+          ? `🔥 Sayfa ${idx + 1} ElevenLabs ile seslendirildi!`
+          : `✨ Sayfa ${idx + 1} Gemini 2.5 (${geminiVoice}) ile seslendirildi!`
+      );
     } catch (err) {
-      setGeminiError(err instanceof Error ? err.message : 'Gemini TTS hatası oluştu.');
+      setGeminiError(err instanceof Error ? err.message : 'Ses üretim hatası oluştu.');
     } finally {
       setGeminiBusyPageIdx(null);
     }
@@ -902,23 +963,21 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
       for (let i = 0; i < pages.length; i++) {
         setGeminiBusyPageIdx(i);
         setGeminiBatchProgress(`${i + 1} / ${pages.length} sayfa üretiliyor...`);
-        const { audioDataUrl } = await generateGeminiTtsAudio({
-          apiKey: geminiApiKey,
-          text: pages[i].text,
-          voiceName: geminiVoice,
-          stylePrompt: geminiStylePrompt,
-          model: geminiModel,
-        });
+        const audioDataUrl = await synthesizeWithActiveEngine(pages[i].text);
         updatedPages[i] = { ...updatedPages[i], audioUrl: audioDataUrl };
         updateStoryBook({
           ...sceneDef.storyBook,
           pages: [...updatedPages],
         });
       }
-      showToast(`🎉 Tüm ${pages.length} sayfa Gemini TTS ile seslendirildi!`);
+      showToast(
+        voiceEngineTab === 'elevenlabs'
+          ? `🎉 Tüm ${pages.length} sayfa ElevenLabs ile seslendirildi!`
+          : `🎉 Tüm ${pages.length} sayfa Gemini 2.5 ile seslendirildi!`
+      );
       soundEngine.narrateStoryPage(updatedPages[0].text, updatedPages[0].audioUrl);
     } catch (err) {
-      setGeminiError(err instanceof Error ? err.message : 'Gemini TTS hatası oluştu.');
+      setGeminiError(err instanceof Error ? err.message : 'Ses üretim hatası oluştu.');
     } finally {
       setGeminiBusyPageIdx(null);
       setGeminiBatchProgress(null);
@@ -2557,120 +2616,304 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
             </div>
 
             {/* ============================================================
-                GEMINI TTS API STUDIO PANEL (Direct Live AI Voice Authoring)
+                ULTRA-REALISTIC VOICE STUDIO (ElevenLabs + Gemini 2.5 Director)
                ============================================================ */}
-            <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#1A203C] to-[#11162B] border border-[#818CF8]/70 space-y-2 shadow-inner">
+            <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#1A203C] to-[#11162B] border border-[#818CF8]/70 space-y-2.5 shadow-inner">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-[11px] font-black text-[#C7D2FE] flex items-center gap-1">
-                    <span>✨</span>
-                    <span>Gemini TTS API ile Canlı Seslendir</span>
+                  <h4 className="text-[11px] font-black text-[#E0E7FF] flex items-center gap-1">
+                    <span>🎙️</span>
+                    <span>Gerçekçi İnsan Sesi Stüdyosu</span>
                   </h4>
                   <p className="text-[9px] text-[#94A3B8]">
-                    Anahtar sadece bu tarayıcıda saklanır (aistudio.google.com)
+                    ElevenLabs (en doğal insan sesi) veya Gemini 2.5 Director (24kHz)
                   </p>
                 </div>
-                <span className="px-1.5 py-0.5 rounded bg-[#4F46E5]/30 border border-[#818CF8]/50 text-[9px] font-black text-[#C7D2FE]">
-                  API Modu
-                </span>
               </div>
 
-              {/* API Key Input */}
-              <div className="flex items-center gap-1">
-                <input
-                  type={showApiKey ? 'text' : 'password'}
-                  value={geminiApiKey}
-                  onChange={(e) => {
-                    setGeminiApiKey(e.target.value);
-                    saveGeminiApiKey(e.target.value);
-                    setGeminiError(null);
-                  }}
-                  placeholder="Gemini API Anahtarı yapıştırın (AIza...)"
-                  className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0F172A] border border-[#475569] focus:border-[#818CF8] focus:outline-none text-xs font-mono text-white"
-                />
+              {/* Engine Switcher Tabs: ElevenLabs vs Gemini 2.5 Director */}
+              <div className="grid grid-cols-2 gap-1 bg-[#0F172A] p-1 rounded-xl border border-[#334155]">
                 <button
                   type="button"
-                  onClick={() => setShowApiKey((p) => !p)}
-                  className="px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs"
-                  title={showApiKey ? 'Gizle' : 'Göster'}
+                  onClick={() => {
+                    setVoiceEngineTab('elevenlabs');
+                    setGeminiError(null);
+                  }}
+                  className={`py-1.5 px-2 rounded-lg text-[10px] font-black transition ${
+                    voiceEngineTab === 'elevenlabs'
+                      ? 'bg-gradient-to-r from-[#F97316] to-[#EC4899] text-white shadow'
+                      : 'text-[#94A3B8] hover:text-white'
+                  }`}
                 >
-                  {showApiKey ? '🙈' : '👁️'}
+                  🔥 ElevenLabs (En Gerçekçi)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVoiceEngineTab('gemini');
+                    setGeminiError(null);
+                  }}
+                  className={`py-1.5 px-2 rounded-lg text-[10px] font-black transition ${
+                    voiceEngineTab === 'gemini'
+                      ? 'bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white shadow'
+                      : 'text-[#94A3B8] hover:text-white'
+                  }`}
+                >
+                  ✨ Gemini 2.5 (24kHz)
                 </button>
               </div>
 
-              {/* Model & Prebuilt Voice Selectors */}
-              <div className="grid grid-cols-2 gap-1.5">
-                <div>
-                  <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
-                    Gemini Modeli:
-                  </label>
-                  <select
-                    value={geminiModel}
-                    onChange={(e) => {
-                      const val = e.target.value as GeminiTtsModel;
-                      setGeminiModel(val);
-                      saveGeminiTtsConfig({ model: val });
-                    }}
-                    className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
-                  >
-                    <option value="gemini-2.5-flash-preview-tts">⚡ Flash TTS (Hızlı)</option>
-                    <option value="gemini-2.5-pro-preview-tts">🌟 Pro TTS (En Doğal)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
-                    Anlatıcı Sesi:
-                  </label>
-                  <select
-                    value={geminiVoice}
-                    onChange={(e) => {
-                      setGeminiVoice(e.target.value);
-                      saveGeminiTtsConfig({ voiceName: e.target.value });
-                    }}
-                    className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
-                  >
-                    {GEMINI_TTS_VOICES.map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Style / Emotion Prompt Presets + Custom Prompt */}
-              <div>
-                <div className="flex items-center gap-1 overflow-x-auto pb-1">
-                  {GEMINI_STYLE_PRESETS.map((sp) => (
+              {/* Live In-Game Auto-Voice Switcher */}
+              <div className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-[#0F172A]/85 border border-[#334155]">
+                <span className="text-[9px] font-bold text-[#CBD5E1]">
+                  Oyun İçi Otomatik Doğal Ses:
+                </span>
+                <div className="flex items-center gap-1">
+                  {(
+                    [
+                      { id: 'elevenlabs', label: 'ElevenLabs' },
+                      { id: 'gemini', label: 'Gemini' },
+                      { id: 'off', label: 'Kapalı' },
+                    ] as { id: LiveTtsProvider; label: string }[]
+                  ).map((opt) => (
                     <button
-                      key={sp.id}
+                      key={opt.id}
                       type="button"
                       onClick={() => {
-                        setGeminiStylePrompt(sp.prompt);
-                        saveGeminiTtsConfig({ stylePrompt: sp.prompt });
+                        setLiveTtsProvider(opt.id);
+                        soundEngine.setLiveTtsProvider(opt.id);
+                        showToast(`Canlı oyun sesi: ${opt.label}`);
                       }}
-                      className={`shrink-0 px-2 py-0.5 rounded-full text-[9px] font-bold border transition ${
-                        geminiStylePrompt === sp.prompt
-                          ? 'bg-[#6366F1] border-[#A5B4FC] text-white'
-                          : 'bg-[#0F172A] border-[#334155] text-[#CBD5E1] hover:text-white'
+                      className={`px-1.5 py-0.5 rounded text-[9px] font-black transition ${
+                        liveTtsProvider === opt.id
+                          ? 'bg-[#34D399] text-[#062E22]'
+                          : 'bg-[#1E293B] text-[#94A3B8] hover:text-white'
                       }`}
                     >
-                      {sp.label}
+                      {opt.label}
                     </button>
                   ))}
                 </div>
-                <textarea
-                  rows={2}
-                  value={geminiStylePrompt}
-                  onChange={(e) => {
-                    setGeminiStylePrompt(e.target.value);
-                    saveGeminiTtsConfig({ stylePrompt: e.target.value });
-                  }}
-                  placeholder="Duygu ve okuma tarzı komutu (örn: 5 yaş çocuğa sıcak masalcı sesiyle oku...)"
-                  className="w-full p-1.5 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-[#E2E8F0]"
-                />
               </div>
+
+              {voiceEngineTab === 'elevenlabs' ? (
+                <div className="space-y-2">
+                  {/* ElevenLabs API Key */}
+                  <div className="flex items-center gap-1">
+                    <input
+                      type={showElKey ? 'text' : 'password'}
+                      value={elConfig.apiKey}
+                      onChange={(e) => updateElCfg({ apiKey: e.target.value })}
+                      placeholder="ElevenLabs API Anahtarı (sk_...)"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0F172A] border border-[#475569] focus:border-[#F97316] focus:outline-none text-xs font-mono text-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowElKey((p) => !p)}
+                      className="px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs"
+                      title={showElKey ? 'Gizle' : 'Göster'}
+                    >
+                      {showElKey ? '🙈' : '👁️'}
+                    </button>
+                  </div>
+
+                  {/* ElevenLabs Model + Curated Voice Selector */}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                        Model:
+                      </label>
+                      <select
+                        value={elConfig.modelId}
+                        onChange={(e) =>
+                          updateElCfg({ modelId: e.target.value as ElevenLabsModelId })
+                        }
+                        className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
+                      >
+                        <option value="eleven_multilingual_v2">🌟 Multilingual v2 (En Doğal TR)</option>
+                        <option value="eleven_v3">🔥 Eleven v3 (En Duygulu)</option>
+                        <option value="eleven_flash_v2_5">⚡ Flash v2.5 (Çok Hızlı)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                        Hazır Ses:
+                      </label>
+                      <select
+                        value={
+                          ELEVENLABS_VOICE_PRESETS.some((v) => v.id === elConfig.voiceId)
+                            ? elConfig.voiceId
+                            : '__custom__'
+                        }
+                        onChange={(e) => {
+                          if (e.target.value !== '__custom__') {
+                            updateElCfg({ voiceId: e.target.value });
+                          }
+                        }}
+                        className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
+                      >
+                        {ELEVENLABS_VOICE_PRESETS.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.label}
+                          </option>
+                        ))}
+                        <option value="__custom__">🎯 Özel Türkçe Voice ID</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Custom ElevenLabs Voice ID (for native Turkish voices from ElevenLabs Voice Library!) */}
+                  <div>
+                    <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                      Voice ID (ElevenLabs Türkçe kütüphanesinden özel ses ID yapıştırabilirsiniz):
+                    </label>
+                    <input
+                      type="text"
+                      value={elConfig.voiceId}
+                      onChange={(e) => updateElCfg({ voiceId: e.target.value })}
+                      placeholder="Örn: EXAVITQu4vr4xnSDxMaL"
+                      className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] font-mono text-[#FDE68A]"
+                    />
+                  </div>
+
+                  {/* Expressiveness Sliders */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="text-[9px] text-[#94A3B8] flex justify-between">
+                        <span>Duygu / Doğallık</span>
+                        <span>{Math.round((1 - elConfig.stability) * 100)}%</span>
+                      </label>
+                      <input
+                        type="range"
+                        min="0.25"
+                        max="0.75"
+                        step="0.05"
+                        value={elConfig.stability}
+                        onChange={(e) =>
+                          updateElCfg({ stability: parseFloat(e.target.value) })
+                        }
+                        className="w-full accent-[#F97316]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[9px] text-[#94A3B8] flex justify-between">
+                        <span>Konuşma Hızı</span>
+                        <span>{elConfig.speed.toFixed(2)}x</span>
+                      </label>
+                      <input
+                        type="range"
+                        min="0.80"
+                        max="1.10"
+                        step="0.02"
+                        value={elConfig.speed}
+                        onChange={(e) =>
+                          updateElCfg({ speed: parseFloat(e.target.value) })
+                        }
+                        className="w-full accent-[#EC4899]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {/* Gemini API Key Input */}
+                  <div className="flex items-center gap-1">
+                    <input
+                      type={showApiKey ? 'text' : 'password'}
+                      value={geminiApiKey}
+                      onChange={(e) => {
+                        setGeminiApiKey(e.target.value);
+                        saveGeminiApiKey(e.target.value);
+                        setGeminiError(null);
+                      }}
+                      placeholder="Gemini API Anahtarı yapıştırın (AIza...)"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0F172A] border border-[#475569] focus:border-[#818CF8] focus:outline-none text-xs font-mono text-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowApiKey((p) => !p)}
+                      className="px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#475569] text-xs"
+                      title={showApiKey ? 'Gizle' : 'Göster'}
+                    >
+                      {showApiKey ? '🙈' : '👁️'}
+                    </button>
+                  </div>
+
+                  {/* Model & Prebuilt Voice Selectors */}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                        Gemini Modeli:
+                      </label>
+                      <select
+                        value={geminiModel}
+                        onChange={(e) => {
+                          const val = e.target.value as GeminiTtsModel;
+                          setGeminiModel(val);
+                          saveGeminiTtsConfig({ model: val });
+                        }}
+                        className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
+                      >
+                        <option value="gemini-2.5-pro-preview-tts">🌟 Pro TTS (En Doğal İnsan)</option>
+                        <option value="gemini-2.5-flash-preview-tts">⚡ Flash TTS (Hızlı)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-[9px] font-bold text-[#94A3B8] block mb-0.5">
+                        Anlatıcı Sesi:
+                      </label>
+                      <select
+                        value={geminiVoice}
+                        onChange={(e) => {
+                          setGeminiVoice(e.target.value);
+                          saveGeminiTtsConfig({ voiceName: e.target.value });
+                        }}
+                        className="w-full px-2 py-1 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-white"
+                      >
+                        {GEMINI_TTS_VOICES.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Director Style Presets + Custom Prompt */}
+                  <div>
+                    <div className="flex items-center gap-1 overflow-x-auto pb-1">
+                      {GEMINI_STYLE_PRESETS.map((sp) => (
+                        <button
+                          key={sp.id}
+                          type="button"
+                          onClick={() => {
+                            setGeminiStylePrompt(sp.prompt);
+                            saveGeminiTtsConfig({ stylePrompt: sp.prompt });
+                          }}
+                          className={`shrink-0 px-2 py-0.5 rounded-full text-[9px] font-bold border transition ${
+                            geminiStylePrompt === sp.prompt
+                              ? 'bg-[#6366F1] border-[#A5B4FC] text-white'
+                              : 'bg-[#0F172A] border-[#334155] text-[#CBD5E1] hover:text-white'
+                          }`}
+                        >
+                          {sp.label}
+                        </button>
+                      ))}
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={geminiStylePrompt}
+                      onChange={(e) => {
+                        setGeminiStylePrompt(e.target.value);
+                        saveGeminiTtsConfig({ stylePrompt: e.target.value });
+                      }}
+                      placeholder="Yönetmen notu (doğal nefes, sıcak anne tonu...)"
+                      className="w-full p-1.5 rounded-lg bg-[#0F172A] border border-[#475569] text-[10px] text-[#E2E8F0]"
+                    />
+                  </div>
+                </div>
+              )}
 
               {geminiError && (
                 <div className="p-2 rounded-lg bg-[#7F1D1D]/70 border border-[#F87171] text-[#FECACA] text-[10px] font-bold">
@@ -2678,25 +2921,40 @@ export const LevelDesignStudio: React.FC<LevelDesignStudioProps> = ({
                 </div>
               )}
 
-              <button
-                type="button"
-                disabled={geminiBusyPageIdx !== null}
-                onClick={handleGenerateAllPagesWithGemini}
-                className={`w-full py-2 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow transition ${
-                  geminiBusyPageIdx !== null
-                    ? 'bg-[#334155] text-[#94A3B8] cursor-wait'
-                    : 'bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white hover:brightness-110 active:scale-98'
-                }`}
-              >
-                {geminiBatchProgress ? (
-                  <span>⏳ {geminiBatchProgress}</span>
-                ) : (
-                  <>
-                    <span>🚀</span>
-                    <span>Odanın Tüm Sayfalarını Gemini ile Seslendir</span>
-                  </>
-                )}
-              </button>
+              {/* Audition + Batch Generate Buttons */}
+              <div className="grid grid-cols-5 gap-1.5">
+                <button
+                  type="button"
+                  disabled={auditioning || geminiBusyPageIdx !== null}
+                  onClick={handleAuditionVoice}
+                  className="col-span-2 py-2 px-2 rounded-xl bg-[#1E293B] hover:bg-[#334155] border border-[#64748B] text-[#F8FAFC] font-black text-[11px] flex items-center justify-center gap-1 transition"
+                >
+                  <span>{auditioning ? '⏳' : '🎧'}</span>
+                  <span>{auditioning ? 'Test...' : 'Sesi Test Et'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={geminiBusyPageIdx !== null || auditioning}
+                  onClick={handleGenerateAllPagesWithGemini}
+                  className={`col-span-3 py-2 px-2.5 rounded-xl font-black text-[11px] flex items-center justify-center gap-1 shadow transition ${
+                    geminiBusyPageIdx !== null
+                      ? 'bg-[#334155] text-[#94A3B8] cursor-wait'
+                      : voiceEngineTab === 'elevenlabs'
+                      ? 'bg-gradient-to-r from-[#F97316] to-[#EC4899] text-white hover:brightness-110'
+                      : 'bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white hover:brightness-110'
+                  }`}
+                >
+                  {geminiBatchProgress ? (
+                    <span>⏳ {geminiBatchProgress}</span>
+                  ) : (
+                    <>
+                      <span>🚀</span>
+                      <span>Tüm Sayfaları Seslendir</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             <input

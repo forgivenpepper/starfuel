@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yıldız Yakıtı — 5–7 Yaş Çocuklar İçin Suluboya Uzay Masalı</title>
+    <meta
+      name="description"
+      content="Zumi ile günlük alışkanlıkları sevdiren, %100 reklamsız, Türkçe sesli ve el boyaması suluboya çocuk oyunu."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Live Scroll-Linked Star Fuel Bar -->
+    <div class="scroll-fuel-track" aria-hidden="true">
+      <div class="scroll-fuel-fill" id="scrollFuelFill"></div>
+    </div>
+
+    <!-- =================================================================
+         MINIMAL STICKY NAVIGATION
+         ================================================================= -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">
+            <img src="assets/sprites/zumi-normal.png" alt="Zumi" />
+          </span>
+          <span>Yıldız Yakıtı</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#faydalar">Faydaları</a></li>
+          <li><a href="#galaksiler">4 Galaksi</a></li>
+          <li><a href="#boyama">Boyama PDF</a></li>
+          <li><a href="#fark">Neden Yıldız Yakıtı?</a></li>
+          <li><a href="#sss">SSS</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-fuel-pill" title="Kaydırdıkça Zumi'nin yıldız yakıtı dolar">
+            <img src="assets/sprites/zumi-home-planet.png" alt="" />
+            <span>Yakıt</span>
+            <strong class="nav-fuel-val" id="navFuelVal">%0</strong>
+          </div>
+
+          <a href="../index.html" class="btn btn-ink btn-sm">Oyunu Aç</a>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Menüyü Aç"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         HERO — MINIMAL PURE WHITE + PARALLAX FLOATING ZUMI & PNG SPRITES
+         ================================================================= -->
+    <section class="hero" id="top">
+      <div class="bg-zumi bg-zumi-right bg-zumi-hero" data-bg-zumi="right" aria-hidden="true">
+        <img src="assets/sprites/zumi-reading.png" alt="" />
+      </div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">5–7 Yaş • Reklamsız Türkçe Suluboya Oyunu</span>
+          <h1 class="hero-title">
+            Günlük alışkanlıklar,<br />
+            Zumi ile <span class="gold-highlight">oyuna dönüşür.</span>
+          </h1>
+          <p class="hero-lead">
+            Yıldız yakıtı biten küçük uzaylı Zumi’nin evine uçması için çocuklar odasını topluyor,
+            sağlıklı yiyecekler seçiyor ve uyku rutini kuruyor. Ekran süresi, gerçek yaşam
+            becerisine dönüşüyor.
+          </p>
+
+          <div class="hero-actions">
+            <a href="../index.html" class="btn btn-zumi-gold">
+              <span>Oyunu Deneyimle</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-white"
+              data-audio="assets/audio/gemini-zumi-base-hello.wav"
+            >
+              <span class="wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </span>
+              <span class="voice-btn-text">Zumi’yi Dinle</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>4 Galaksi</strong>
+              <span>12 aşamalı görev</span>
+            </div>
+            <div class="hero-stat">
+              <strong>%100 Güvenli</strong>
+              <span>Reklamsız ve cezasız</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Sesli Masal</strong>
+              <span>Türkçe stüdyo anlatım</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parallax Floating Zumi Showcase -->
+        <div class="hero-stage">
+          <div class="hero-halo" aria-hidden="true"></div>
+
+          <!-- Real Hand-Painted PNGs Floating with Smooth Scroll Parallax -->
+          <div class="float-png fp-1" data-parallax="-26">
+            <img src="assets/sprites/teddy-bear.png" alt="Peluş Ayıcık" />
+          </div>
+          <div class="float-png fp-2" data-parallax="22">
+            <img src="assets/sprites/storybook.png" alt="Masal Kitabı" />
+          </div>
+          <div class="float-png fp-3" data-parallax="30">
+            <img src="assets/sprites/milk-1.png" alt="Çiftlik Sütü" />
+          </div>
+          <div class="float-png fp-4" data-parallax="-22">
+            <img src="assets/sprites/mushroom-lamp.png" alt="Mantar Gece Lambası" />
+          </div>
+
+          <div class="hero-window">
+            <div class="hero-window-sky">
+              <img src="assets/space-base-3d.jpg" alt="Yıldız Yakıtı Uzay Üssü" class="sky-bg" />
+              <div class="sky-overlay"></div>
+
+              <img
+                src="assets/sprites/zumi-home-planet.png"
+                alt="Zumi-Yuvası Ev Gezegeni"
+                class="hero-home-planet"
+              />
+
+              <div class="hero-duo">
+                <img src="assets/sprites/zumi-cheering.png" alt="Zumi" class="zumi-hero" />
+                <img src="assets/sprites/pirilti-spaceship.png" alt="Pırıltı-7" class="ship-hero" />
+              </div>
+            </div>
+            <div class="hero-window-caption">
+              <span>Pırıltı-7 • Hedef: Zumi-Yuvası</span>
+              <span>Kaydır & Keşfet ↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FLUID HAND-PAINTED PNG MARQUEE
+         ================================================================= -->
+    <div class="marquee-band" aria-label="Zumi’nin günlük halleri ve el boyaması oyun çizimleri">
+      <div class="marquee-track">
+        <div class="png-chip"><img src="assets/sprites/zumi-reading.png" alt="Kitap okuyan Zumi" /><span>Kitap Okuyan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-baking.png" alt="Kek çırpan Zumi" /><span>Kek Çırpan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-dishes.png" alt="Bulaşık yıkayan Zumi" /><span>Bulaşık Yıkayan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-tidying.png" alt="Oda toplayan Zumi" /><span>Oda Toplayan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-market.png" alt="Alışveriş yapan Zumi" /><span>Sağlıklı Sepet</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-bedtime.png" alt="Uyku vaktinde Zumi" /><span>Uyku Rutini</span></div>
+        <div class="png-chip"><img src="assets/sprites/teddy-bear.png" alt="" /><span>Peluş Ayıcık</span></div>
+        <div class="png-chip"><img src="assets/sprites/skillet-egg.png" alt="" /><span>Tavada Yumurta</span></div>
+        <div class="png-chip"><img src="assets/sprites/milk-pitcher.png" alt="" /><span>Çiçekli Sürahi</span></div>
+        <div class="png-chip"><img src="assets/sprites/ginger-cat.png" alt="" /><span>Tekir Kedi</span></div>
+        <div class="png-chip"><img src="assets/sprites/mushroom-lamp.png" alt="" /><span>Mantar Lamba</span></div>
+        <div class="png-chip"><img src="assets/sprites/pirilti-spaceship.png" alt="" /><span>Pırıltı-7 Roketi</span></div>
+        <!-- Duplicate for seamless infinite loop -->
+        <div class="png-chip"><img src="assets/sprites/zumi-reading.png" alt="Kitap okuyan Zumi" /><span>Kitap Okuyan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-baking.png" alt="Kek çırpan Zumi" /><span>Kek Çırpan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-dishes.png" alt="Bulaşık yıkayan Zumi" /><span>Bulaşık Yıkayan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-tidying.png" alt="Oda toplayan Zumi" /><span>Oda Toplayan Zumi</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-market.png" alt="Alışveriş yapan Zumi" /><span>Sağlıklı Sepet</span></div>
+        <div class="png-chip"><img src="assets/sprites/zumi-bedtime.png" alt="Uyku vaktinde Zumi" /><span>Uyku Rutini</span></div>
+        <div class="png-chip"><img src="assets/sprites/teddy-bear.png" alt="" /><span>Peluş Ayıcık</span></div>
+        <div class="png-chip"><img src="assets/sprites/skillet-egg.png" alt="" /><span>Tavada Yumurta</span></div>
+        <div class="png-chip"><img src="assets/sprites/milk-pitcher.png" alt="" /><span>Çiçekli Sürahi</span></div>
+        <div class="png-chip"><img src="assets/sprites/ginger-cat.png" alt="" /><span>Tekir Kedi</span></div>
+        <div class="png-chip"><img src="assets/sprites/mushroom-lamp.png" alt="" /><span>Mantar Lamba</span></div>
+        <div class="png-chip"><img src="assets/sprites/pirilti-spaceship.png" alt="" /><span>Pırıltı-7 Roketi</span></div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         STICKY SCROLLYTELLING: UYGULAMANIN ÇOCUĞUNUZA 4 BÜYÜK FAYDASI
+         ================================================================= -->
+    <section class="section" id="faydalar">
+      <div class="bg-zumi bg-zumi-left bg-zumi-top" data-bg-zumi="left" aria-hidden="true">
+        <img src="assets/sprites/zumi-baking.png" alt="" loading="lazy" />
+      </div>
+      <div class="bg-zumi bg-zumi-right bg-zumi-low" data-bg-zumi="right" aria-hidden="true">
+        <img src="assets/sprites/zumi-dishes.png" alt="" loading="lazy" />
+      </div>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pedagojik Faydalar • Kaydırarak İnceleyin</span>
+          <h2>Sadece bir oyun değil, günlük hayata taşınan 4 kalıcı kazanım.</h2>
+          <p>
+            Aşağı kaydırdıkça Zumi’nin dünyasındaki her görevin çocuğunuzun gerçek yaşamına nasıl
+            katkı sağladığını görün.
+          </p>
+        </div>
+
+        <div class="scrolly-grid">
+          <!-- LEFT: 4 Scrolling Benefit Chapters -->
+          <div class="scrolly-steps">
+            <!-- Chapter 0 -->
+            <article class="benefit-chapter is-active" data-step="0">
+              <span class="chapter-kicker">01 • Sorumluluk & Öz-Bakım</span>
+              <h3>“Odanı topla” tartışmaları yerini oyun motivasyonuna bırakır.</h3>
+              <p class="chapter-desc">
+                Çocuklar kıyafetleri çamaşır sepetine, kitapları rafa, çöpleri kutuya ayırırken
+                düzen kurmayı bir kural olarak değil, Zumi’ye yardım etmenin mutluluğu olarak
+                içselleştirir.
+              </p>
+              <ul class="benefit-points">
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Sınıflandırma ve kategorize etme becerisi (kıyafet, oyuncak, geri dönüşüm)</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>3 aşamalı görev takibiyle işi yarım bırakmadan tamamlama alışkanlığı</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Yatak toplama ve uyku öncesi oda düzenine olumlu yaklaşım</span>
+                </li>
+              </ul>
+
+              <div class="chapter-mobile-visual">
+                <img src="assets/bedroom-3d.jpg" alt="Çocuk Odası" class="m-bg" />
+              </div>
+            </article>
+
+            <!-- Chapter 1 -->
+            <article class="benefit-chapter" data-step="1">
+              <span class="chapter-kicker">02 • Sağlıklı Beslenme & Bilinçli Seçim</span>
+              <h3>Şekerli ürünler yerine sağlıklı gıdaları kendi seçmeyi öğrenir.</h3>
+              <p class="chapter-desc">
+                El Lezzeti ve Çarşı & Sağlık galaksilerinde çocuklar kahvaltı hazırlar, terazide
+                meyve tartar ve gazoz/lolipop yerine süt, peynir, elma ve köy ekmeğini tercih eder.
+              </p>
+              <ul class="benefit-points">
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Sağlıklı ve şekerli gıdaları yargılamadan, nazik ipuçlarıyla ayırt etme</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Mutfak ve kahvaltı hazırlığına ev içinde de katılma isteği</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Liste takibi, sayma ve sıralı adım tamamlama becerisi</span>
+                </li>
+              </ul>
+
+              <div class="chapter-mobile-visual">
+                <img src="assets/kitchen-3d.jpg" alt="Güneşli Mutfak" class="m-bg" />
+              </div>
+            </article>
+
+            <!-- Chapter 2 -->
+            <article class="benefit-chapter" data-step="2">
+              <span class="chapter-kicker">03 • Dil Gelişimi & Okuma Sevgisi</span>
+              <h3>Her odadaki sesli masal kitapçığıyla kelime dağarcığı zenginleşir.</h3>
+              <p class="chapter-desc">
+                Çocuklar istedikleri zaman odadaki parlayan masal kitabına dokunup resimli sayfaları
+                dinleyebilir. Okunan kelime anlık vurgulanır, okuma öncesi farkındalık gelişir.
+              </p>
+              <ul class="benefit-points">
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Canlı karaoke kelime vurgusuyla ses-harf ilişkisi desteği</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Sıcak Türkçe stüdyo anlatımı ve sakinleştirici müzik kutusu fonu</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Ebeveynlerin kendi sesiyle masal kaydedebilme özgürlüğü</span>
+                </li>
+              </ul>
+
+              <div class="chapter-mobile-visual">
+                <img src="assets/market-3d.jpg" alt="Masal ve Market" class="m-bg" />
+              </div>
+            </article>
+
+            <!-- Chapter 3 -->
+            <article class="benefit-chapter" data-step="3">
+              <span class="chapter-kicker">04 • Ekran Huzuru & Duygusal Güven</span>
+              <h3>Hızlı, gürültülü ve reklamlı ekranlara dingin bir alternatif.</h3>
+              <p class="chapter-desc">
+                Yıldız Yakıtı’nda zaman baskısı, kırmızı çarpı veya ceza yoktur. Yanlış seçimlerde
+                Zumi sevgi dolu bir ipucu verir; el boyaması suluboya renkler çocuğu yormadan
+                sakinleştirir.
+              </p>
+              <ul class="benefit-points">
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>%100 reklamsız, dış bağlantısız ve güvenli çevrimdışı yapı</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Empati gelişimi: Zumi’yi ailesine kavuşturma amacıyla oynama</span>
+                </li>
+                <li>
+                  <span class="check-dot">✓</span>
+                  <span>Uyku öncesi rutine uygun yumuşak tempo ve gece lambası atmosferi</span>
+                </li>
+              </ul>
+
+              <div class="chapter-mobile-visual">
+                <img src="assets/space-base-3d.jpg" alt="Uzay Üssü" class="m-bg" />
+              </div>
+            </article>
+          </div>
+
+          <!-- RIGHT: Sticky Living Storybook Stage -->
+          <div class="scrolly-sticky-col">
+            <div class="sticky-stage">
+              <div class="sticky-viewport">
+                <!-- Slide 0: Bedroom & Tidying PNGs -->
+                <div class="stage-slide is-active" data-stage="0">
+                  <img src="assets/bedroom-3d.jpg" alt="Çocuk Odası" class="stage-slide-bg" />
+                  <div class="stage-slide-scrim"></div>
+                  <img src="assets/sprites/laundry.png" alt="" class="stage-sprite d1" style="width: 112px; left: 10%; bottom: 10%" />
+                  <img src="assets/sprites/bookshelf.png" alt="" class="stage-sprite d2" style="width: 118px; right: 10%; bottom: 12%" />
+                  <img src="assets/sprites/teddy-bear.png" alt="" class="stage-sprite d3" style="width: 104px; left: 40%; bottom: 20%" />
+                  <img src="assets/sprites/striped-sock.png" alt="" class="stage-sprite d4" style="width: 74px; left: 26%; top: 18%" />
+                </div>
+
+                <!-- Slide 1: Kitchen & Healthy Choice PNGs -->
+                <div class="stage-slide" data-stage="1">
+                  <img src="assets/kitchen-3d.jpg" alt="Güneşli Mutfak" class="stage-slide-bg" />
+                  <div class="stage-slide-scrim"></div>
+                  <img src="assets/sprites/skillet-egg.png" alt="" class="stage-sprite d1" style="width: 118px; left: 12%; bottom: 16%" />
+                  <img src="assets/sprites/milk-pitcher.png" alt="" class="stage-sprite d2" style="width: 112px; right: 12%; bottom: 16%" />
+                  <img src="assets/sprites/tomato-cucumber.png" alt="" class="stage-sprite d3" style="width: 112px; left: 39%; bottom: 10%" />
+                  <img src="assets/sprites/apple.png" alt="" class="stage-sprite d4" style="width: 78px; right: 24%; top: 16%" />
+                </div>
+
+                <!-- Slide 2: Storytelling & Bedtime Calm PNGs -->
+                <div class="stage-slide" data-stage="2">
+                  <img src="assets/bedroom-3d.jpg" alt="Masal Köşesi" class="stage-slide-bg" style="filter: brightness(0.76) hue-rotate(-14deg)" />
+                  <div class="stage-slide-scrim"></div>
+                  <img src="assets/sprites/storybook.png" alt="" class="stage-sprite d1" style="width: 132px; left: 35%; top: 20%" />
+                  <img src="assets/sprites/ginger-cat.png" alt="" class="stage-sprite d2" style="width: 116px; left: 12%; bottom: 12%" />
+                  <img src="assets/sprites/mushroom-lamp.png" alt="" class="stage-sprite d3" style="width: 104px; right: 12%; bottom: 14%" />
+                  <img src="assets/sprites/zumi-normal.png" alt="" class="stage-sprite d4" style="width: 106px; right: 32%; bottom: 8%" />
+                </div>
+
+                <!-- Slide 3: Space Base & Home Planet Flight -->
+                <div class="stage-slide" data-stage="3">
+                  <img src="assets/space-base-3d.jpg" alt="Uzay Üssü" class="stage-slide-bg" />
+                  <div class="stage-slide-scrim"></div>
+                  <img src="assets/sprites/zumi-home-planet.png" alt="" class="stage-sprite d1" style="width: 136px; left: 36%; top: 10%" />
+                  <img src="assets/sprites/zumi-cheering.png" alt="" class="stage-sprite d2" style="width: 128px; left: 14%; bottom: 10%" />
+                  <img src="assets/sprites/pirilti-spaceship.png" alt="" class="stage-sprite d3" style="width: 142px; right: 12%; bottom: 10%" />
+                </div>
+              </div>
+
+              <div class="sticky-bar">
+                <div class="sticky-dots" id="stickyDots">
+                  <button type="button" class="sticky-dot is-active" data-goto-step="0" aria-label="1. Fayda"></button>
+                  <button type="button" class="sticky-dot" data-goto-step="1" aria-label="2. Fayda"></button>
+                  <button type="button" class="sticky-dot" data-goto-step="2" aria-label="3. Fayda"></button>
+                  <button type="button" class="sticky-dot" data-goto-step="3" aria-label="4. Fayda"></button>
+                </div>
+
+                <div class="sticky-badge">
+                  <img src="assets/sprites/zumi-cheering.png" alt="" />
+                  <span id="stickyStageLabel">1 / 4 • Sorumluluk & Öz-Bakım</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Real Studio Audio Sample Strip -->
+        <div class="audio-strip reveal">
+          <div class="audio-strip-thumb">
+            <img src="assets/sprites/storybook.png" alt="Masal Kitabı" />
+          </div>
+          <button
+            type="button"
+            class="audio-play-btn"
+            data-audio="assets/audio/gemini-space-p2.wav"
+            data-progress-target="storyProgressFill"
+            aria-label="Masal örneğini dinle"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="icon-play">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="icon-pause" style="display: none">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          </button>
+          <div class="audio-track-wrap">
+            <div class="audio-track-head">
+              <strong>Uygulama İçi Masal Sesini Şimdi Dinleyin</strong>
+              <span id="storyAudioStatus">24kHz Türkçe Masalcı Anlatımı</span>
+            </div>
+            <div class="audio-bar-bg">
+              <div class="audio-bar-fill" id="storyProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4 GALAXIES & 12 LEVELS EXPLORER
+         ================================================================= -->
+    <section class="section section-warm" id="galaksiler">
+      <div class="bg-zumi bg-zumi-left bg-zumi-mid" data-bg-zumi="left" aria-hidden="true">
+        <img src="assets/sprites/zumi-tidying.png" alt="" loading="lazy" />
+      </div>
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="eyebrow">4 Galaksi • 12 Etkileşimli Bölüm</span>
+          <h2>Her galakside keşfedilecek 3 aşamalı görevler.</h2>
+          <p>
+            Çocuklar galaksi kürelerine dokunup içine yakınlaşır, kendi hızlarında tüm görevleri
+            tamamlar.
+          </p>
+        </div>
+
+        <div class="segmented-wrap reveal">
+          <div class="segmented" role="tablist" aria-label="Galaksiler">
+            <button type="button" class="seg-btn active" data-galaxy="ev-isleri" role="tab">
+              <img src="assets/sprites/teddy-bear.png" alt="" />
+              <span>Ev İşleri</span>
+            </button>
+            <button type="button" class="seg-btn" data-galaxy="el-lezzeti" role="tab">
+              <img src="assets/sprites/skillet-egg.png" alt="" />
+              <span>El Lezzeti</span>
+            </button>
+            <button type="button" class="seg-btn" data-galaxy="carsi-saglik" role="tab">
+              <img src="assets/sprites/milk-1.png" alt="" />
+              <span>Çarşı & Sağlık</span>
+            </button>
+            <button type="button" class="seg-btn" data-galaxy="masal-gece" role="tab">
+              <img src="assets/sprites/mushroom-lamp.png" alt="" />
+              <span>Masal & Gece</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="galaxy-panel reveal" id="galaxyPanel">
+          <div class="galaxy-media">
+            <img id="galaxyStageBg" src="assets/bedroom-3d.jpg" alt="Ev İşleri Galaksisi" />
+            <div class="galaxy-media-caption">
+              <h3 id="galaxyStageTitle">Ev İşleri Galaksisi</h3>
+              <p id="galaxyStageDesc">
+                Oda düzeni, çamaşır ayırma ve oyuncak köşesi görevleriyle sorumluluk bilinci.
+              </p>
+            </div>
+          </div>
+
+          <div class="galaxy-list" id="galaxyStageLevels"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FREE PRINTABLE COLORING BOOK (10 CUSTOM A4 PDFs + COMPLETE BOOK)
+         ================================================================= -->
+    <section class="section" id="boyama">
+      <div class="bg-zumi bg-zumi-right bg-zumi-top" data-bg-zumi="right" aria-hidden="true">
+        <img src="assets/sprites/zumi-market.png" alt="" loading="lazy" />
+      </div>
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="eyebrow">Ücretsiz İndirilebilir İçerik • 10 A4 Boyama PDF</span>
+          <h2>Ekran dışındaki anlar için Zumi boyama sayfaları.</h2>
+          <p>
+            Mürekkep dostu saf beyaz zemin, 5–7 yaşa uygun kalın çizgiler ve her sayfanın altında
+            çocukların boyayabileceği 3 yıldızlı günlük alışkanlık görevi. Üyelik gerekmeden hemen
+            indirin ve yazdırın.
+          </p>
+        </div>
+
+        <!-- Featured 11-Page Complete Coloring Book Lead-Magnet Banner -->
+        <div class="coloring-bundle reveal">
+          <div class="bundle-fan" aria-hidden="true">
+            <img src="assets/pdfs/previews/09.png" alt="" class="fan-sheet fan-left" loading="lazy" />
+            <img src="assets/pdfs/previews/01.png" alt="" class="fan-sheet fan-right" loading="lazy" />
+            <img src="assets/pdfs/previews/cover.png" alt="Yıldız Yakıtı Boyama Kitabı Kapağı" class="fan-sheet fan-center" loading="lazy" />
+          </div>
+
+          <div class="bundle-copy">
+            <span class="bundle-kicker">Tam Set • 10 Sayfa + Özel Kapak</span>
+            <h3>Yıldız Yakıtı Boyama Kitabı (Tek PDF)</h3>
+            <p>
+              Tüm 4 galaksiden özenle çizilmiş 10 farklı sahneyi tek seferde indirin. Evde,
+              yolculukta veya anaokulu etkinliklerinde sınırsız yazdırabilirsiniz.
+            </p>
+            <div class="bundle-meta">
+              <span>A4 Baskıya Hazır</span>
+              <span>250 DPI Net Çizgi</span>
+              <span>Ücretsiz &amp; Reklamsız</span>
+            </div>
+            <div class="bundle-actions">
+              <a
+                href="assets/pdfs/yildiz-yakiti-10-sayfa-boyama-kitabi.pdf"
+                download="Yildiz-Yakiti-10-Sayfa-Boyama-Kitabi.pdf"
+                class="btn btn-zumi-gold"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Tam Kitapçığı İndir (11 Sayfa PDF)</span>
+              </a>
+              <button type="button" class="btn btn-white" id="previewCoverBtn">
+                Kapağı Önizle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galaxy Filter Pills -->
+        <div class="pdf-filters reveal" role="tablist" aria-label="Boyama kategorileri">
+          <button type="button" class="pdf-filter-btn active" data-pdf-filter="all">Tümü (10)</button>
+          <button type="button" class="pdf-filter-btn" data-pdf-filter="uzay">Zumi &amp; Uzay</button>
+          <button type="button" class="pdf-filter-btn" data-pdf-filter="ev-isleri">Ev İşleri</button>
+          <button type="button" class="pdf-filter-btn" data-pdf-filter="el-lezzeti">El Lezzeti</button>
+          <button type="button" class="pdf-filter-btn" data-pdf-filter="carsi-saglik">Çarşı &amp; Sağlık</button>
+          <button type="button" class="pdf-filter-btn" data-pdf-filter="masal-gece">Masal &amp; Gece</button>
+        </div>
+
+        <!-- 10 Individual Printable Coloring Sheet Cards -->
+        <div class="pdf-grid reveal" id="coloringPdfGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         NEDEN YILDIZ YAKITI? (CLEAN COMPARISON)
+         ================================================================= -->
+    <section class="section section-warm" id="fark">
+      <div class="bg-zumi bg-zumi-left bg-zumi-mid" data-bg-zumi="left" aria-hidden="true">
+        <img src="assets/sprites/zumi-bedtime.png" alt="" loading="lazy" />
+      </div>
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="eyebrow">Ebeveynler Neden Tercih Ediyor?</span>
+          <h2>Sıradan ekran süresi ile Yıldız Yakıtı farkı.</h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card reveal">
+            <div class="compare-head">
+              <img src="assets/sprites/toy-rocket.png" alt="" style="opacity: 0.45; filter: grayscale(1)" />
+              <div>
+                <h3>Sıradan Mobil Oyunlar</h3>
+                <span>Hızlı tüketim ve aşırı uyaran</span>
+              </div>
+            </div>
+            <ul class="compare-list">
+              <li><span class="dot-x">×</span><span>Beklenmedik reklamlar ve yanlışlıkla tıklanan dış bağlantılar</span></li>
+              <li><span class="dot-x">×</span><span>Geri sayım stresi, ani sesler ve yanlışa ceza mekaniği</span></li>
+              <li><span class="dot-x">×</span><span>Gerçek hayata katkısı olmayan tekrarlı dokunma döngüleri</span></li>
+              <li><span class="dot-x">×</span><span>Göz yoran parlak neon ekranlar ve yüksek uyarılma</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card highlight reveal">
+            <div class="compare-head">
+              <img src="assets/sprites/zumi-cheering.png" alt="Zumi" />
+              <div>
+                <h3>Yıldız Yakıtı</h3>
+                <span>Sakin, anlamlı ve gerçek hayata dönük</span>
+              </div>
+            </div>
+            <ul class="compare-list">
+              <li><span class="check-dot">✓</span><span>%100 reklamsız, dış bağlantısız ve tamamen çocuk güvenli</span></li>
+              <li><span class="check-dot">✓</span><span>Cezasız pozitif pekiştirme ve Zumi’den sıcak Türkçe ipuçları</span></li>
+              <li><span class="check-dot">✓</span><span>Oda düzeni, sağlıklı beslenme, alışveriş ve uyku rutini kazanımı</span></li>
+              <li><span class="check-dot">✓</span><span>El boyaması suluboya odalar, sesli masallar ve dahili ebeveyn stüdyosu</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MINIMAL FAQ
+         ================================================================= -->
+    <section class="section" id="sss">
+      <div class="bg-zumi bg-zumi-right bg-zumi-mid" data-bg-zumi="right" aria-hidden="true">
+        <img src="assets/sprites/zumi-reading.png" alt="" loading="lazy" />
+      </div>
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="eyebrow">Sıkça Sorulanlar</span>
+          <h2>Kısa ve net cevaplar.</h2>
+        </div>
+
+        <div class="faq-wrap reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Okuma bilmeyen 5 yaşındaki çocuğum tek başına oynayabilir mi?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a" style="max-height: 200px">
+              <p>
+                Evet. Tüm görevler görsel ipuçları ve Zumi’nin Türkçe sesli yönlendirmeleriyle
+                ilerler; okuma gerektirmez.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Uygulamada reklam veya sürpriz ödeme var mı?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Hayır. Yıldız Yakıtı %100 reklamsızdır ve çocukların yanlışlıkla tıklayabileceği
+                hiçbir dış bağlantı içermez.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Kendi sesimizle masal kaydedip yeni odalar ekleyebilir miyiz?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Evet. Oyun içindeki Bölüm & Masal Stüdyosu’ndan yeni sahneler oluşturabilir,
+                mikrofonunuzla doğrudan anne/baba sesinizi masal sayfalarına kaydedebilirsiniz.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Hangi cihazlarda çalışıyor?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>
+                Modern tarayıcısı olan tüm tablet, telefon ve bilgisayarlarda kurulum gerektirmeden
+                dokunmatik veya fare ile akıcı çalışır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FINAL LAUNCH CTA
+         ================================================================= -->
+    <section class="section section-warm">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <span class="eyebrow">Yıldız Yakıtı %100 Hazır</span>
+            <h2>Zumi ile ilk yolculuğa şimdi başlayın.</h2>
+            <p>
+              4 galaksi, 12 etkileşimli görev ve resimli Türkçe masallarla günlük alışkanlıkları
+              eğlenceli bir serüvene dönüştürün.
+            </p>
+            <a href="../index.html" class="btn btn-zumi-gold">
+              <span>Oyunu Başlat</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+          <div class="cta-art">
+            <img src="assets/sprites/zumi-cheering.png" alt="Zumi" data-parallax="-14" />
+            <img src="assets/sprites/pirilti-spaceship.png" alt="Pırıltı-7" data-parallax="14" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CLEAN FOOTER
+         ================================================================= -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a href="#top" class="brand" style="font-size: 16px">
+          <span class="brand-mark" style="width: 30px; height: 30px">
+            <img src="assets/sprites/zumi-normal.png" alt="" style="width: 22px; height: 22px" />
+          </span>
+          <span>Yıldız Yakıtı</span>
+        </a>
+        <span>5–7 Yaş Çocuklar İçin Reklamsız Suluboya Uzay Masalı</span>
+      </div>
+    </footer>
+
+    <!-- =================================================================
+         PURE-WHITE COLORING PAGE LIGHTBOX MODAL
+         ================================================================= -->
+    <div class="pdf-modal" id="pdfModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+      <div class="pdf-modal-backdrop" data-close-modal></div>
+      <div class="pdf-modal-dialog">
+        <button type="button" class="pdf-modal-close" data-close-modal aria-label="Kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <div class="pdf-modal-media">
+          <button type="button" class="pdf-modal-nav prev" id="pdfModalPrev" aria-label="Önceki Sayfa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <img id="pdfModalImg" src="" alt="Boyama Sayfası Önizleme" />
+          <button type="button" class="pdf-modal-nav next" id="pdfModalNext" aria-label="Sonraki Sayfa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="pdf-modal-info">
+          <span class="pdf-modal-badge" id="pdfModalBadge">01 / 10 • Zumi &amp; Uzay</span>
+          <h3 id="pdfModalTitle">Zumi ve Pırıltı-7 Roketi</h3>
+          <p class="pdf-modal-habit" id="pdfModalHabit"></p>
+          <div class="pdf-modal-specs">
+            <span>A4 (210 × 297 mm)</span>
+            <span>250 DPI</span>
+            <span>Mürekkep Dostu</span>
+          </div>
+          <div class="pdf-modal-actions">
+            <a id="pdfModalDownload" href="#" download class="btn btn-zumi-gold">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Bu Sayfayı PDF İndir</span>
+            </a>
+            <a id="pdfModalOpenTab" href="#" target="_blank" rel="noopener" class="btn btn-white">
+              Yeni Sekmede Aç / Yazdır
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
