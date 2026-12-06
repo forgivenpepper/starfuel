@@ -357,3 +357,451 @@
   animation: shimmer-sweep 3.4s ease-in-out infinite;
   will-change: transform;
 }
+
+/* Silky Spring Physics & Elastic Pop Transitions for Dragging, Snap-Back & Baskets */
+.transition-spring {
+  transition:
+    transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    filter 220ms ease;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.35) rotate(-10deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.14) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Smooth GPU-composited drag lift shadow */
+.toy-3d-dragging {
+  filter: drop-shadow(0 22px 18px rgba(38, 22, 14, 0.44))
+          drop-shadow(0 0 14px rgba(255, 214, 102, 0.68));
+}
+
+/* Realistic Market Brass Balance Scale Rocking & Weighing Animations */
+@keyframes scale-beam-idle {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes scale-beam-weigh {
+  0% {
+    transform: rotate(-14deg);
+  }
+  28% {
+    transform: rotate(12deg);
+  }
+  55% {
+    transform: rotate(-7deg);
+  }
+  78% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scale-pan-idle {
+  0%, 100% {
+    transform: rotate(7deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes scale-pan-weigh {
+  0% {
+    transform: rotate(14deg);
+  }
+  28% {
+    transform: rotate(-12deg);
+  }
+  55% {
+    transform: rotate(7deg);
+  }
+  78% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-scale-beam-idle {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: scale-beam-idle 2.4s ease-in-out infinite;
+}
+
+.animate-scale-beam-weigh {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: scale-beam-weigh 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scale-pan-idle {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: scale-pan-idle 2.4s ease-in-out infinite;
+}
+
+.animate-scale-pan-weigh {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: scale-pan-weigh 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scale-item-drop {
+  0% {
+    transform: translateY(-38px) scale(0.86);
+    opacity: 0;
+  }
+  58% {
+    transform: translateY(3px) scale(1.06, 0.94);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-2px) scale(0.98, 1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-item-drop {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: scale-item-drop 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============================================================================
+   AAA BOUTIQUE 3D ENAMEL-WATERCOLOR STORYBOOK INTERACTIVE BUTTON SYSTEM
+   Curved top gloss highlight (::before), subtle inner cream bevel ring,
+   deep sculpted 3D tactile base ledge, smooth shimmer sweep (::after),
+   and spring-press depression physics.
+   ============================================================================ */
+.scene-action-pill,
+.scene-action-pill-gold,
+.scene-action-pill-mint,
+.scene-action-pill-rose,
+.storybook-cta-btn {
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  isolation: isolate;
+  letter-spacing: 0.01em;
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.scene-action-pill::before,
+.scene-action-pill-gold::before,
+.scene-action-pill-mint::before,
+.scene-action-pill-rose::before,
+.storybook-cta-btn::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 2px;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scene-action-pill > *,
+.scene-action-pill-gold > *,
+.scene-action-pill-mint > *,
+.scene-action-pill-rose > *,
+.storybook-cta-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. Warm Ivory-Parchment Tactile Pill */
+.scene-action-pill {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF4D4 58%, #F4D284 100%);
+  border: 2px solid #B67A24;
+  color: #4A2D12;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 4px 0 #8F5C17,
+    0 9px 18px rgba(42, 22, 8, 0.34),
+    inset 0 0 0 1.5px rgba(255, 253, 244, 0.78),
+    inset 0 -2px 3px rgba(182, 122, 36, 0.24);
+}
+
+.scene-action-pill:hover,
+.group:hover .scene-action-pill {
+  filter: brightness(1.04);
+  transform: translateY(-1.5px) scale(1.03);
+  box-shadow:
+    0 5.5px 0 #8F5C17,
+    0 13px 22px rgba(42, 22, 8, 0.38),
+    inset 0 0 0 1.5px rgba(255, 253, 244, 0.9),
+    inset 0 -2px 3px rgba(182, 122, 36, 0.22);
+}
+
+.scene-action-pill:active,
+.group:active .scene-action-pill {
+  transform: translateY(3px) scale(0.96);
+  box-shadow:
+    0 1px 0 #8F5C17,
+    0 3px 8px rgba(42, 22, 8, 0.28),
+    inset 0 1px 3px rgba(143, 92, 23, 0.25);
+}
+
+/* 2. Radiant Honey-Brass Primary Action Pill */
+.scene-action-pill-gold {
+  background: linear-gradient(180deg, #FFF6BE 0%, #FBD263 48%, #E59626 100%);
+  border: 2px solid #7A4610;
+  color: #3B2108;
+  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.78);
+  box-shadow:
+    0 4.5px 0 #8B4F10,
+    0 11px 22px rgba(229, 150, 38, 0.48),
+    0 5px 12px rgba(42, 22, 6, 0.34),
+    inset 0 0 0 1.5px rgba(255, 252, 232, 0.72),
+    inset 0 -3px 4px rgba(164, 92, 14, 0.28);
+}
+
+.scene-action-pill-gold:hover,
+.group:hover .scene-action-pill-gold {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px) scale(1.04);
+  box-shadow:
+    0 6px 0 #8B4F10,
+    0 14px 26px rgba(235, 162, 42, 0.56),
+    0 6px 14px rgba(42, 22, 6, 0.36),
+    inset 0 0 0 1.5px rgba(255, 253, 240, 0.85);
+}
+
+.scene-action-pill-gold:active,
+.group:active .scene-action-pill-gold {
+  transform: translateY(3.5px) scale(0.95);
+  box-shadow:
+    0 1px 0 #8B4F10,
+    0 4px 10px rgba(42, 22, 6, 0.32),
+    inset 0 1px 3px rgba(122, 70, 16, 0.32);
+}
+
+/* 3. Emerald-Mint Completed / Ready Pill */
+.scene-action-pill-mint {
+  background: linear-gradient(180deg, #F4FEF8 0%, #CDF3DF 55%, #8AD6B0 100%);
+  border: 2px solid #2D7D57;
+  color: #154A30;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 3.5px 0 #256848,
+    0 8px 16px rgba(28, 96, 62, 0.28),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 3px rgba(45, 125, 87, 0.22);
+}
+
+.scene-action-pill-mint:hover,
+.group:hover .scene-action-pill-mint {
+  transform: translateY(-1px) scale(1.03);
+}
+
+/* 4. Gentle Pastel Rose Decoy Tag */
+.scene-action-pill-rose {
+  background: linear-gradient(180deg, #FFF9FC 0%, #FDE2EE 60%, #F6BDD5 100%);
+  border: 1.8px solid #C45E84;
+  color: #741B40;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 3px 0 #A5496C,
+    0 6px 12px rgba(116, 27, 64, 0.22),
+    inset 0 0 0 1.2px rgba(255, 255, 255, 0.75);
+}
+
+/* 5. Circular Sculpted 3D Storybook Medallion */
+.scene-medallion {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 24%, #FFFFFF 0%, #FFF6DA 52%, #F1C96D 100%);
+  border: 2.5px solid #9E6218;
+  box-shadow:
+    0 4.5px 0 #7E4B0E,
+    0 11px 22px rgba(44, 24, 8, 0.36),
+    0 0 18px rgba(255, 214, 102, 0.62),
+    inset 0 0 0 1.8px rgba(255, 253, 244, 0.85),
+    inset 0 -3px 5px rgba(164, 98, 22, 0.25);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease;
+}
+
+.scene-medallion::before {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 4px;
+  height: 36%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.scene-medallion:hover,
+.group:hover .scene-medallion {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow:
+    0 6px 0 #7E4B0E,
+    0 15px 26px rgba(44, 24, 8, 0.4),
+    0 0 24px rgba(255, 214, 102, 0.78),
+    inset 0 0 0 1.8px rgba(255, 253, 244, 0.94);
+}
+
+.scene-medallion:active,
+.group:active .scene-medallion {
+  transform: translateY(3px) scale(0.92);
+  box-shadow:
+    0 1px 0 #7E4B0E,
+    0 4px 10px rgba(44, 24, 8, 0.28),
+    inset 0 1px 3px rgba(126, 75, 14, 0.28);
+}
+
+/* 6. Large Hero Storybook Modal Primary CTA Button */
+.storybook-cta-btn {
+  background: linear-gradient(180deg, #FFF7C6 0%, #FAD060 48%, #E49222 100%);
+  border: 3px solid #6E3E0E;
+  color: #3B2006;
+  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.82);
+  box-shadow:
+    0 6px 0 #8A4D0F,
+    0 14px 28px rgba(228, 146, 34, 0.45),
+    0 6px 14px rgba(32, 18, 6, 0.34),
+    inset 0 0 0 2px rgba(255, 252, 234, 0.72),
+    inset 0 -4px 6px rgba(152, 82, 12, 0.26);
+}
+
+.storybook-cta-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 8px 0 #8A4D0F,
+    0 18px 34px rgba(228, 146, 34, 0.54),
+    0 8px 16px rgba(32, 18, 6, 0.36),
+    inset 0 0 0 2px rgba(255, 253, 242, 0.88);
+}
+
+.storybook-cta-btn:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    0 1.5px 0 #8A4D0F,
+    0 5px 12px rgba(32, 18, 6, 0.3),
+    inset 0 2px 4px rgba(110, 62, 14, 0.28);
+}
+
+/* 7. Step Number Crest Inside Multi-Step Scene Buttons */
+.scene-step-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF2CC 100%);
+  border: 1.5px solid #9E6218;
+  color: #5C3610;
+  font-size: 10.5px;
+  font-weight: 900;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 1.5px 2px rgba(92, 54, 16, 0.25);
+  flex-shrink: 0;
+}
+
+/* 8. Soft Expanding Golden Beacon Ring for Active Stage Hotspots */
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.scene-beacon-ring {
+  pointer-events: none;
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2.5px solid #FFE07D;
+  box-shadow: 0 0 12px rgba(255, 214, 102, 0.65);
+  animation: beacon-ring 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* 9. Sculpted 3-Stage Top Storybook Ribbon */
+.scene-stage-ribbon {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+  border: 2px solid #E5C278;
+  box-shadow:
+    0 3px 0 rgba(180, 126, 46, 0.36),
+    0 8px 18px rgba(28, 16, 8, 0.24),
+    inset 0 2px 1px rgba(255, 255, 255, 0.96);
+}
+
+.scene-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scene-drop-pod {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF4 100%);
+  box-shadow:
+    0 5px 0 rgba(108, 68, 30, 0.42),
+    0 12px 22px rgba(25, 15, 10, 0.44),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 6px rgba(212, 184, 146, 0.28);
+}

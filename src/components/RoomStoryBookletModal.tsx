@@ -89,10 +89,10 @@ export const RoomStoryBookTrigger: React.FC<RoomStoryBookTriggerProps> = ({
           className="relative z-10 object-contain drop-shadow-[0_6px_10px_rgba(38,24,14,0.48)]"
         />
 
-        {/* Mini "📖 Masal" Ribbon Tag under the Book */}
-        <div className="relative z-20 -mt-1.5 px-2 py-0.5 rounded-full bg-gradient-to-b from-[#FFFDF5] to-[#FCE4B8] border-2 border-[#C27A32] shadow-md flex items-center gap-1">
-          <Star3DIcon className="w-3 h-3 animate-spin" />
-          <span className="text-[9px] font-black text-[#5C3D1E] tracking-tight whitespace-nowrap">
+        {/* Mini "📖 Masal" 3D Storybook Ribbon Tag under the Book */}
+        <div className="relative z-20 -mt-1.5 scene-action-pill scene-shimmer px-2.5 py-0.5 flex items-center gap-1">
+          <Star3DIcon className="w-3 h-3" />
+          <span className="text-[9.5px] font-black tracking-tight whitespace-nowrap">
             Masal
           </span>
         </div>

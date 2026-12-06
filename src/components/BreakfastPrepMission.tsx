@@ -14,6 +14,11 @@ import {
   CustomScenePropsLayer,
   SceneEditorCanvasOverlay,
 } from './LevelDesignStudio';
+import {
+  computeDragTilt,
+  flySpriteToTarget,
+  spawnSparkleBurstAt,
+} from '../utils/dragFlight';
 
 interface BreakfastPrepMissionProps {
   mission: MissionConfig;
@@ -74,6 +79,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
 
   // Stage 3: Plating onto the Breakfast Tray + Final Table Bell
   const [platedItems, setPlatedItems] = useState<BreakfastItemId[]>([]);
+  const [flyingItems, setFlyingItems] = useState<BreakfastItemId[]>([]);
   const [selectedItem, setSelectedItem] = useState<BreakfastItemId | null>(null);
   const [dragState, setDragState] = useState<{
     id: BreakfastItemId;
@@ -82,12 +88,16 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
     startY: number;
     currentX: number;
     currentY: number;
+    lastX: number;
+    tilt: number;
   } | null>(null);
   const [isTrayHovered, setIsTrayHovered] = useState<boolean>(false);
+  const [celebratingTray, setCelebratingTray] = useState<boolean>(false);
   const [showPraise, setShowPraise] = useState<boolean>(false);
   const [showVictoryModal, setShowVictoryModal] = useState<boolean>(false);
 
   const trayRef = useRef<HTMLDivElement | null>(null);
+  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const totalRequired = 5;
 
   const isBreadToasted = toasterStep === 2;
@@ -247,7 +257,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
     const el = trayRef.current;
     if (!el) return false;
     const rect = el.getBoundingClientRect();
-    const pad = 25;
+    const pad = 34;
     return (
       clientX >= rect.left - pad &&
       clientX <= rect.right + pad &&
@@ -256,26 +266,53 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
     );
   };
 
-  const attemptPlateItem = (id: BreakfastItemId) => {
-    if (platedItems.includes(id)) return;
-    const next = [...platedItems, id];
-    setPlatedItems(next);
+  const attemptPlateItem = (id: BreakfastItemId, sourceRect?: DOMRect | null) => {
+    if (platedItems.includes(id) || flyingItems.includes(id)) return;
+    const itemNode = getNode(id);
+    const spriteUrl = itemNode.sprite || BREAKFAST_SPRITES[id].src;
+    const fromRect = sourceRect || itemRefs.current[id]?.getBoundingClientRect() || null;
+    const toRect = trayRef.current?.getBoundingClientRect() || null;
     setSelectedItem(null);
-    triggerPraise();
-    soundEngine.playCorrectDrop(next.length);
 
-    if (id === 'milk-pitcher') {
-      soundEngine.speakTurkish('Çiçekli sürahimizle taze sütü tepsiye koyduk!');
-    }
+    const finalize = () => {
+      setFlyingItems((prev) => prev.filter((itemId) => itemId !== id));
+      setPlatedItems((prev) => {
+        if (prev.includes(id)) return prev;
+        const next = [...prev, id];
+        triggerPraise();
+        setCelebratingTray(true);
+        setTimeout(() => setCelebratingTray(false), 580);
+        soundEngine.playCorrectDrop(next.length);
 
-    if (next.length === totalRequired) {
-      setTimeout(() => {
-        soundEngine.playMissionComplete();
-        soundEngine.speakTurkish(
-          'Üç aşamayı da tamamlayıp harika bir kahvaltı tepsisi hazırladın! Otuz yıldız yakıtı daha kazandık!'
-        );
-        setShowVictoryModal(true);
-      }, 550);
+        if (id === 'milk-pitcher') {
+          soundEngine.speakTurkish('Çiçekli sürahimizle taze sütü tepsiye koyduk!');
+        }
+
+        if (next.length === totalRequired) {
+          setTimeout(() => {
+            soundEngine.playMissionComplete();
+            soundEngine.speakTurkish(
+              'Üç aşamayı da tamamlayıp harika bir kahvaltı tepsisi hazırladın! Otuz yıldız yakıtı daha kazandık!'
+            );
+            setShowVictoryModal(true);
+          }, 550);
+        }
+        return next;
+      });
+    };
+
+    if (fromRect && toRect) {
+      setFlyingItems((prev) => [...prev, id]);
+      flySpriteToTarget({
+        spriteUrl,
+        fromRect,
+        toRect,
+        size: Math.max(46, itemNode.size + 2),
+        durationMs: 360,
+        onArrive: finalize,
+      });
+    } else {
+      finalize();
     }
   };
 
@@ -292,7 +329,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
       x: 24,
       y: 50,
       ready: isBreadToasted,
-      stepBadge: toasterStep === 0 ? '1/2' : '2/2',
+      stepBadge: toasterStep === 0 ? 'Isıt' : 'Kızart!',
       onPrepTap: handleTapToaster,
     },
     {
@@ -300,7 +337,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
       x: 42,
       y: 44,
       ready: isEggCooked,
-      stepBadge: skilletStep === 0 ? '1/2' : '2/2',
+      stepBadge: skilletStep === 0 ? 'Yak' : 'Pişir!',
       onPrepTap: handleTapSkillet,
     },
     {
@@ -308,14 +345,14 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
       x: 72,
       y: 49,
       ready: true,
-      stepBadge: '✓',
+      stepBadge: 'Hazır ✓',
     },
     {
       id: 'cheese-olives',
       x: 46,
       y: 61,
       ready: isCheeseGarnished,
-      stepBadge: '1/1',
+      stepBadge: 'Süsle!',
       onPrepTap: handleTapCheese,
     },
     {
@@ -323,7 +360,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
       x: 64,
       y: 63,
       ready: isVeggiesChopped,
-      stepBadge: '1/1',
+      stepBadge: 'Doğra!',
       onPrepTap: handleTapVeggies,
     },
   ];
@@ -332,13 +369,13 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
     <div className="relative flex-1 flex flex-col px-3 pb-3 pt-1 overflow-hidden select-none">
       {/* FULL-SCREEN STORYBOOK SUNNY COUNTRY KITCHEN DIORAMA */}
       <div className="relative flex-1 soft-3d-card border-[4px] border-[#FFFDF8] overflow-hidden bg-[#FAF0E2] flex flex-col justify-between">
-        {/* High-Resolution 3D Isometric Watercolor Kitchen Painting (or User Custom Background) */}
+        {/* Full-Screen Vertical 3D Isometric Watercolor Kitchen Painting */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src={sceneDef.backgroundUrl || '/assets/kitchen-3d.jpg'}
             alt={sceneDef.title}
             style={bgVisual.imgStyle}
-            className="w-full h-full object-center transition-all duration-300"
+            className="w-full h-full object-cover object-center transition-all duration-300"
           />
           {bgVisual.tintOpacity > 0 && (
             <div
@@ -352,20 +389,20 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
           {/* Warm Stove & Toaster Glow Halos during Stage 1 Cooking */}
           {toasterStep >= 1 && !platedItems.includes('toast') && (
             <div
-              style={{ left: '24%', top: '50%' }}
+              style={{ left: `${getNode('toast').x}%`, top: `${getNode('toast').y}%` }}
               className="absolute -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-[#FFB84D]/45 blur-xl animate-pulse"
             />
           )}
           {skilletStep >= 1 && !platedItems.includes('egg') && (
             <div
-              style={{ left: '42%', top: '44%' }}
+              style={{ left: `${getNode('egg').x}%`, top: `${getNode('egg').y}%` }}
               className="absolute -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-[#FF8C42]/45 blur-xl animate-pulse"
             />
           )}
         </div>
 
         {/* Top In-Mission Zumi Companion + 3-Stage Kitchen Progress Ribbon */}
-        <div className="relative z-30 flex flex-col gap-1">
+        <div className="relative z-20 flex flex-col gap-1 shrink-0">
           <ZumiMissionGuide
             mood={showPraise ? 'cheering' : 'normal'}
             progressLabel={`${completedStepsCount}/${totalStepsCount}`}
@@ -418,8 +455,8 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
             }
           />
 
-          {/* 3-STAGE STORYBOOK PROGRESS BAR (Solid White) */}
-          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-white border-2 border-[#E8C882] shadow-md flex items-center justify-between gap-1.5">
+          {/* 3-STAGE STORYBOOK PROGRESS BAR (Sculpted Ribbon) */}
+          <div className="mx-2.5 px-2.5 py-1 rounded-full scene-stage-ribbon flex items-center justify-between gap-1.5">
             <div
               className={`flex-1 py-0.5 px-2 rounded-full flex items-center justify-center gap-1 text-[11px] font-black transition-all ${
                 isStage1Done
@@ -475,106 +512,159 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
         {/* Interactive Fairy-Tale Book Trigger in the Kitchen */}
         <RoomStoryBookTrigger sceneId={mission.id || 'breakfast-prep'} isEditMode={isEditMode} />
 
-        {/* ============================================================
-            INTERACTIVE COOKING, PREP & COUNTER STORYBOOK ITEMS
-           ============================================================ */}
-        {COUNTER_ITEMS.map((item) => {
-          if (platedItems.includes(item.id) && !isEditMode) return null;
-          const isDraggingThis = dragState?.id === item.id;
-          const isSelected = selectedItem === item.id;
-          const deltaX = isDraggingThis ? dragState.currentX - dragState.startX : 0;
-          const deltaY = isDraggingThis ? dragState.currentY - dragState.startY : 0;
-          const sprite = BREAKFAST_SPRITES[item.id];
-          const itemNode = getNode(item.id);
-          const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
+            {/* INTERACTIVE COOKING, PREP & COUNTER STORYBOOK ITEMS */}
+            {COUNTER_ITEMS.map((item) => {
+              if ((platedItems.includes(item.id) || flyingItems.includes(item.id)) && !isEditMode) {
+                return null;
+              }
+              const isDraggingThis = dragState?.id === item.id;
+              const isSelected = selectedItem === item.id;
+              const deltaX = isDraggingThis ? dragState.currentX - dragState.startX : 0;
+              const deltaY = isDraggingThis ? dragState.currentY - dragState.startY : 0;
+              const dragTilt = isDraggingThis ? dragState.tilt : 0;
+              const sprite = BREAKFAST_SPRITES[item.id];
+              const itemNode = getNode(item.id);
+              const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
 
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                if (!item.ready && item.onPrepTap) {
-                  item.onPrepTap();
-                }
-              }}
-              onPointerDown={(e) => {
-                if (!item.ready) return;
-                e.preventDefault();
-                e.currentTarget.setPointerCapture(e.pointerId);
-                soundEngine.playPickup();
-                setSelectedItem(item.id);
-                setDragState({
-                  id: item.id,
-                  pointerId: e.pointerId,
-                  startX: e.clientX,
-                  startY: e.clientY,
-                  currentX: e.clientX,
-                  currentY: e.clientY,
-                });
-              }}
-              onPointerMove={(e) => {
+              const finishBreakfastPointer = (e: React.PointerEvent<HTMLButtonElement>) => {
                 if (!dragState || e.pointerId !== dragState.pointerId) return;
                 e.preventDefault();
-                setIsTrayHovered(isPointOverTray(e.clientX, e.clientY));
-                setDragState((prev) =>
-                  prev ? { ...prev, currentX: e.clientX, currentY: e.clientY } : null
+                const movedDistance = Math.hypot(
+                  e.clientX - dragState.startX,
+                  e.clientY - dragState.startY
                 );
-              }}
-              onPointerUp={(e) => {
-                if (!dragState || e.pointerId !== dragState.pointerId) return;
-                e.preventDefault();
                 const over = isPointOverTray(e.clientX, e.clientY);
+                const releaseRect = e.currentTarget.getBoundingClientRect();
                 const droppedId = dragState.id;
                 setIsTrayHovered(false);
                 setDragState(null);
                 if (over) {
-                  attemptPlateItem(droppedId);
+                  attemptPlateItem(droppedId, releaseRect);
+                } else if (movedDistance > 25) {
+                  soundEngine.playGentleBounce();
                 }
-              }}
-              style={{
-                ...nodeStyle,
-                width: `${itemNode.size + 8}px`,
-                height: `${itemNode.size + 8}px`,
-                transform: isDraggingThis
-                  ? `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(1.25)`
-                  : nodeStyle.transform,
-                touchAction: 'none',
-              }}
-              className={`absolute rounded-full flex flex-col items-center justify-center focus:outline-none ${
-                isDraggingThis
-                  ? 'z-40 toy-3d-dragging cursor-grabbing'
-                  : isSelected
-                  ? 'z-25 ring-4 ring-[#FAD47B] bg-[#FFFDF7]/70 scale-110'
-                  : 'z-20 hover:scale-110 toy-3d-shadow cursor-pointer'
-              } ${animClass}`}
-            >
-              <img
-                src={itemNode.sprite || sprite.src}
-                alt={itemNode.label || sprite.alt}
-                draggable={false}
-                style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
-                className={`object-contain transition-all duration-300 ${
-                  !item.ready ? 'brightness-95 scale-95' : 'brightness-105 scale-100'
-                }`}
-              />
-              {!item.ready ? (
-                <div className="-mt-1.5 px-1.5 py-0.5 rounded-full bg-[#FFF9ED] border border-[#E5A232] shadow-sm flex items-center gap-0.5 animate-bounce">
-                  <Star3DIcon className="w-3 h-3" />
-                  <span className="text-[9px] font-black text-[#5C3D1E]">{item.stepBadge}</span>
-                </div>
-              ) : (
-                <div className="-mt-1.5 px-1.5 py-0.5 rounded-full bg-[#DDF7E8] border border-[#52AD82] shadow-sm flex items-center gap-0.5">
-                  <span className="text-[9px] font-black text-[#236B48]">✓</span>
-                </div>
-              )}
-            </button>
-          );
-        })}
+              };
+
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    itemRefs.current[item.id] = el;
+                  }}
+                  type="button"
+                  onClick={(e) => {
+                    if (!item.ready && item.onPrepTap && !isEditMode) {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      spawnSparkleBurstAt(
+                        rect.left + rect.width / 2,
+                        rect.top + rect.height / 2,
+                        '#FFD166'
+                      );
+                      item.onPrepTap();
+                    }
+                  }}
+                  onPointerDown={(e) => {
+                    if (!item.ready || isEditMode) return;
+                    e.preventDefault();
+                    try {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    } catch {
+                      // ignore
+                    }
+                    soundEngine.playPickup();
+                    setSelectedItem(item.id);
+                    setDragState({
+                      id: item.id,
+                      pointerId: e.pointerId,
+                      startX: e.clientX,
+                      startY: e.clientY,
+                      currentX: e.clientX,
+                      currentY: e.clientY,
+                      lastX: e.clientX,
+                      tilt: 0,
+                    });
+                  }}
+                  onPointerMove={(e) => {
+                    if (!dragState || e.pointerId !== dragState.pointerId) return;
+                    e.preventDefault();
+                    setIsTrayHovered(isPointOverTray(e.clientX, e.clientY));
+                    setDragState((prev) => {
+                      if (!prev) return null;
+                      const stepDx = e.clientX - prev.lastX;
+                      return {
+                        ...prev,
+                        currentX: e.clientX,
+                        currentY: e.clientY,
+                        lastX: e.clientX,
+                        tilt: computeDragTilt(stepDx, prev.tilt),
+                      };
+                    });
+                  }}
+                  onPointerUp={finishBreakfastPointer}
+                  onPointerCancel={finishBreakfastPointer}
+                  style={{
+                    ...nodeStyle,
+                    zIndex: isDraggingThis ? 90 : isSelected ? 35 : (nodeStyle.zIndex ?? 20),
+                    width: `${itemNode.size + 10}px`,
+                    height: `${itemNode.size + 10}px`,
+                    willChange: isDraggingThis ? 'transform' : undefined,
+                    transform: isDraggingThis
+                      ? `translate3d(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px), 0) scale(1.25) rotate(${dragTilt.toFixed(1)}deg)`
+                      : nodeStyle.transform,
+                    touchAction: 'none',
+                  }}
+                  className={`absolute rounded-full flex flex-col items-center justify-center focus:outline-none ${
+                    isDraggingThis
+                      ? 'toy-3d-dragging cursor-grabbing transition-none'
+                      : isSelected
+                      ? 'ring-4 ring-[#FAD47B] bg-[#FFFDF7]/75 scale-110 cursor-grab transition-spring'
+                      : 'hover:scale-110 toy-3d-shadow cursor-pointer transition-spring'
+                  }`}
+                >
+                  <img
+                    src={itemNode.sprite || sprite.src}
+                    alt={itemNode.label || sprite.alt}
+                    draggable={false}
+                    style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
+                    className={`object-contain transition-all duration-300 ${
+                      !item.ready ? 'brightness-95 scale-95' : 'brightness-105 scale-100'
+                    } ${isDraggingThis ? '' : animClass}`}
+                  />
+                  {!item.ready ? (
+                    <div className="relative z-10 -mt-1.5 animate-gentle-bob">
+                      <div className="scene-beacon-ring" />
+                      <div className="scene-action-pill-gold scene-shimmer px-2.5 py-0.5 flex items-center gap-1">
+                        <Star3DIcon className="w-3.5 h-3.5" />
+                        <span className="text-[10.5px] font-black whitespace-nowrap">
+                          {item.stepBadge}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="relative z-10 -mt-1.5 scene-action-pill-mint px-2.5 py-0.5 flex items-center gap-0.5">
+                      <span className="text-[10px] font-black whitespace-nowrap">Tepsiye ✓</span>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+
+        {/* Extra Custom Storybook Props Added in Level Editor */}
+        <CustomScenePropsLayer sceneId={mission.id || 'breakfast-prep'} isEditMode={isEditMode} />
+
+        {/* Direct Canvas Drag & Resize Overlay when Edit Mode is Active */}
+        {isEditMode && onSelectNode && (
+          <SceneEditorCanvasOverlay
+            sceneId={mission.id || 'breakfast-prep'}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={onSelectNode}
+          />
+        )}
 
         {/* ============================================================
             FOREGROUND: WOODEN BREAKFAST TRAY WITH STORYBOOK BREAKFAST ITEMS
            ============================================================ */}
-        <div className="relative z-25 px-3 pb-2.5 pt-1.5 bg-gradient-to-t from-[#7A4E2D]/35 to-transparent">
+        <div className="relative z-20 shrink-0 px-3 pb-2.5 pt-1.5 bg-gradient-to-t from-[#7A4E2D]/35 to-transparent">
           <div
             ref={trayRef}
             onClick={() => {
@@ -582,9 +672,11 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
                 attemptPlateItem(selectedItem);
               }
             }}
-            className={`w-full soft-3d-card bg-gradient-to-b from-[#E8B882] to-[#B8824A] border-[2.5px] p-2 flex items-center justify-around cursor-pointer transition-all ${
+            className={`w-full soft-3d-card bg-gradient-to-b from-[#E8B882] to-[#B8824A] border-[2.5px] p-2 flex items-center justify-around cursor-pointer transition-spring ${
               isTrayHovered
-                ? 'scale-105 -translate-y-1.5 border-[#3E3242] shadow-[0_14px_24px_rgba(245,204,126,0.9)]'
+                ? 'scale-105 -translate-y-1.5 border-[#3E3242] ring-4 ring-[#FAD47B] shadow-[0_14px_24px_rgba(245,204,126,0.9)]'
+                : celebratingTray
+                ? 'scale-[1.03] border-[#52AD82] shadow-[0_12px_22px_rgba(138,209,176,0.85)]'
                 : 'border-[#8C5B32]'
             }`}
           >
@@ -688,18 +780,6 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
             </div>
           </div>
         </div>
-
-        {/* Extra Custom Storybook Props Added in Level Editor */}
-        <CustomScenePropsLayer sceneId={mission.id || 'breakfast-prep'} isEditMode={isEditMode} />
-
-        {/* Direct Canvas Drag & Resize Overlay when Edit Mode is Active */}
-        {isEditMode && onSelectNode && (
-          <SceneEditorCanvasOverlay
-            sceneId={mission.id || 'breakfast-prep'}
-            selectedNodeId={selectedNodeId}
-            onSelectNode={onSelectNode}
-          />
-        )}
       </div>
 
       {/* VICTORY MODAL (Solid White) */}
@@ -722,7 +802,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
             <button
               type="button"
               onClick={() => onCompleteMission(mission.fuelReward)}
-              className="z-10 w-full py-4 px-6 soft-3d-pill bg-gradient-to-b from-[#FFF3B0] via-[#FAD066] to-[#E59838] border-[3px] border-[#3E3242] text-[#3E2C18] font-black text-2xl flex items-center justify-center gap-3 hover:brightness-105 active:scale-95 transition"
+              className="z-10 w-full py-4 px-6 storybook-cta-btn scene-shimmer font-black text-2xl flex items-center justify-center gap-3"
             >
               <Rocket3DIcon className="w-8 h-8" />
               <Star3DIcon className="w-8 h-8" />

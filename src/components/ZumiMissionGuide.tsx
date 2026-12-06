@@ -94,12 +94,12 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
           />
         </svg>
 
-        {/* Custom 3D Speaker Badge on Zumi's Hover-Pad */}
+        {/* Custom 3D Speaker Medallion on Zumi's Hover-Pad */}
         <span
-          className={`absolute -bottom-1 -right-1 z-20 w-7 h-7 rounded-full border-2 border-[#3A2E3F] flex items-center justify-center shadow-md transition-transform ${
+          className={`absolute -bottom-1 -right-1 z-20 w-7 h-7 flex items-center justify-center transition-spring ${
             isSpeaking
-              ? 'bg-[#7ED9A6] scale-115 animate-pulse'
-              : 'bg-[#FFF4B8] group-hover:scale-110'
+              ? 'scene-action-pill-mint scale-115 animate-pulse'
+              : 'scene-medallion group-hover:scale-110'
           }`}
         >
           <Speaker3DIcon className="w-4 h-4" />

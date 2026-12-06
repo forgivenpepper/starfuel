@@ -106,11 +106,13 @@ export const CustomScenePropsLayer: React.FC<{
   isEditMode?: boolean;
 }> = ({ sceneId, isEditMode = false }) => {
   const { nodes, sceneDef } = useSceneLayout(sceneId);
+  const isCustomMissionEngine =
+    !sceneDef.templateType || sceneDef.templateType === 'custom';
   const customNodes = Object.values(nodes).filter(
     (n) =>
       n.isCustomProp &&
       n.visible !== false &&
-      (sceneDef.isBuiltIn || !n.isInteractiveTask)
+      (isCustomMissionEngine ? !n.isInteractiveTask : true)
   );
 
   if (customNodes.length === 0) return null;

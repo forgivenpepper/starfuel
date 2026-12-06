@@ -23,8 +23,12 @@ import {
 import {
   CustomScenePropsLayer,
   SceneEditorCanvasOverlay,
-  playNodeSoundEffect,
 } from './LevelDesignStudio';
+import {
+  computeDragTilt,
+  flySpriteToTarget,
+  spawnSparkleBurstAt,
+} from '../utils/dragFlight';
 
 interface RoomCleanupMissionProps {
   mission: MissionConfig;
@@ -41,6 +45,8 @@ interface ActiveDragState {
   startY: number;
   currentX: number;
   currentY: number;
+  lastX: number;
+  tilt: number;
 }
 
 interface VisualHintState {
@@ -48,24 +54,10 @@ interface VisualHintState {
   targetCategory: DropZoneCategory;
 }
 
-/**
- * 3D Perspective Floor & Rug Coordinates aligned directly onto `/assets/bedroom-3d.jpg`
- */
-const FLOOR_3D_POSITIONS: Record<string, { x: number; y: number }> = {
-  'item-sock': { x: 23, y: 50 },
-  'item-book': { x: 46, y: 46 },
-  'item-tshirt': { x: 74, y: 50 },
-  'item-rocket': { x: 28, y: 61 },
-  'item-banana': { x: 52, y: 59 },
-  'item-teddy': { x: 76, y: 62 },
-  'item-paper': { x: 35, y: 72 },
-  'item-juice': { x: 64, y: 72 },
-};
-
 const DUST_SPOTS = [
-  { id: 1, left: '39%', top: '65%' },
-  { id: 2, left: '53%', top: '69%' },
-  { id: 3, left: '47%', top: '54%' },
+  { id: 1, left: '34%', top: '71%' },
+  { id: 2, left: '48%', top: '75%' },
+  { id: 3, left: '58%', top: '69%' },
 ];
 
 /**
@@ -83,7 +75,6 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
 }) => {
   const { getNode, sceneDef } = useSceneLayout(mission.id || 'room-cleanup');
   const bgVisual = getSceneBackgroundStyle(sceneDef.atmosphere);
-  const atm = sceneDef.atmosphere;
   const catNode = getNode('cat');
   const lampNode = getNode('lamp');
   const madeBedNode = getNode('made-bed');
@@ -92,12 +83,15 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
   const dropzoneBoxNode = getNode('dropzone-box');
   // Stage 1 State: 8 Floor Items
   const [placedItemIds, setPlacedItemIds] = useState<string[]>([]);
+  const [flyingItemIds, setFlyingItemIds] = useState<string[]>([]);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [dragState, setDragState] = useState<ActiveDragState | null>(null);
   const [hoveredZone, setHoveredZone] = useState<DropZoneCategory | null>(null);
   const [celebratingZone, setCelebratingZone] = useState<DropZoneCategory | null>(null);
   const [bouncingItemId, setBouncingItemId] = useState<string | null>(null);
   const [visualHint, setVisualHint] = useState<VisualHintState | null>(null);
+
+  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   // Stage 2 State: Multi-step Bed & Cozy Corner Tidying (3 sub-steps)
   const [isQuiltFolded, setIsQuiltFolded] = useState<boolean>(false);
@@ -201,8 +195,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
   };
 
   // Stage 2 Interactive Handlers
-  const handleFoldQuilt = () => {
+  const handleFoldQuilt = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (isQuiltFolded) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparkleBurstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FFD166');
     soundEngine.playSparkleAction();
     setIsQuiltFolded(true);
     triggerPraise();
@@ -219,8 +215,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
     );
   };
 
-  const handleFluffPillow = () => {
+  const handleFluffPillow = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (isPillowFluffed) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparkleBurstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FFE08A');
     soundEngine.playSparkleAction();
     setIsPillowFluffed(true);
     triggerPraise();
@@ -241,7 +239,9 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
     );
   };
 
-  const handleTapCat = () => {
+  const handleTapCat = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparkleBurstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FF9EBB');
     soundEngine.playCatMeow();
     setIsCatAwake(true);
     setTimeout(() => setIsCatAwake(false), 1800);
@@ -268,8 +268,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
   };
 
   // Stage 3 Interactive Handlers
-  const handleCleanDustSpot = (spotId: number) => {
+  const handleCleanDustSpot = (spotId: number, e: React.MouseEvent<HTMLButtonElement>) => {
     if (cleanedDustIds.includes(spotId)) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparkleBurstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, '#A9E5C3');
     soundEngine.playSparkleAction();
     const nextDust = [...cleanedDustIds, spotId];
     setCleanedDustIds(nextDust);
@@ -294,7 +296,9 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
     );
   };
 
-  const handleToggleLamp = () => {
+  const handleToggleLamp = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnSparkleBurstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FFE07D');
     soundEngine.playSparkleAction();
     setIsLampOn(true);
     if (!isLampChecked) {
@@ -316,7 +320,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
 
   const findDropZoneAtPoint = (clientX: number, clientY: number): DropZoneCategory | null => {
     const categories: DropZoneCategory[] = ['laundry', 'bookshelf', 'trash'];
-    const hitPadding = 22;
+    const hitPadding = 32;
 
     for (const cat of categories) {
       const el = dropZoneRefs.current[cat];
@@ -334,34 +338,66 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
     return null;
   };
 
-  const attemptPlaceItem = (item: RoomItemData, targetCategory: DropZoneCategory) => {
+  const attemptPlaceItem = (
+    item: RoomItemData,
+    targetCategory: DropZoneCategory,
+    sourceRect?: DOMRect | null
+  ) => {
+    if (placedItemIds.includes(item.id) || flyingItemIds.includes(item.id)) return;
+
     if (item.category === targetCategory) {
-      const nextPlaced = [...placedItemIds, item.id];
-      setPlacedItemIds(nextPlaced);
+      const targetEl = dropZoneRefs.current[targetCategory];
+      const itemNode = getNode(item.id);
+      const fromRect = sourceRect || itemRefs.current[item.id]?.getBoundingClientRect() || null;
+      const toRect = targetEl?.getBoundingClientRect() || null;
+
       setSelectedItemId(null);
       setVisualHint(null);
-      setCelebratingZone(targetCategory);
-      triggerPraise();
-      soundEngine.playCorrectDrop(nextPlaced.length);
 
-      setTimeout(() => {
-        setCelebratingZone((prev) => (prev === targetCategory ? null : prev));
-      }, 750);
+      const finalizePlacement = () => {
+        setFlyingItemIds((prev) => prev.filter((id) => id !== item.id));
+        setPlacedItemIds((prev) => {
+          if (prev.includes(item.id)) return prev;
+          const nextPlaced = [...prev, item.id];
+          setCelebratingZone(targetCategory);
+          triggerPraise();
+          soundEngine.playCorrectDrop(nextPlaced.length);
 
-      if (nextPlaced.length === totalItems) {
-        soundEngine.speakTurkish(
-          'Yaşasın! Birinci aşama tamamlandı, yerdeki tüm eşyaları topladın! Şimdi ikinci aşamadayız: yatağın üzerindeki yorgana, bulut yastığa ve kediciğe dokun!'
-        );
+          setTimeout(() => {
+            setCelebratingZone((curr) => (curr === targetCategory ? null : curr));
+          }, 720);
+
+          if (nextPlaced.length === totalItems) {
+            soundEngine.speakTurkish(
+              'Yaşasın! Birinci aşama tamamlandı, yerdeki tüm eşyaları topladın! Şimdi ikinci aşamadayız: yatağın üzerindeki yorgana, bulut yastığa ve kediciğe dokun!'
+            );
+          }
+
+          evaluateRoomProgress(
+            nextPlaced.length,
+            isQuiltFolded,
+            isPillowFluffed,
+            isCatCared,
+            cleanedDustIds.length,
+            isLampChecked
+          );
+          return nextPlaced;
+        });
+      };
+
+      if (fromRect && toRect) {
+        setFlyingItemIds((prev) => [...prev, item.id]);
+        flySpriteToTarget({
+          spriteUrl: itemNode.sprite,
+          fromRect,
+          toRect,
+          size: Math.max(46, itemNode.size + 4),
+          durationMs: 360,
+          onArrive: finalizePlacement,
+        });
+      } else {
+        finalizePlacement();
       }
-
-      evaluateRoomProgress(
-        nextPlaced.length,
-        isQuiltFolded,
-        isPillowFluffed,
-        isCatCared,
-        cleanedDustIds.length,
-        isLampChecked
-      );
     } else {
       soundEngine.playGentleBounce();
       setBouncingItemId(item.id);
@@ -378,9 +414,13 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
   };
 
   const handlePointerDownItem = (e: React.PointerEvent<HTMLButtonElement>, item: RoomItemData) => {
-    if (placedItemIds.includes(item.id)) return;
+    if (isEditMode || placedItemIds.includes(item.id) || flyingItemIds.includes(item.id)) return;
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if capture unavailable
+    }
 
     soundEngine.playPickup();
     setSelectedItemId(item.id);
@@ -391,6 +431,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
       startY: e.clientY,
       currentX: e.clientX,
       currentY: e.clientY,
+      lastX: e.clientX,
+      tilt: 0,
     });
   };
 
@@ -400,15 +442,17 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
 
     const zone = findDropZoneAtPoint(e.clientX, e.clientY);
     setHoveredZone(zone);
-    setDragState((prev) =>
-      prev
-        ? {
-            ...prev,
-            currentX: e.clientX,
-            currentY: e.clientY,
-          }
-        : null
-    );
+    setDragState((prev) => {
+      if (!prev) return null;
+      const stepDx = e.clientX - prev.lastX;
+      return {
+        ...prev,
+        currentX: e.clientX,
+        currentY: e.clientY,
+        lastX: e.clientX,
+        tilt: computeDragTilt(stepDx, prev.tilt),
+      };
+    });
   };
 
   const handlePointerUpItem = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -420,13 +464,14 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
       e.clientY - dragState.startY
     );
     const targetZone = findDropZoneAtPoint(e.clientX, e.clientY);
+    const releaseRect = e.currentTarget.getBoundingClientRect();
 
     setHoveredZone(null);
     const droppedItem = dragState.item;
     setDragState(null);
 
     if (targetZone) {
-      attemptPlaceItem(droppedItem, targetZone);
+      attemptPlaceItem(droppedItem, targetZone, releaseRect);
     } else if (movedDistance > 25) {
       soundEngine.playGentleBounce();
     }
@@ -443,13 +488,13 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
     <div className="relative flex-1 flex flex-col px-3 pb-3 pt-1 overflow-hidden select-none">
       {/* FULL-SCREEN STORYBOOK CHILDREN'S BEDROOM DIORAMA */}
       <div className="relative flex-1 soft-3d-card border-[4px] border-[#FFFDF8] overflow-hidden bg-[#5C4435] flex flex-col justify-between">
-        {/* High-Resolution 3D Isometric Watercolor Bedroom Painting (or User Custom Background) */}
+        {/* Full-Screen Vertical 3D Isometric Watercolor Bedroom Painting */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src={sceneDef.backgroundUrl || '/assets/bedroom-3d.jpg'}
             alt={sceneDef.title}
             style={bgVisual.imgStyle}
-            className={`w-full h-full object-center transition-all duration-500 ${
+            className={`w-full h-full object-cover object-center transition-all duration-500 ${
               isLampOn ? 'brightness-105' : 'brightness-90'
             }`}
           />
@@ -466,10 +511,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
           {isLampOn && (
             <div
               style={{ left: `${lampNode.x}%`, top: `${lampNode.y - 3}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-[#FFE07D]/40 blur-2xl pointer-events-none animate-pulse"
+              className="absolute -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-[#FFE07D]/45 blur-2xl pointer-events-none animate-pulse"
             />
           )}
-          {/* Step-by-Step Bed Tidying Visual Layer (Quilt Folded + Cloud Pillow Fluffed, or visible in Edit Mode) */}
+          {/* Step-by-Step Bed Tidying Visual Layer */}
           {(isQuiltFolded || isPillowFluffed || isEditMode) && (
             <div
               style={{
@@ -496,7 +541,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
         </div>
 
         {/* TOP IN-MISSION ZUMI COMPANION + 3-STAGE VISUAL PROGRESS RIBBON */}
-        <div className="relative z-30 flex flex-col gap-1">
+        <div className="relative z-20 flex flex-col gap-1 shrink-0">
           <ZumiMissionGuide
             mood={showPraiseStar ? 'cheering' : 'normal'}
             progressLabel={`${completedRoomTasks}/${totalRoomTasks}`}
@@ -545,8 +590,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
             }
           />
 
-          {/* 3-STAGE STORYBOOK PROGRESS BAR (Solid White) */}
-          <div className="mx-2.5 px-2.5 py-1 rounded-full bg-white border-2 border-[#E8C882] shadow-md flex items-center justify-between gap-1.5">
+          {/* 3-STAGE STORYBOOK PROGRESS BAR (Sculpted Ribbon) */}
+          <div className="mx-2.5 px-2.5 py-1 rounded-full scene-stage-ribbon flex items-center justify-between gap-1.5">
             {/* Stage 1 Pill: Sort Items */}
             <div
               className={`flex-1 py-0.5 px-2 rounded-full flex items-center justify-center gap-1 text-[11px] font-black transition-all ${
@@ -599,224 +644,290 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
         </div>
 
         {/* ============================================================
-            STAGE 2 & 3 INTERACTIVE ROOM HOTSPOTS WITH STORYBOOK SPRITES
+            FULL-SCREEN INTERACTIVE BEDROOM HOTSPOTS & DRAGGABLE FLOOR ITEMS
            ============================================================ */}
         {/* Interactive Fairy-Tale Book Trigger in the Room */}
         <RoomStoryBookTrigger sceneId={mission.id || 'room-cleanup'} isEditMode={isEditMode} />
 
-        {/* Stage 2 Step 3: Sleeping Ginger Cat on Cushion */}
-        <button
-          type="button"
-          onClick={handleTapCat}
-          style={{
-            left: `${catNode.x}%`,
-            top: `${catNode.y}%`,
-            transform: `translate(-50%, -50%) rotate(${catNode.rotation}deg)`,
-          }}
-          className={`absolute rounded-full z-15 flex flex-col items-center justify-center focus:outline-none cursor-pointer hover:scale-105 active:scale-95 transition p-1 ${
-            currentStage === 2 && !isCatCared
-              ? 'ring-3 ring-[#FAD47B] bg-[#FFFDF7]/60 animate-bounce'
-              : ''
-          }`}
-          aria-label="Uyuyan Kediye Dokun"
-          title="Kediye Dokun"
-        >
-          {(isCatAwake || isCatCared) && (
-            <div className="-mt-2 animate-bounce">
-              <Heart3DIcon className="w-4 h-4" />
-            </div>
-          )}
-          <img
-            src="/assets/sprites/ginger-cat.png"
-            alt="Uyuyan Tekir Kedi"
-            draggable={false}
-            style={{ width: `${catNode.size}px`, height: `${catNode.size}px` }}
-            className="object-contain drop-shadow-[0_4px_6px_rgba(38,24,14,0.4)]"
-          />
-        </button>
-
-        {/* Stage 3 Step 4: Mushroom Nightstand Lamp */}
-        <button
-          type="button"
-          onClick={handleToggleLamp}
-          style={{
-            left: `${lampNode.x}%`,
-            top: `${lampNode.y}%`,
-            transform: `translate(-50%, -50%) rotate(${lampNode.rotation}deg)`,
-          }}
-          className={`absolute rounded-full z-15 flex flex-col items-center justify-center focus:outline-none cursor-pointer hover:scale-105 active:scale-95 transition p-1 ${
-            currentStage === 3 && !isLampChecked
-              ? 'ring-3 ring-[#FAD47B] bg-[#FFFDF7]/70 animate-bounce'
-              : ''
-          }`}
-          aria-label="Gece Lambasını Yak"
-          title="Mantar Gece Lambası"
-        >
-          <img
-            src="/assets/sprites/mushroom-lamp.png"
-            alt="Mantar Gece Lambası"
-            draggable={false}
-            style={{ width: `${lampNode.size}px`, height: `${lampNode.size}px` }}
-            className={`object-contain transition-all duration-300 ${
-              isLampOn
-                ? 'brightness-110 drop-shadow-[0_0_10px_rgba(255,224,125,0.95)]'
-                : 'brightness-75 opacity-85'
-            }`}
-          />
-          {!isLampChecked && currentStage === 3 && (
-            <Star3DIcon className="w-3.5 h-3.5 -mt-1.5 animate-spin" />
-          )}
-        </button>
-
-        {/* Stage 2 Step 1: Fold Patchwork Quilt on Bed */}
-        {(!isQuiltFolded || isEditMode) && (
-          <button
-            type="button"
-            onClick={handleFoldQuilt}
-            style={{
-              left: `${quiltBtnNode.x}%`,
-              top: `${quiltBtnNode.y}%`,
-              transform: `translate(-50%, -50%) rotate(${quiltBtnNode.rotation}deg)`,
-            }}
-            className={`absolute z-20 soft-3d-pill bg-[#FFF9ED]/95 hover:bg-[#FFF0C8] active:scale-90 border-2 border-[#E5B85C] px-2 py-1 flex items-center gap-1 shadow-lg ${
-              currentStage === 2 ? 'animate-bounce ring-3 ring-[#FAD47B]' : 'animate-pulse'
-            }`}
-            aria-label="Yorganı Düzelt"
-          >
-            <img
-              src="/assets/sprites/pillow-blanket.png"
-              alt=""
-              style={{
-                width: `${Math.max(18, quiltBtnNode.size * 0.65)}px`,
-                height: `${Math.max(18, quiltBtnNode.size * 0.65)}px`,
-              }}
-              className="object-contain"
-            />
-            <span className="text-[10px] font-black text-[#5C3D1E]">1</span>
-          </button>
-        )}
-
-        {/* Stage 2 Step 2: Fluff Cloud Pillow on Headboard */}
-        {(!isPillowFluffed || isEditMode) && (
-          <button
-            type="button"
-            onClick={handleFluffPillow}
-            style={{
-              left: `${pillowBtnNode.x}%`,
-              top: `${pillowBtnNode.y}%`,
-              transform: `translate(-50%, -50%) rotate(${pillowBtnNode.rotation}deg)`,
-            }}
-            className={`absolute z-20 soft-3d-pill bg-[#FFF9ED]/95 hover:bg-[#FFF0C8] active:scale-90 border-2 border-[#E5B85C] px-2 py-1 flex items-center gap-1 shadow-lg ${
-              currentStage === 2 && isQuiltFolded
-                ? 'animate-bounce ring-3 ring-[#FAD47B]'
-                : 'animate-pulse'
-            }`}
-            aria-label="Bulut Yastığı Kabart"
-          >
-            <img
-              src="/assets/sprites/pillow-blanket.png"
-              alt=""
-              style={{
-                width: `${Math.max(18, pillowBtnNode.size * 0.65)}px`,
-                height: `${Math.max(18, pillowBtnNode.size * 0.65)}px`,
-              }}
-              className="object-contain"
-            />
-            <span className="text-[10px] font-black text-[#5C3D1E]">2</span>
-          </button>
-        )}
-
-        {/* Stage 3 Steps 1-3: 3 Dust Spots on the Braided Rug */}
-        {DUST_SPOTS.map((spot) => {
-          if (cleanedDustIds.includes(spot.id) && !isEditMode) return null;
-          const dustNode = getNode(`dust-${spot.id}`);
-          return (
+            {/* Stage 2 Step 3: Sleeping Ginger Cat on Windowsill */}
             <button
-              key={spot.id}
               type="button"
-              onClick={() => handleCleanDustSpot(spot.id)}
+              onClick={handleTapCat}
               style={{
-                left: `${dustNode.x}%`,
-                top: `${dustNode.y}%`,
-                width: `${dustNode.size}px`,
-                height: `${dustNode.size}px`,
-                transform: `translate(-50%, -50%) rotate(${dustNode.rotation}deg)`,
+                left: `${catNode.x}%`,
+                top: `${catNode.y}%`,
+                zIndex: 15,
+                transform: `translate(-50%, -50%) rotate(${catNode.rotation}deg)`,
               }}
-              className={`absolute z-15 rounded-full bg-[#FFF9ED]/92 hover:bg-[#FFF9ED] active:scale-75 border-2 border-dashed border-[#C99B42] flex items-center justify-center shadow-md transition ${
-                currentStage === 3 ? 'animate-bounce ring-3 ring-[#FAD47B]' : 'animate-pulse'
-              }`}
-              aria-label="Halıdaki Tozu Temizle"
+              className="absolute focus:outline-none cursor-pointer group"
+              aria-label="Uyuyan Kediye Dokun"
+              title="Kediye Dokun"
             >
-              <SparkleBrush3DIcon className="w-[65%] h-[65%]" />
-            </button>
-          );
-        })}
-
-        {/* STAGE 1: 8 STORYBOOK TOYS/ITEMS ON THE WOODEN FLOOR & RUG */}
-        {mission.items.map((item) => {
-          const isPlaced = placedItemIds.includes(item.id);
-          if (isPlaced && !isEditMode) return null;
-
-          const isDraggingThis = dragState?.item.id === item.id;
-          const isSelected = selectedItemId === item.id;
-          const isBouncing = bouncingItemId === item.id;
-          const itemNode = getNode(item.id);
-
-          const deltaX = isDraggingThis ? dragState.currentX - dragState.startX : 0;
-          const deltaY = isDraggingThis ? dragState.currentY - dragState.startY : 0;
-          const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
-
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onPointerDown={(e) => handlePointerDownItem(e, item)}
-              onPointerMove={handlePointerMoveItem}
-              onPointerUp={handlePointerUpItem}
-              onPointerCancel={handlePointerUpItem}
-              style={{
-                ...nodeStyle,
-                width: `${itemNode.size + 8}px`,
-                height: `${itemNode.size + 8}px`,
-                transform: isDraggingThis
-                  ? `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(1.22)`
-                  : nodeStyle.transform,
-                touchAction: 'none',
-              }}
-              className={`absolute flex flex-col items-center justify-center rounded-full cursor-grab active:cursor-grabbing focus:outline-none ${
-                isDraggingThis
-                  ? 'z-40 toy-3d-dragging'
-                  : isSelected
-                  ? 'z-20 bg-[#FFFDF7]/65 ring-4 ring-[#FAD47B] toy-3d-shadow scale-110 transition-all duration-200'
-                  : 'z-10 hover:scale-110 toy-3d-shadow transition-all duration-200'
-              } ${isBouncing ? 'animate-wiggle' : animClass}`}
-              aria-label={item.name}
-            >
-              {!isDraggingThis && (
-                <div className="pointer-events-none absolute bottom-0.5 w-[75%] h-2.5 rounded-full bg-[#3A2214]/45 blur-[2px]" />
-              )}
               <div
-                style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
-                className="relative z-10 flex items-center justify-center"
+                className={`relative rounded-full flex flex-col items-center justify-center group-hover:scale-108 group-active:scale-95 transition-spring p-1 ${
+                  currentStage === 2 && !isCatCared ? 'animate-gentle-bob' : ''
+                }`}
               >
+                {currentStage === 2 && !isCatCared && (
+                  <div className="scene-beacon-ring" />
+                )}
+                {(isCatAwake || isCatCared) && (
+                  <div className="-mt-2 animate-bounce relative z-10">
+                    <Heart3DIcon className="w-4 h-4" />
+                  </div>
+                )}
                 <img
-                  src={itemNode.sprite}
-                  alt={itemNode.label}
+                  src="/assets/sprites/ginger-cat.png"
+                  alt="Uyuyan Tekir Kedi"
                   draggable={false}
-                  className="w-full h-full object-contain"
+                  style={{ width: `${catNode.size}px`, height: `${catNode.size}px` }}
+                  className="relative z-10 object-contain drop-shadow-[0_5px_7px_rgba(38,24,14,0.45)]"
                 />
+                {currentStage === 2 && !isCatCared && (
+                  <span className="relative z-20 -mt-1.5 scene-action-pill-gold scene-shimmer px-2.5 py-0.5 text-[10.5px] font-black whitespace-nowrap flex items-center gap-1">
+                    <span>Sev</span>
+                    <span>💛</span>
+                  </span>
+                )}
               </div>
-              {itemNode.badgeText && (
-                <span className="-mt-1 px-1.5 py-0.2 rounded-full bg-[#FFF9ED] border border-[#C27A32] text-[9px] font-black text-[#5C3D1E] shadow-sm whitespace-nowrap z-20">
-                  {itemNode.badgeText}
-                </span>
-              )}
             </button>
-          );
-        })}
+
+            {/* Stage 3 Step 4: Mushroom Nightstand Lamp */}
+            <button
+              type="button"
+              onClick={handleToggleLamp}
+              style={{
+                left: `${lampNode.x}%`,
+                top: `${lampNode.y}%`,
+                zIndex: 15,
+                transform: `translate(-50%, -50%) rotate(${lampNode.rotation}deg)`,
+              }}
+              className="absolute focus:outline-none cursor-pointer group"
+              aria-label="Gece Lambasını Yak"
+              title="Mantar Gece Lambası"
+            >
+              <div
+                className={`relative rounded-full flex flex-col items-center justify-center group-hover:scale-108 group-active:scale-95 transition-spring p-1 ${
+                  currentStage === 3 && !isLampChecked ? 'animate-gentle-bob' : ''
+                }`}
+              >
+                {currentStage === 3 && !isLampChecked && (
+                  <div className="scene-beacon-ring" />
+                )}
+                <img
+                  src="/assets/sprites/mushroom-lamp.png"
+                  alt="Mantar Gece Lambası"
+                  draggable={false}
+                  style={{ width: `${lampNode.size}px`, height: `${lampNode.size}px` }}
+                  className={`relative z-10 object-contain transition-all duration-300 ${
+                    isLampOn
+                      ? 'brightness-110 drop-shadow-[0_0_10px_rgba(255,224,125,0.95)]'
+                      : 'brightness-75 opacity-85'
+                  }`}
+                />
+                {!isLampChecked && currentStage === 3 && (
+                  <span className="relative z-20 -mt-1.5 scene-action-pill-gold scene-shimmer px-2.5 py-0.5 text-[10.5px] font-black whitespace-nowrap flex items-center gap-1">
+                    <Star3DIcon className="w-3.5 h-3.5" />
+                    <span>Yak</span>
+                  </span>
+                )}
+              </div>
+            </button>
+
+            {/* Stage 2 Step 1: Fold Patchwork Quilt on Bed (Only shown in Stage 2+ so Stage 1 floor is clutter-free!) */}
+            {((currentStage >= 2 && !isQuiltFolded) || isEditMode) && (
+              <button
+                type="button"
+                onClick={handleFoldQuilt}
+                style={{
+                  left: `${quiltBtnNode.x}%`,
+                  top: `${quiltBtnNode.y}%`,
+                  zIndex: 22,
+                  transform: `translate(-50%, -50%) rotate(${quiltBtnNode.rotation}deg)`,
+                }}
+                className="absolute focus:outline-none cursor-pointer group"
+                aria-label="Yorganı Düzelt"
+              >
+                <div className="relative animate-gentle-bob">
+                  <div className="scene-beacon-ring" />
+                  <div className="scene-action-pill-gold scene-shimmer px-3 py-1.5 flex items-center gap-1.5">
+                    <span className="scene-step-crest">1</span>
+                    <img
+                      src="/assets/sprites/pillow-blanket.png"
+                      alt=""
+                      style={{
+                        width: `${Math.max(18, quiltBtnNode.size * 0.6)}px`,
+                        height: `${Math.max(18, quiltBtnNode.size * 0.6)}px`,
+                      }}
+                      className="object-contain"
+                    />
+                    <span className="text-[11px] font-black whitespace-nowrap">Yorgan</span>
+                  </div>
+                </div>
+              </button>
+            )}
+
+            {/* Stage 2 Step 2: Fluff Cloud Pillow on Headboard (Only shown in Stage 2+!) */}
+            {((currentStage >= 2 && !isPillowFluffed) || isEditMode) && (
+              <button
+                type="button"
+                onClick={handleFluffPillow}
+                style={{
+                  left: `${pillowBtnNode.x}%`,
+                  top: `${pillowBtnNode.y}%`,
+                  zIndex: 22,
+                  transform: `translate(-50%, -50%) rotate(${pillowBtnNode.rotation}deg)`,
+                }}
+                className="absolute focus:outline-none cursor-pointer group"
+                aria-label="Bulut Yastığı Kabart"
+              >
+                <div className={`relative ${isQuiltFolded ? 'animate-gentle-bob' : ''}`}>
+                  {isQuiltFolded && <div className="scene-beacon-ring" />}
+                  <div
+                    className={`${
+                      isQuiltFolded ? 'scene-action-pill-gold scene-shimmer' : 'scene-action-pill'
+                    } px-3 py-1.5 flex items-center gap-1.5`}
+                  >
+                    <span className="scene-step-crest">2</span>
+                    <img
+                      src="/assets/sprites/pillow-blanket.png"
+                      alt=""
+                      style={{
+                        width: `${Math.max(18, pillowBtnNode.size * 0.6)}px`,
+                        height: `${Math.max(18, pillowBtnNode.size * 0.6)}px`,
+                      }}
+                      className="object-contain"
+                    />
+                    <span className="text-[11px] font-black whitespace-nowrap">Yastık</span>
+                  </div>
+                </div>
+              </button>
+            )}
+
+            {/* Stage 3 Steps 1-3: 3 Dust Spots on the Braided Rug (Only shown in Stage 3!) */}
+            {(currentStage === 3 || isEditMode) &&
+              DUST_SPOTS.map((spot) => {
+                if (cleanedDustIds.includes(spot.id) && !isEditMode) return null;
+                const dustNode = getNode(`dust-${spot.id}`);
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={(e) => handleCleanDustSpot(spot.id, e)}
+                    style={{
+                      left: `${dustNode.x}%`,
+                      top: `${dustNode.y}%`,
+                      zIndex: 20,
+                      transform: `translate(-50%, -50%) rotate(${dustNode.rotation}deg)`,
+                    }}
+                    className="absolute focus:outline-none cursor-pointer group"
+                    aria-label="Halıdaki Tozu Temizle"
+                  >
+                    <div className="relative flex flex-col items-center animate-gentle-bob">
+                      <div className="scene-beacon-ring" />
+                      <div
+                        style={{
+                          width: `${dustNode.size + 8}px`,
+                          height: `${dustNode.size + 8}px`,
+                        }}
+                        className="scene-medallion scene-shimmer flex items-center justify-center"
+                      >
+                        <SparkleBrush3DIcon className="w-[68%] h-[68%]" />
+                      </div>
+                      <span className="relative z-10 -mt-1.5 scene-action-pill px-2 py-0.5 text-[9.5px] font-black whitespace-nowrap">
+                        Süpür
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+
+            {/* STAGE 1: 8 DRAGGABLE STORYBOOK TOYS/ITEMS ON THE WOODEN FLOOR & RUG */}
+            {mission.items.map((item) => {
+              const isPlaced = placedItemIds.includes(item.id);
+              const isFlying = flyingItemIds.includes(item.id);
+              if ((isPlaced || isFlying) && !isEditMode) return null;
+
+              const isDraggingThis = dragState?.item.id === item.id;
+              const isSelected = selectedItemId === item.id;
+              const isBouncing = bouncingItemId === item.id;
+              const itemNode = getNode(item.id);
+
+              const deltaX = isDraggingThis ? dragState.currentX - dragState.startX : 0;
+              const deltaY = isDraggingThis ? dragState.currentY - dragState.startY : 0;
+              const dragTilt = isDraggingThis ? dragState.tilt : 0;
+              const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
+
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    itemRefs.current[item.id] = el;
+                  }}
+                  type="button"
+                  onPointerDown={(e) => handlePointerDownItem(e, item)}
+                  onPointerMove={handlePointerMoveItem}
+                  onPointerUp={handlePointerUpItem}
+                  onPointerCancel={handlePointerUpItem}
+                  style={{
+                    ...nodeStyle,
+                    zIndex: isDraggingThis ? 90 : isSelected ? 35 : (nodeStyle.zIndex ?? 20),
+                    width: `${itemNode.size + 10}px`,
+                    height: `${itemNode.size + 10}px`,
+                    willChange: isDraggingThis ? 'transform' : undefined,
+                    transform: isDraggingThis
+                      ? `translate3d(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px), 0) scale(1.24) rotate(${dragTilt.toFixed(1)}deg)`
+                      : nodeStyle.transform,
+                    touchAction: 'none',
+                  }}
+                  className={`absolute flex flex-col items-center justify-center rounded-full focus:outline-none ${
+                    isDraggingThis
+                      ? 'cursor-grabbing toy-3d-dragging transition-none'
+                      : isSelected
+                      ? 'cursor-grab bg-[#FFFDF7]/70 ring-4 ring-[#FAD47B] toy-3d-shadow scale-110 transition-spring'
+                      : 'cursor-grab hover:scale-110 toy-3d-shadow transition-spring'
+                  }`}
+                  aria-label={item.name}
+                >
+                  {!isDraggingThis && (
+                    <div className="pointer-events-none absolute bottom-0.5 w-[75%] h-2.5 rounded-full bg-[#3A2214]/45 blur-[2px]" />
+                  )}
+                  <div
+                    style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
+                    className={`relative z-10 flex items-center justify-center ${
+                      isBouncing ? 'animate-wiggle' : isDraggingThis ? '' : animClass
+                    }`}
+                  >
+                    <img
+                      src={itemNode.sprite}
+                      alt={itemNode.label}
+                      draggable={false}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  {itemNode.badgeText && (
+                    <span className="-mt-1 scene-action-pill px-2 py-0.5 text-[9px] font-black whitespace-nowrap z-20">
+                      {itemNode.badgeText}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+
+        {/* Extra Custom Storybook Props Added in Level Editor */}
+        <CustomScenePropsLayer sceneId={mission.id || 'room-cleanup'} isEditMode={isEditMode} />
+
+        {/* Direct Canvas Drag & Resize Overlay when Edit Mode is Active */}
+        {isEditMode && onSelectNode && (
+          <SceneEditorCanvasOverlay
+            sceneId={mission.id || 'room-cleanup'}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={onSelectNode}
+          />
+        )}
 
         {/* FOREGROUND STORYBOOK FURNITURE TARGET PODS */}
-        <div className="relative z-20 grid grid-cols-3 gap-2 sm:gap-2.5 px-2.5 pb-2 pt-1.5 bg-gradient-to-t from-[#2B1D14]/75 via-[#4A3222]/30 to-transparent">
+        <div className="relative z-20 shrink-0 grid grid-cols-3 gap-2 sm:gap-2.5 px-2.5 pb-2 pt-1.5 bg-gradient-to-t from-[#2B1D14]/75 via-[#4A3222]/30 to-transparent">
           {mission.dropZones.map((zone) => {
             const isHovered = hoveredZone === zone.id;
             const isCelebrating = celebratingZone === zone.id;
@@ -832,6 +943,13 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                 ? 'teddy-bear'
                 : 'banana-peel';
 
+            const categoryShortLabel =
+              zone.id === 'laundry'
+                ? 'Çamaşır'
+                : zone.id === 'bookshelf'
+                ? 'Kitaplık'
+                : 'Çöp';
+
             return (
               <div
                 key={zone.id}
@@ -839,19 +957,19 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   dropZoneRefs.current[zone.id] = el;
                 }}
                 onClick={() => handleTapDropZone(zone.id)}
-                className={`relative rounded-[24px] pt-1 pb-1.5 px-1.5 border-2 bg-white flex flex-col items-center justify-between transition-all duration-200 cursor-pointer ${
+                className={`relative rounded-[24px] pt-1 pb-1.5 px-1.5 border-[2.5px] bg-white flex flex-col items-center justify-between transition-spring cursor-pointer ${
                   isHovered
-                    ? 'scale-105 -translate-y-2 shadow-[0_14px_26px_rgba(245,204,126,0.9)]'
+                    ? 'scale-105 -translate-y-2 ring-4 ring-[#FAD47B] shadow-[0_14px_26px_rgba(245,204,126,0.92)]'
                     : isCelebrating
-                    ? 'scale-105 shadow-[0_14px_26px_rgba(138,209,176,0.95)]'
-                    : 'hover:scale-[1.02] shadow-[0_10px_20px_rgba(25,15,10,0.45)]'
+                    ? 'scale-105 ring-4 ring-[#8AD1B0] shadow-[0_14px_26px_rgba(138,209,176,0.95)]'
+                    : 'hover:scale-[1.03] active:scale-95 scene-drop-pod'
                 }`}
                 style={{
-                  borderColor: isHovered || isCelebrating ? '#3E3242' : zone.borderColor,
+                  borderColor: isHovered || isCelebrating ? '#5C3D1E' : zone.borderColor,
                 }}
               >
                 <div
-                  className="absolute -top-2 -right-1 w-7 h-7 rounded-full bg-[#FFFDF8] border-2 shadow-sm flex items-center justify-center z-20"
+                  className="absolute -top-2 -right-1 w-7 h-7 rounded-full bg-[#FFFDF8] border-2 shadow-md flex items-center justify-center z-20"
                   style={{ borderColor: zone.borderColor }}
                 >
                   <RoomItemIllustration iconId={categorySampleIcon} className="w-4 h-4" />
@@ -881,7 +999,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   </div>
                   {/* Miniature Storybook Cutouts of Placed Items Tucked Around Container */}
                   {placedItemsInZone.length > 0 && (
-                    <div className="flex items-center justify-center -mt-2 z-20 bg-[#FFFDF8]/90 px-1.5 py-0.5 rounded-full border border-[#D9C8B2] shadow-sm">
+                    <div className="flex items-center justify-center -mt-2 z-20 bg-[#FFFDF8]/95 px-1.5 py-0.5 rounded-full border border-[#D9C8B2] shadow-sm">
                       {placedItemsInZone.map((pItem) => (
                         <RoomItemIllustration
                           key={pItem.id}
@@ -893,37 +1011,30 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center justify-center gap-0.5 bg-[#FFFDF8]/95 px-2 py-0.5 mt-0.5 rounded-full border border-[#D9C8B2] shadow-inner">
-                  {Array.from({ length: totalForZone }).map((_, idx) => {
-                    const isFilled = idx < placedCount;
-                    return (
-                      <div
-                        key={idx}
-                        className={`transition-transform duration-300 ${
-                          isFilled ? 'scale-110' : 'opacity-25 grayscale'
-                        }`}
-                      >
-                        <Star3DIcon className="w-3.5 h-3.5" />
-                      </div>
-                    );
-                  })}
+                <div className="flex items-center justify-center gap-1 bg-[#FFF9ED] px-2 py-0.5 mt-0.5 rounded-full border border-[#E5CFA2] shadow-inner">
+                  <span className="text-[9px] font-black text-[#5C3D1E] tracking-tight">
+                    {categoryShortLabel}
+                  </span>
+                  <div className="flex items-center gap-0.5">
+                    {Array.from({ length: totalForZone }).map((_, idx) => {
+                      const isFilled = idx < placedCount;
+                      return (
+                        <div
+                          key={idx}
+                          className={`transition-transform duration-300 ${
+                            isFilled ? 'scale-110' : 'opacity-25 grayscale'
+                          }`}
+                        >
+                          <Star3DIcon className="w-3 h-3" />
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             );
           })}
         </div>
-
-        {/* Extra Custom Storybook Props Added in Level Editor */}
-        <CustomScenePropsLayer sceneId={mission.id || 'room-cleanup'} isEditMode={isEditMode} />
-
-        {/* Direct Canvas Drag & Resize Overlay when Edit Mode is Active */}
-        {isEditMode && onSelectNode && (
-          <SceneEditorCanvasOverlay
-            sceneId={mission.id || 'room-cleanup'}
-            selectedNodeId={selectedNodeId}
-            onSelectNode={onSelectNode}
-          />
-        )}
       </div>
 
       {/* CHILD-FRIENDLY VISUAL CELEBRATION MODAL (Solid White) */}
@@ -953,7 +1064,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               type="button"
               onClick={() => onCompleteMission(mission.fuelReward)}
               aria-label="Yakıtı Gemiye Gönder"
-              className="z-10 w-full py-4 px-6 soft-3d-pill bg-gradient-to-b from-[#FFF3B0] via-[#FAD066] to-[#E59838] border-[3px] border-[#3E3242] text-[#3E2C18] font-black text-2xl flex items-center justify-center gap-3 hover:brightness-105 active:scale-95 transition"
+              className="z-10 w-full py-4 px-6 storybook-cta-btn scene-shimmer font-black text-2xl flex items-center justify-center gap-3"
             >
               <Rocket3DIcon className="w-8 h-8" />
               <Star3DIcon className="w-8 h-8" />
