@@ -201,7 +201,9 @@ export const STORYBOOK_ASSET_LIBRARY: { id: string; label: string; sprite: strin
 export const BUILTIN_BACKGROUNDS: { id: string; label: string; url: string }[] = [
   { id: 'bg-space', label: 'Uzay Üssü', url: '/assets/space-base-3d.jpg' },
   { id: 'bg-bedroom', label: 'Çocuk Odası', url: '/assets/bedroom-3d.jpg' },
-  { id: 'bg-market', label: 'Mahalle Marketi', url: '/assets/market-3d.jpg' },
+  { id: 'bg-market', label: 'Mahalle Bakkalı', url: '/assets/market-3d.jpg' },
+  { id: 'bg-dairy', label: 'Çiftlik Mandırası', url: '/assets/dairy-farm-3d.jpg' },
+  { id: 'bg-bakery', label: 'Taş Fırın & Manav', url: '/assets/bakery-3d.jpg' },
   { id: 'bg-kitchen', label: 'Güneşli Mutfak', url: '/assets/kitchen-3d.jpg' },
 ];
 
@@ -809,10 +811,10 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
   'grocery-milk': {
     'story-book-prop': {
       id: 'story-book-prop',
-      label: '📖 Marketin Masal Kitapçığı',
+      label: '📖 Bakkalın Masal Kitapçığı',
       sprite: '/assets/sprites/storybook.png',
-      x: 18,
-      y: 26,
+      x: 15,
+      y: 28,
       size: 44,
       rotation: -5,
       zIndex: 25,
@@ -821,11 +823,11 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'fridge-door',
       label: 'Cam Süt Dolabı Kapağı',
       sprite: '/assets/sprites/milk-1.png',
-      x: 16,
-      y: 49,
+      x: 24,
+      y: 54,
       size: 48,
-      widthPct: 31,
-      heightPct: 35,
+      widthPct: 26,
+      heightPct: 29,
       rotation: 0,
       zIndex: 30,
       stage: 1,
@@ -834,9 +836,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'market-scale',
       label: 'Altın Manav Terazisi',
       sprite: '/assets/sprites/brass-scale.png',
-      x: 70,
-      y: 53,
-      size: 38,
+      x: 56,
+      y: 58,
+      size: 40,
       rotation: 0,
       zIndex: 25,
       stage: 2,
@@ -845,9 +847,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'milk-1',
       label: 'Pembe Kapaklı Taze Süt',
       sprite: '/assets/sprites/milk-1.png',
-      x: 13,
-      y: 40,
-      size: 46,
+      x: 20,
+      y: 47,
+      size: 44,
       rotation: 0,
       zIndex: 20,
       stage: 1,
@@ -857,9 +859,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'milk-2',
       label: 'Yıldızlı Çiftlik Sütü',
       sprite: '/assets/sprites/milk-2.png',
-      x: 24,
-      y: 39,
-      size: 46,
+      x: 29,
+      y: 47,
+      size: 44,
       rotation: 0,
       zIndex: 20,
       stage: 1,
@@ -869,9 +871,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'cheese',
       label: 'Çiftlik Peyniri',
       sprite: '/assets/sprites/cheese.png',
-      x: 18,
-      y: 51,
-      size: 46,
+      x: 24,
+      y: 57,
+      size: 44,
       rotation: 0,
       zIndex: 20,
       stage: 1,
@@ -881,8 +883,8 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'apple',
       label: 'Kırmızı Elma',
       sprite: '/assets/sprites/apple.png',
-      x: 84,
-      y: 41,
+      x: 74,
+      y: 49,
       size: 46,
       rotation: 0,
       zIndex: 20,
@@ -894,7 +896,7 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       label: 'Köy Ekmeği',
       sprite: '/assets/sprites/bread.png',
       x: 84,
-      y: 53,
+      y: 58,
       size: 48,
       rotation: 0,
       zIndex: 20,
@@ -905,9 +907,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'lollipop',
       label: 'Renkli Lolipop',
       sprite: '/assets/sprites/lollipop.png',
-      x: 64,
-      y: 65,
-      size: 44,
+      x: 70,
+      y: 63,
+      size: 42,
       rotation: 0,
       zIndex: 20,
       stage: 2,
@@ -917,9 +919,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'soda',
       label: 'Pembe Gazoz',
       sprite: '/assets/sprites/soda.png',
-      x: 82,
-      y: 66,
-      size: 46,
+      x: 88,
+      y: 64,
+      size: 44,
       rotation: 0,
       zIndex: 20,
       stage: 2,
@@ -1017,10 +1019,12 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
   ...EXTRA_GALAXY_LEVEL_LAYOUTS,
 };
 
-const LAYOUTS_STORAGE_KEY = 'yildiz_yakiti_scene_layouts_v4';
+const LAYOUTS_STORAGE_KEY = 'yildiz_yakiti_scene_layouts_v5';
+const LEGACY_LAYOUTS_V4_KEY = 'yildiz_yakiti_scene_layouts_v4';
 const LEGACY_LAYOUTS_V3_KEY = 'yildiz_yakiti_scene_layouts_v3';
 const LEGACY_LAYOUTS_V2_KEY = 'yildiz_yakiti_scene_layouts_v2';
-const DEFINITIONS_STORAGE_KEY = 'yildiz_yakiti_scene_defs_v3';
+const DEFINITIONS_STORAGE_KEY = 'yildiz_yakiti_scene_defs_v4';
+const LEGACY_DEFS_V3_KEY = 'yildiz_yakiti_scene_defs_v3';
 const LEGACY_DEFS_V2_KEY = 'yildiz_yakiti_scene_defs_v2';
 
 interface HistorySnapshot {
@@ -1136,15 +1140,22 @@ class SceneLayoutStore {
     try {
       const raw = window.localStorage.getItem(DEFINITIONS_STORAGE_KEY);
       if (!raw) {
-        // One-time migration from v2: preserve user-created custom scenes & custom backgrounds,
-        // while upgrading built-in rooms to the new 4-page Gemini TTS storybooks!
-        const legacyRaw = window.localStorage.getItem(LEGACY_DEFS_V2_KEY);
+        // One-time migration from v3/v2: preserve user-created custom scenes & custom audio/storybooks,
+        // while upgrading built-in Çarşı & Sağlık rooms to their brand-new unique Bakkal, Mandıra & Fırın backgrounds!
+        const legacyRaw =
+          window.localStorage.getItem(LEGACY_DEFS_V3_KEY) ||
+          window.localStorage.getItem(LEGACY_DEFS_V2_KEY);
         if (legacyRaw) {
           const legacyParsed = JSON.parse(legacyRaw) as Record<string, CustomSceneDefinition>;
           Object.keys(legacyParsed).forEach((sceneId) => {
             if (!base[sceneId]) {
               base[sceneId] = legacyParsed[sceneId];
-            } else if (legacyParsed[sceneId]?.backgroundUrl) {
+            } else if (
+              legacyParsed[sceneId]?.backgroundUrl &&
+              sceneId !== 'level-dairy-farm' &&
+              sceneId !== 'level-bakery-produce' &&
+              sceneId !== 'grocery-milk'
+            ) {
               base[sceneId] = {
                 ...base[sceneId],
                 backgroundUrl: legacyParsed[sceneId].backgroundUrl,
@@ -1185,9 +1196,10 @@ class SceneLayoutStore {
     try {
       const raw = window.localStorage.getItem(LAYOUTS_STORAGE_KEY);
       if (!raw) {
-        // One-time migration from v3/v2: keep user-created custom scenes while applying
-        // the full-screen vertical room layouts for all built-in scenes!
+        // One-time migration from v4/v3/v2: keep user-created custom scenes while applying
+        // the aligned full-screen Bakkal, Mandıra & Fırın layouts for all built-in scenes!
         const legacyRaw =
+          window.localStorage.getItem(LEGACY_LAYOUTS_V4_KEY) ||
           window.localStorage.getItem(LEGACY_LAYOUTS_V3_KEY) ||
           window.localStorage.getItem(LEGACY_LAYOUTS_V2_KEY);
         if (legacyRaw) {
