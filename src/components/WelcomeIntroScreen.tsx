@@ -198,9 +198,10 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
         <button
           type="button"
           onClick={triggerExit}
-          className="soft-3d-pill bg-white hover:bg-[#FFF9ED] px-3.5 py-1.5 border-2 border-[#E5C98E] text-[11px] font-black text-[#4A3219] active:scale-95 transition"
+          className="storybook-secondary-btn px-4 py-2 text-[13px] flex items-center gap-1.5"
         >
-          Oyuna Geç ➜
+          <span>Hemen Oyna</span>
+          <span>➜</span>
         </button>
       </div>
 
@@ -270,11 +271,10 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
               <button
                 type="button"
                 onClick={handleStartStory}
-                className="relative overflow-hidden mt-3.5 w-full py-3.5 px-5 soft-3d-pill bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[3px] border-[#3E3242] text-[#3E2C18] font-storybook font-bold text-base flex items-center justify-center gap-2.5 shadow-xl hover:brightness-105 active:scale-95 transition"
+                className="mt-4 w-full py-3.5 px-5 storybook-cta-btn scene-shimmer text-lg flex items-center justify-center gap-2.5"
               >
-                <div className="pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-shimmer-sweep" />
-                <Speaker3DIcon className="w-6 h-6 animate-gentle-bob relative z-10" />
-                <span className="relative z-10">Zumi’yi Dinle & Başla!</span>
+                <Speaker3DIcon className="w-7 h-7 animate-gentle-bob" />
+                <span>Dinle ve Başla!</span>
               </button>
             </div>
           </div>
@@ -385,8 +385,9 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
                 <button
                   type="button"
                   onClick={() => playSlideNarration(slideIdx)}
-                  className="w-9 h-9 rounded-full bg-[#FFF3C4] hover:bg-[#FFE58F] border border-[#E2B857] flex items-center justify-center active:scale-90 transition"
+                  className="w-10 h-10 scene-medallion flex items-center justify-center"
                   title="Tekrar Dinle"
+                  aria-label="Tekrar Dinle"
                 >
                   <Speaker3DIcon className="w-5 h-5" />
                 </button>
@@ -435,18 +436,18 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
                 <button
                   type="button"
                   onClick={handleNextOrFinish}
-                  className="flex-1 py-2.5 px-4 soft-3d-pill bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[2.5px] border-[#3E3242] text-[#3E2C18] font-black text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-95 transition"
+                  className="flex-1 py-3 px-5 storybook-cta-btn scene-shimmer text-base flex items-center justify-center gap-2"
                 >
                   {slideIdx < INTRO_SLIDES.length - 1 ? (
                     <>
-                      <span>Devam Et</span>
+                      <span>İleri</span>
                       <span>➜</span>
                     </>
                   ) : (
                     <>
-                      <HomePlanet3DIcon className="w-5 h-5" />
-                      <span>Galaksilere Uç!</span>
-                      <Rocket3DIcon className="w-5 h-5" />
+                      <HomePlanet3DIcon className="w-6 h-6" />
+                      <span>Hadi Uçalım!</span>
+                      <Rocket3DIcon className="w-6 h-6" />
                     </>
                   )}
                 </button>

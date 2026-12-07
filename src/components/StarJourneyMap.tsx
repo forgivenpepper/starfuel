@@ -183,7 +183,7 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
             TOP NAVIGATION BAR: [🗺️ Harita] | [📖 Hikâye] | [🔊 Ses] | [✕ Kapat]
            ============================================================ */}
         <div className="relative z-30 flex items-center justify-between gap-2 px-3 pt-2.5 pb-1">
-          {/* Mode Switcher Tabs (Custom 3D Watercolor Icons for 5-7 Year Olds!) */}
+          {/* Mode Switcher Tabs (Friendly Icon + Short Label for 5-7 Year Olds!) */}
           <div className="flex items-center gap-1.5 bg-[#1E1A3A]/85 p-1 rounded-full border-2 border-[#7E72B5]/45">
             <button
               type="button"
@@ -192,14 +192,14 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 setActiveTab('map');
                 soundEngine.speakTurkish(STOP_VOICE_LINES[selectedStop]);
               }}
-              className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 font-black text-xs transition-all ${
+              className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 font-extrabold text-[13px] transition-all ${
                 activeTab === 'map'
                   ? 'bg-[#FFF9ED] text-[#3E2C18] shadow-md scale-105'
                   : 'text-[#D6CEF2] hover:text-white'
               }`}
             >
-              <Map3DIcon className="w-6 h-6" />
-              <HomePlanet3DIcon className="w-6 h-6" />
+              <Map3DIcon className="w-5 h-5" />
+              <span>Harita</span>
             </button>
 
             <button
@@ -209,14 +209,14 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 setActiveTab('story');
                 soundEngine.speakTurkish(STORY_SCENES[storyStep].voice);
               }}
-              className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 font-black text-xs transition-all ${
+              className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 font-extrabold text-[13px] transition-all ${
                 activeTab === 'story'
                   ? 'bg-[#FFF9ED] text-[#3E2C18] shadow-md scale-105'
                   : 'text-[#D6CEF2] hover:text-white'
               }`}
             >
-              <Storybook3DIcon className="w-6 h-6" />
-              <Rocket3DIcon className="w-6 h-6" />
+              <Storybook3DIcon className="w-5 h-5" />
+              <span>Masal</span>
             </button>
           </div>
 
@@ -623,16 +623,11 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLaunchMissionById('room-cleanup')}
-                      className="w-full py-2.5 px-5 soft-3d-pill bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[2.5px] border-[#3E3242] text-[#3E2C18] flex items-center justify-center gap-3 shadow-md hover:brightness-105 active:scale-95 transition"
+                      className="w-full py-3 px-5 storybook-cta-btn scene-shimmer text-base flex items-center justify-center gap-2.5"
                     >
-                      <RoomItemIllustration iconId="teddy-bear" className="w-7 h-7 animate-bounce" />
-                      <span className="text-base font-black">➜</span>
                       <Star3DIcon className="w-6 h-6 animate-spin" />
-                      <span className="text-base font-black">➜</span>
-                      <HomePlanet3DIcon className="w-7 h-7" />
-                      <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current ml-1">
-                        <path d="M7 5.5v13l11-6.5-11-6.5z" />
-                      </svg>
+                      <span>Yakıt Toplamaya Başla!</span>
+                      <Rocket3DIcon className="w-6 h-6" />
                     </button>
                   )}
                 </div>
@@ -663,11 +658,12 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                   <button
                     type="button"
                     onClick={() => handleLaunchMissionById('room-cleanup')}
-                    className="w-16 h-14 soft-3d-pill bg-gradient-to-b from-[#B8F5D0] to-[#52B882] border-[2.5px] border-[#3E3242] text-[#1E4A32] flex items-center justify-center shadow-lg hover:brightness-105 active:scale-90 transition shrink-0"
+                    className="h-14 px-5 storybook-mint-btn text-base flex items-center justify-center gap-1.5 shrink-0"
                   >
-                    <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                       <path d="M7 5.5v13l11-6.5-11-6.5z" />
                     </svg>
+                    <span>Oyna!</span>
                   </button>
                 </div>
               )}
@@ -708,11 +704,12 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                         selectedStop === 'base-asteroid' ? 'room-cleanup' : selectedStop
                       )
                     }
-                    className="w-16 h-14 soft-3d-pill bg-gradient-to-b from-[#B8F5D0] to-[#52B882] border-[2.5px] border-[#3E3242] text-[#1E4A32] flex items-center justify-center shadow-lg hover:brightness-105 active:scale-90 transition shrink-0"
+                    className="h-14 px-5 storybook-mint-btn text-base flex items-center justify-center gap-1.5 shrink-0"
                   >
-                    <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                       <path d="M7 5.5v13l11-6.5-11-6.5z" />
                     </svg>
+                    <span>Oyna!</span>
                   </button>
                 </div>
               )}
@@ -813,26 +810,24 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 type="button"
                 onClick={() => handleChangeStoryStep(Math.max(0, storyStep - 1))}
                 disabled={storyStep === 0}
-                className={`w-14 h-14 soft-3d-pill border-2 border-[#3E3242] flex items-center justify-center transition ${
+                className={`h-14 px-5 flex items-center justify-center gap-1.5 text-base font-extrabold transition ${
                   storyStep === 0
-                    ? 'bg-[#D9C8B2]/40 text-[#8C7A6B] opacity-40'
-                    : 'bg-[#FFF9ED] text-[#3E2C18] active:scale-90'
+                    ? 'rounded-full bg-[#D9C8B2]/40 border-2 border-[#B8A58C] text-[#8C7A6B] opacity-40'
+                    : 'storybook-secondary-btn'
                 }`}
               >
-                <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current rotate-180">
-                  <path d="M7 5.5v13l11-6.5-11-6.5z" />
-                </svg>
+                <span>◀</span>
+                <span>Geri</span>
               </button>
 
               {storyStep < 2 ? (
                 <button
                   type="button"
                   onClick={() => handleChangeStoryStep(storyStep + 1)}
-                  className="flex-1 h-14 soft-3d-pill bg-gradient-to-b from-[#FFF4B8] via-[#FAD066] to-[#E59838] border-[2.5px] border-[#3E3242] text-[#3E2C18] font-black text-2xl flex items-center justify-center gap-2 shadow-lg active:scale-95 transition"
+                  className="flex-1 h-14 px-6 storybook-cta-btn scene-shimmer text-lg flex items-center justify-center gap-2"
                 >
-                  <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
-                    <path d="M7 5.5v13l11-6.5-11-6.5z" />
-                  </svg>
+                  <span>İleri</span>
+                  <span>▶</span>
                 </button>
               ) : (
                 <button
@@ -842,13 +837,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     setActiveTab('map');
                     soundEngine.speakTurkish(STOP_VOICE_LINES['home-planet']);
                   }}
-                  className="flex-1 h-14 soft-3d-pill bg-gradient-to-b from-[#B8F5D0] to-[#52B882] border-[2.5px] border-[#3E3242] text-[#1E4A32] font-black text-2xl flex items-center justify-center gap-2.5 shadow-lg active:scale-95 transition"
+                  className="flex-1 h-14 px-6 storybook-mint-btn scene-shimmer text-lg flex items-center justify-center gap-2"
                 >
-                  <Map3DIcon className="w-7 h-7" />
-                  <Rocket3DIcon className="w-7 h-7" />
-                  <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
-                    <path d="M7 5.5v13l11-6.5-11-6.5z" />
-                  </svg>
+                  <Map3DIcon className="w-6 h-6" />
+                  <span>Haritaya Geç!</span>
                 </button>
               )}
             </div>

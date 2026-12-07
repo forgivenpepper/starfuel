@@ -388,7 +388,7 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
           spriteUrl: itemNode.sprite,
           fromRect,
           toRect,
-          size: Math.max(46, itemNode.size + 2),
+          size: Math.max(58, Math.round(itemNode.size * 1.38)),
           durationMs: 360,
           onArrive: finalize,
         });
@@ -571,13 +571,10 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
                   <div className="w-3.5 h-2 rounded-full bg-[#B57B24] border border-[#5C3B1C] -mt-0.5" />
                 </div>
 
-                {/* Tasteful Vintage Parchment Door Tag (Leaves Glass & Milk Bottles Visible!) */}
+                {/* Clean Icon-Only Golden Star Seal on Fridge Door (No Text!) */}
                 <div className="relative z-10 animate-gentle-bob">
-                  <div className="market-tag px-2.5 py-0.5 flex items-center gap-1 group-hover:scale-105 transition-transform">
-                    <span className="text-[10.5px] font-black tracking-tight whitespace-nowrap">
-                      Kapıyı Aç
-                    </span>
-                    <Star3DIcon className="w-3.5 h-3.5" />
+                  <div className="scene-medallion scene-shimmer w-9 h-9 flex items-center justify-center group-hover:scale-108 transition-transform">
+                    <Star3DIcon className="w-5 h-5" />
                   </div>
                 </div>
               </button>
@@ -613,39 +610,28 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
                   <div className="pointer-events-none absolute inset-1 rounded-full bg-[#FFE28A]/45 blur-xl animate-pulse" />
                 )}
 
-                {/* Pure Hand-Painted Watercolor Brass Scale Resting Directly on the Counter */}
+                {/* Pure Hand-Painted Watercolor Brass Scale Resting Directly on the Counter (No Text Label!) */}
+                {!isProduceWeighed && (currentStage === 2 || isScaleHovered) && (
+                  <span className="asset-twinkle-spark top-1 right-1" />
+                )}
                 <img
                   src="/assets/sprites/brass-scale.png"
                   alt="Manav Terazisi"
                   draggable={false}
                   style={{
-                    width: `${Math.round(scaleNode.size * 1.92)}px`,
-                    height: `${Math.round(scaleNode.size * 1.78)}px`,
+                    width: `${Math.round(scaleNode.size * 2.45)}px`,
+                    height: `${Math.round(scaleNode.size * 2.28)}px`,
                   }}
                   className={`relative z-10 object-contain transition-all duration-300 ${
                     !isProduceWeighed && (currentStage === 2 || isScaleHovered)
-                      ? 'market-scale-glow animate-gentle-bob'
-                      : 'market-scale-resting'
+                      ? 'asset-sparkle-glow animate-gentle-bob'
+                      : 'asset-sparkle-glow-soft'
                   }`}
                 />
 
-                {/* Slender Vintage Market Counter Price-Tag Style Label (Tucked Under Pedestal Base) */}
-                {isProduceWeighed ? (
-                  <div className="relative z-20 -mt-2 market-tag-mint px-2 py-0.5 text-[10px] font-black whitespace-nowrap animate-pop-in">
-                    850 g ✓
-                  </div>
-                ) : (
-                  <div
-                    className={`relative z-20 -mt-2 px-2 py-0.5 text-[10px] font-black whitespace-nowrap flex items-center gap-1 transition-all ${
-                      currentStage === 2 || isScaleHovered
-                        ? 'market-tag ring-2 ring-[#FAD47B]/80'
-                        : 'market-tag opacity-90'
-                    }`}
-                  >
-                    <span>{isScaleHovered ? 'Bırak & Tart!' : 'Terazide Tart'}</span>
-                    {(currentStage === 2 || isScaleHovered) && (
-                      <Star3DIcon className="w-3 h-3" />
-                    )}
+                {isProduceWeighed && (
+                  <div className="absolute -top-1 -right-1 z-20 w-5 h-5 rounded-full bg-[#48A175] border-2 border-white text-white text-[10px] font-black flex items-center justify-center shadow-md animate-pop-in">
+                    ✓
                   </div>
                 )}
               </div>
@@ -665,6 +651,7 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
               const deltaX = isDraggingThis ? dragState.currentX - dragState.startX : 0;
               const deltaY = isDraggingThis ? dragState.currentY - dragState.startY : 0;
               const dragTilt = isDraggingThis ? dragState.tilt : 0;
+              const spriteSize = Math.round(itemNode.size * 1.38);
               const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
 
               const finishGroceryPointer = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -750,9 +737,10 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
                   onPointerCancel={finishGroceryPointer}
                   style={{
                     ...nodeStyle,
+                    filter: undefined,
                     zIndex: isDraggingThis ? 90 : isSelected ? 35 : (nodeStyle.zIndex ?? 20),
-                    width: `${itemNode.size + 10}px`,
-                    height: `${itemNode.size + 10}px`,
+                    width: `${spriteSize + 10}px`,
+                    height: `${spriteSize + 10}px`,
                     willChange: isDraggingThis ? 'transform' : undefined,
                     transform: isDraggingThis
                       ? `translate3d(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px), 0) scale(1.26) rotate(${dragTilt.toFixed(1)}deg)`
@@ -761,18 +749,21 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
                   }}
                   className={`absolute flex flex-col items-center justify-center focus:outline-none ${
                     isDraggingThis
-                      ? 'toy-3d-dragging cursor-grabbing transition-none'
+                      ? 'cursor-grabbing transition-none'
                       : isSelected
-                      ? 'scale-112 cursor-grab transition-spring market-scale-glow'
-                      : 'hover:scale-110 toy-3d-shadow cursor-grab transition-spring'
+                      ? 'scale-112 cursor-grab transition-spring'
+                      : 'hover:scale-110 cursor-grab transition-spring'
                   }`}
                   aria-label={item.name}
                 >
                   {!isDraggingThis && (
                     <div className="pointer-events-none absolute bottom-1 w-[68%] h-2 rounded-full bg-[#3A2212]/32 blur-[2px]" />
                   )}
+                  {!isDraggingThis && !isLockedBehindDoor && item.isOnList && (
+                    <span className="asset-twinkle-spark top-0.5 right-0.5" />
+                  )}
                   <div
-                    style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
+                    style={{ width: `${spriteSize}px`, height: `${spriteSize}px` }}
                     className={`relative z-10 flex items-center justify-center ${
                       isBouncing ? 'animate-wiggle' : isDraggingThis ? '' : animClass
                     }`}
@@ -781,12 +772,18 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
                       src={itemNode.sprite}
                       alt={itemNode.label}
                       draggable={false}
-                      className="w-full h-full object-contain"
+                      className={`w-full h-full object-contain ${
+                        isDraggingThis || isSelected
+                          ? 'asset-sparkle-glow-active'
+                          : item.isOnList
+                          ? 'asset-sparkle-glow'
+                          : 'asset-sparkle-glow-soft'
+                      }`}
                     />
                   </div>
                   {item.needsWeighing && isProduceWeighed && (
-                    <div className="relative z-20 -mt-1.5 market-tag-mint px-1.5 py-0.2 text-[9px] font-black whitespace-nowrap">
-                      {item.id === 'apple' ? '350g ✓' : '500g ✓'}
+                    <div className="absolute -top-0.5 -right-0.5 z-20 w-4 h-4 rounded-full bg-[#48A175] border border-white text-white text-[9px] font-black flex items-center justify-center shadow-sm">
+                      ✓
                     </div>
                   )}
                 </button>
@@ -806,9 +803,9 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
         )}
 
         {/* ============================================================
-            BOTTOM FOREGROUND: STORYBOOK WOVEN SHOPPING BASKET, SCANNER & BELL!
+            BOTTOM FOREGROUND: ENLARGED WOVEN SHOPPING BASKET, SCANNER & BELL!
            ============================================================ */}
-        <div className="relative z-20 shrink-0 flex items-end justify-between gap-2.5 px-3 pb-2.5 pt-2 bg-gradient-to-t from-[#5C3A1E]/45 via-[#7A4E2D]/16 to-transparent">
+        <div className="relative z-20 shrink-0 flex items-stretch justify-between gap-2.5 px-2.5 pb-2.5 pt-2 bg-gradient-to-t from-[#5C3A1E]/52 via-[#7A4E2D]/20 to-transparent">
           {/* Storybook Woven Market Basket Counter Dock */}
           <div
             ref={basketRef}
@@ -817,7 +814,7 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
               const item = GROCERY_ITEMS.find((i) => i.id === selectedId);
               if (item) attemptCollectItem(item);
             }}
-            className={`relative flex-1 rounded-[24px] bg-[#FFFDF8] border-[2.5px] px-3 py-2 flex items-center justify-between gap-2 cursor-pointer transition-spring ${
+            className={`relative flex-1 min-h-[112px] rounded-[26px] bg-[#FFFDF8] border-[3px] px-3 py-2 flex items-center justify-between gap-2 cursor-pointer transition-spring ${
               isBasketHovered
                 ? 'scale-[1.04] -translate-y-1.5 border-[#7A4B16] ring-4 ring-[#FAD47B] shadow-[0_14px_26px_rgba(245,204,126,0.9)]'
                 : celebratingBasket
@@ -826,28 +823,31 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
             }`}
           >
             {/* Subtle Inner Stitched Parchment Trim */}
-            <div className="pointer-events-none absolute inset-1 rounded-[19px] border border-dashed border-[#EAD5AE]/80" />
+            <div className="pointer-events-none absolute inset-1 rounded-[20px] border border-dashed border-[#EAD5AE]/80" />
 
-            <div className="relative z-10 flex items-center gap-2">
+            <div className="relative z-10 flex items-center gap-2.5">
               <img
                 src="/assets/sprites/shopping-basket.png"
                 alt="Hasır Alışveriş Sepeti"
                 draggable={false}
-                style={{ width: `${basketSizeNode.size}px`, height: `${basketSizeNode.size}px` }}
-                className="object-contain drop-shadow-[0_5px_8px_rgba(42,26,16,0.38)] relative z-10"
+                style={{
+                  width: `${Math.round(basketSizeNode.size * 1.62)}px`,
+                  height: `${Math.round(basketSizeNode.size * 1.62)}px`,
+                }}
+                className="object-contain drop-shadow-[0_6px_10px_rgba(42,26,16,0.4)] relative z-10 shrink-0"
               />
               {/* Collected Storybook Grocery Items Tucked Inside Basket */}
-              <div className="flex items-center flex-wrap gap-1 max-w-[130px]">
+              <div className="flex items-center flex-wrap gap-1.5 max-w-[140px]">
                 {collectedIds.length === 0 ? (
-                  <span className="text-[11px] font-black text-[#8B6842] leading-tight">
-                    Ürünleri sepete sürükle
+                  <span className="font-storybook text-[13px] font-extrabold text-[#6E4924] leading-snug">
+                    Sepete sürükle! ✨
                   </span>
                 ) : (
                   collectedIds.map((cId) => (
                     <div key={cId} className="relative animate-pop-in">
-                      <GroceryItemSVG id={cId} className="w-7 h-7" />
+                      <GroceryItemSVG id={cId} className="w-10 h-10" />
                       {isBasketScanned && (
-                        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#48A175] text-white text-[8px] font-black flex items-center justify-center shadow-sm">
+                        <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#48A175] text-white text-[9px] font-black flex items-center justify-center shadow-sm">
                           ✓
                         </span>
                       )}
@@ -865,11 +865,11 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
                   e.stopPropagation();
                   handleScanBasket();
                 }}
-                className="relative z-10 scene-action-pill-gold scene-shimmer px-2.5 py-1.5 flex items-center gap-1 animate-gentle-bob shrink-0"
+                className="relative z-10 scene-action-pill-gold scene-shimmer px-3.5 py-2 flex items-center gap-1.5 animate-gentle-bob shrink-0"
                 aria-label="Ürünleri Kasada Kontrol Et"
               >
-                <Star3DIcon className="w-4 h-4" />
-                <span className="text-[10.5px] font-black whitespace-nowrap">Kontrol</span>
+                <Star3DIcon className="w-5 h-5" />
+                <span className="text-[12.5px] font-extrabold whitespace-nowrap">Kontrol Et!</span>
               </button>
             )}
           </div>
@@ -878,7 +878,7 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
           <button
             type="button"
             onClick={handleRingCheckoutBell}
-            className={`relative w-[76px] h-[76px] rounded-[24px] border-[2.5px] flex flex-col items-center justify-center gap-0.5 transition-spring cursor-pointer active:scale-95 overflow-hidden ${
+            className={`relative w-[96px] min-h-[112px] rounded-[26px] border-[3px] flex flex-col items-center justify-center gap-1 transition-spring cursor-pointer active:scale-95 overflow-hidden shrink-0 ${
               isAllListCollected && isBasketScanned
                 ? 'bg-gradient-to-b from-[#FFF6C4] via-[#FAD066] to-[#E59838] border-[#7A4B16] animate-gentle-bob scene-shimmer shadow-[0_5px_0_#9E6018,0_0_22px_rgba(250,212,123,0.95)]'
                 : isAllListCollected
@@ -887,13 +887,13 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
             }`}
             aria-label="Kasa Ziline Bas"
           >
-            <div className="pointer-events-none absolute inset-1 rounded-[18px] border border-dashed border-[#E8D2A8]/75" />
-            <Bell3DIcon isRinging={isAllListCollected} className="relative z-10 w-9 h-9" />
-            <div className="relative z-10 flex items-center gap-0.5 market-tag px-1.5 py-0.2">
-              <span className="text-[10px] font-black">
+            <div className="pointer-events-none absolute inset-1 rounded-[20px] border border-dashed border-[#E8D2A8]/75" />
+            <Bell3DIcon isRinging={isAllListCollected} className="relative z-10 w-12 h-12" />
+            <div className="relative z-10 flex items-center gap-1 market-tag px-2 py-0.5">
+              <span className="text-[12px] font-extrabold">
                 {collectedIds.length}/{LIST_REQUIRED_IDS.length}
               </span>
-              <Star3DIcon className="w-3 h-3" />
+              <Star3DIcon className="w-3.5 h-3.5" />
             </div>
           </button>
         </div>
@@ -920,24 +920,23 @@ export const GroceryMilkMission: React.FC<GroceryMilkMissionProps> = ({
               <Star3DIcon className="w-12 h-12 animate-pulse" />
               <GroceryItemSVG id="apple" className="w-12 h-12 animate-bounce" />
             </div>
+            <h3 className="z-10 text-2xl font-extrabold text-[#4A2D12] mt-1">Harikasın! 🎉</h3>
             <div className="my-2 z-10">
               <AlienCharacter mood="cheering" className="w-32 h-32" />
             </div>
-            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-3">
-              <Star3DIcon className="w-8 h-8 animate-spin" />
-              <span className="text-xl font-black text-[#2A5C45]">➜</span>
-              <Rocket3DIcon className="w-9 h-9 animate-bounce" />
+            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-2.5">
+              <Star3DIcon className="w-7 h-7 animate-spin" />
+              <span className="font-storybook text-lg font-extrabold text-[#1E5C3E]">
+                +{mission.fuelReward} Yıldız Yakıtı!
+              </span>
             </div>
             <button
               type="button"
               onClick={() => onCompleteMission(mission.fuelReward)}
-              className="z-10 w-full py-4 px-6 storybook-cta-btn scene-shimmer font-black text-2xl flex items-center justify-center gap-3"
+              className="z-10 w-full py-3.5 px-6 storybook-cta-btn scene-shimmer text-xl flex items-center justify-center gap-2.5"
             >
-              <Rocket3DIcon className="w-8 h-8" />
-              <Star3DIcon className="w-8 h-8" />
-              <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
-                <path d="M7 5.5v13l11-6.5-11-6.5z" />
-              </svg>
+              <Rocket3DIcon className="w-7 h-7" />
+              <span>Yakıtı Götür!</span>
             </button>
           </div>
         </div>

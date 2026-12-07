@@ -430,11 +430,11 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
               />
             </div>
             <div>
-              <h3 className="text-[15px] font-black text-[#4B321C] leading-tight">
+              <h3 className="text-[16px] font-extrabold text-[#4B321C] leading-tight">
                 Manav Terazisi
               </h3>
-              <p className="text-[10px] font-bold text-[#8A6B4A] leading-tight">
-                Kefelere yerleştir & dengele
+              <p className="text-[11px] font-bold text-[#8A6B4A] leading-tight">
+                Kefelere koy ve dengele
               </p>
             </div>
           </div>
@@ -454,7 +454,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Kapat"
-                className="w-7 h-7 rounded-full bg-[#FAF2E4] border-2 border-[#DEC8A4] text-[#6B4E31] font-black text-xs flex items-center justify-center hover:bg-[#F3E4CB] active:scale-90 transition"
+                className="w-9 h-9 rounded-full bg-[#FCE4E8] border-2 border-[#D97E90] text-[#7A2234] font-black text-sm flex items-center justify-center hover:bg-[#F8CCD4] active:scale-90 transition shadow-sm"
               >
                 ✕
               </button>
@@ -774,8 +774,8 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
           <div className="relative z-20 w-full grid grid-cols-2 gap-2 mt-2.5">
             {/* Left Group: Draggable Produce -> Left Pan */}
             <div className="rounded-2xl bg-[#FFFBF2] border-2 border-[#EAD4A5] p-2 flex flex-col items-center gap-1.5">
-              <span className="text-[10px] font-black text-[#7B562E] tracking-tight">
-                ↖ Sol Kefeye (Ürünler)
+              <span className="text-[11px] font-extrabold text-[#7B562E] tracking-tight">
+                ↖ Sol Kefeye (Yiyecek)
               </span>
               <div className="flex items-center justify-center gap-2 w-full">
                 {produceItems.map((item) => {
@@ -822,7 +822,9 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                           src={item.sprite}
                           alt={item.label}
                           draggable={false}
-                          className="w-10 h-10 object-contain drop-shadow-[0_3px_4px_rgba(58,34,14,0.28)]"
+                          className={`w-13 h-13 object-contain ${
+                            isPlaced ? 'asset-sparkle-glow-soft' : 'asset-sparkle-glow'
+                          }`}
                         />
                       </div>
                       <span className="text-[10px] font-black text-[#4B321C] leading-none">
@@ -886,9 +888,9 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                           src={item.sprite}
                           alt={item.label}
                           draggable={false}
-                          className={`object-contain drop-shadow-[0_3px_4px_rgba(48,30,14,0.32)] ${
-                            item.grams === 500 ? 'w-10 h-10' : 'w-8 h-10'
-                          }`}
+                          className={`object-contain ${
+                            isPlaced ? 'asset-sparkle-glow-soft' : 'asset-sparkle-glow'
+                          } ${item.grams === 500 ? 'w-13 h-13' : 'w-11 h-13'}`}
                         />
                       </div>
                       <span className="text-[10px] font-black text-[#4B321C] leading-none">
@@ -904,10 +906,10 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
           <button
             type="button"
             onClick={onCompleteWeighing}
-            className="relative z-10 w-full mt-2.5 py-3 px-4 storybook-cta-btn scene-shimmer font-black text-base flex items-center justify-center gap-2 animate-pop-in"
+            className="relative z-10 w-full mt-3 py-3.5 px-5 storybook-mint-btn scene-shimmer text-lg flex items-center justify-center gap-2 animate-pop-in"
           >
-            <Star3DIcon className="w-5 h-5" />
-            <span>Sepete Koymaya Hazır! ✓</span>
+            <Star3DIcon className="w-6 h-6" />
+            <span>Harika! Sepete Koy</span>
           </button>
         )}
       </div>

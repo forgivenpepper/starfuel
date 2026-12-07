@@ -43,13 +43,14 @@ export const FuelBar: React.FC<FuelBarProps> = ({
           type="button"
           onClick={onBackToBase}
           aria-label="Geri Dön"
-          className="w-10 h-10 p-2 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center shrink-0 transition-transform"
+          title="Geri Dön"
+          className="w-11 h-11 p-2 storybook-secondary-btn flex items-center justify-center shrink-0"
         >
           <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none">
             <path
               d="M16 7 L6 18 L16 29 M7 18 L30 18"
-              stroke="#5A465C"
-              strokeWidth="4.2"
+              stroke="#5A3718"
+              strokeWidth="4.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -157,7 +158,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         type="button"
         onClick={onOpenMap}
         aria-label="Zumi'nin Gezegen Haritasını Aç"
-        className="w-10 h-10 p-1.5 soft-3d-pill bg-gradient-to-b from-[#FFF8DC] to-[#F5D68E] hover:brightness-105 active:scale-90 border-2 border-[#C99B42] flex items-center justify-center shrink-0 transition-transform relative"
+        className="w-11 h-11 p-1.5 scene-action-pill-gold flex items-center justify-center shrink-0 relative"
         title="Gezegen Haritası"
       >
         <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
@@ -187,7 +188,8 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         type="button"
         onClick={onToggleMute}
         aria-label={isMuted ? 'Sesi Aç' : 'Sesi Kapat'}
-        className="w-10 h-10 p-2 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center text-[#5A465C] shrink-0 transition-transform"
+        title={isMuted ? 'Sesi Aç' : 'Sesi Kapat'}
+        className="w-11 h-11 p-2 storybook-secondary-btn flex items-center justify-center text-[#5A3718] shrink-0"
       >
         {isMuted ? (
           <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#D96B82]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

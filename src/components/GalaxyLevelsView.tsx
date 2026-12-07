@@ -433,18 +433,18 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
 
               {/* Compact Tactile Play + Short Title Ribbon Under the Orb */}
               <div
-                className={`-mt-2 z-30 px-3.5 py-1 soft-3d-pill border-2 border-[#3E3242] shadow-lg flex items-center gap-1.5 ${
+                className={`-mt-2 z-30 px-4 py-1.5 shadow-lg flex items-center gap-1.5 ${
                   isCompleted
-                    ? 'bg-gradient-to-b from-[#ECFCF3] to-[#A3E3C1] text-[#184B32]'
+                    ? 'scene-action-pill-mint'
                     : isNextUp
-                    ? 'bg-gradient-to-b from-[#FFF8D2] via-[#FAD472] to-[#E69E3B] text-[#3E2C18] animate-gentle-bob'
-                    : 'bg-white text-[#4A3219]'
+                    ? 'scene-action-pill-gold scene-shimmer animate-gentle-bob'
+                    : 'scene-action-pill'
                 }`}
               >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0">
                   <path d="M7 5.5v13l11-6.5-11-6.5z" />
                 </svg>
-                <span className="font-storybook text-[11.5px] font-bold whitespace-nowrap max-w-[125px] truncate">
+                <span className="font-storybook text-[12.5px] font-extrabold whitespace-nowrap max-w-[138px] truncate">
                   {level.title}
                 </span>
               </div>

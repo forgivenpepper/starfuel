@@ -137,8 +137,8 @@ export const CustomScenePropsLayer: React.FC<{
             }}
             style={{
               ...style,
-              width: `${node.size}px`,
-              height: `${node.size}px`,
+              width: `${Math.round(node.size * 1.35)}px`,
+              height: `${Math.round(node.size * 1.35)}px`,
             }}
             className={`absolute flex flex-col items-center justify-center select-none ${
               isClickable && !isEditMode
@@ -150,13 +150,8 @@ export const CustomScenePropsLayer: React.FC<{
               src={node.sprite}
               alt={node.label}
               draggable={false}
-              className={`w-full h-full object-contain ${animClass}`}
+              className={`w-full h-full object-contain asset-sparkle-glow-soft ${animClass}`}
             />
-            {node.badgeText && (
-              <span className="-mt-1 px-1.5 py-0.2 rounded-full bg-[#FFF9ED] border border-[#C27A32] text-[9px] font-black text-[#5C3D1E] shadow-sm whitespace-nowrap">
-                {node.badgeText}
-              </span>
-            )}
           </div>
         );
       })}

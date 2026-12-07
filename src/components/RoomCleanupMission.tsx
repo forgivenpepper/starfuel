@@ -391,7 +391,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
           spriteUrl: itemNode.sprite,
           fromRect,
           toRect,
-          size: Math.max(46, itemNode.size + 4),
+          size: Math.max(58, Math.round(itemNode.size * 1.38)),
           durationMs: 360,
           onArrive: finalizePlacement,
         });
@@ -528,7 +528,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                 src="/assets/sprites/pillow-blanket.png"
                 alt="Düzenlenmiş Yatak"
                 draggable={false}
-                style={{ width: `${madeBedNode.size}px`, height: `${madeBedNode.size}px` }}
+                style={{
+                  width: `${Math.round(madeBedNode.size * 1.35)}px`,
+                  height: `${Math.round(madeBedNode.size * 1.35)}px`,
+                }}
                 className={`object-contain drop-shadow-[0_4px_8px_rgba(38,24,14,0.38)] transition-all duration-500 ${
                   isQuiltFolded && isPillowFluffed ? 'scale-105' : 'opacity-75'
                 }`}
@@ -680,15 +683,16 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   src="/assets/sprites/ginger-cat.png"
                   alt="Uyuyan Tekir Kedi"
                   draggable={false}
-                  style={{ width: `${catNode.size}px`, height: `${catNode.size}px` }}
-                  className="relative z-10 object-contain drop-shadow-[0_5px_7px_rgba(38,24,14,0.45)]"
+                  style={{
+                    width: `${Math.round(catNode.size * 1.35)}px`,
+                    height: `${Math.round(catNode.size * 1.35)}px`,
+                  }}
+                  className={`relative z-10 object-contain ${
+                    currentStage === 2 && !isCatCared
+                      ? 'asset-sparkle-glow'
+                      : 'asset-sparkle-glow-soft'
+                  }`}
                 />
-                {currentStage === 2 && !isCatCared && (
-                  <span className="relative z-20 -mt-1.5 scene-action-pill-gold scene-shimmer px-2.5 py-0.5 text-[10.5px] font-black whitespace-nowrap flex items-center gap-1">
-                    <span>Sev</span>
-                    <span>💛</span>
-                  </span>
-                )}
               </div>
             </button>
 
@@ -718,19 +722,18 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   src="/assets/sprites/mushroom-lamp.png"
                   alt="Mantar Gece Lambası"
                   draggable={false}
-                  style={{ width: `${lampNode.size}px`, height: `${lampNode.size}px` }}
+                  style={{
+                    width: `${Math.round(lampNode.size * 1.35)}px`,
+                    height: `${Math.round(lampNode.size * 1.35)}px`,
+                  }}
                   className={`relative z-10 object-contain transition-all duration-300 ${
-                    isLampOn
-                      ? 'brightness-110 drop-shadow-[0_0_10px_rgba(255,224,125,0.95)]'
+                    !isLampChecked && currentStage === 3
+                      ? 'asset-sparkle-glow brightness-110'
+                      : isLampOn
+                      ? 'brightness-110 asset-sparkle-glow-soft'
                       : 'brightness-75 opacity-85'
                   }`}
                 />
-                {!isLampChecked && currentStage === 3 && (
-                  <span className="relative z-20 -mt-1.5 scene-action-pill-gold scene-shimmer px-2.5 py-0.5 text-[10.5px] font-black whitespace-nowrap flex items-center gap-1">
-                    <Star3DIcon className="w-3.5 h-3.5" />
-                    <span>Yak</span>
-                  </span>
-                )}
               </div>
             </button>
 
@@ -750,18 +753,18 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               >
                 <div className="relative animate-gentle-bob">
                   <div className="scene-beacon-ring" />
-                  <div className="scene-action-pill-gold scene-shimmer px-3 py-1.5 flex items-center gap-1.5">
+                  <div className="scene-action-pill-gold scene-shimmer px-3.5 py-1.5 flex items-center gap-1.5">
                     <span className="scene-step-crest">1</span>
                     <img
                       src="/assets/sprites/pillow-blanket.png"
                       alt=""
                       style={{
-                        width: `${Math.max(18, quiltBtnNode.size * 0.6)}px`,
-                        height: `${Math.max(18, quiltBtnNode.size * 0.6)}px`,
+                        width: `${Math.max(22, quiltBtnNode.size * 0.65)}px`,
+                        height: `${Math.max(22, quiltBtnNode.size * 0.65)}px`,
                       }}
                       className="object-contain"
                     />
-                    <span className="text-[11px] font-black whitespace-nowrap">Yorgan</span>
+                    <span className="text-[12px] font-extrabold whitespace-nowrap">Yorganı Düzelt</span>
                   </div>
                 </div>
               </button>
@@ -786,19 +789,19 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   <div
                     className={`${
                       isQuiltFolded ? 'scene-action-pill-gold scene-shimmer' : 'scene-action-pill'
-                    } px-3 py-1.5 flex items-center gap-1.5`}
+                    } px-3.5 py-1.5 flex items-center gap-1.5`}
                   >
                     <span className="scene-step-crest">2</span>
                     <img
                       src="/assets/sprites/pillow-blanket.png"
                       alt=""
                       style={{
-                        width: `${Math.max(18, pillowBtnNode.size * 0.6)}px`,
-                        height: `${Math.max(18, pillowBtnNode.size * 0.6)}px`,
+                        width: `${Math.max(22, pillowBtnNode.size * 0.65)}px`,
+                        height: `${Math.max(22, pillowBtnNode.size * 0.65)}px`,
                       }}
                       className="object-contain"
                     />
-                    <span className="text-[11px] font-black whitespace-nowrap">Yastık</span>
+                    <span className="text-[12px] font-extrabold whitespace-nowrap">Yastığı Kabart</span>
                   </div>
                 </div>
               </button>
@@ -827,16 +830,13 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                       <div className="scene-beacon-ring" />
                       <div
                         style={{
-                          width: `${dustNode.size + 8}px`,
-                          height: `${dustNode.size + 8}px`,
+                          width: `${dustNode.size + 14}px`,
+                          height: `${dustNode.size + 14}px`,
                         }}
                         className="scene-medallion scene-shimmer flex items-center justify-center"
                       >
                         <SparkleBrush3DIcon className="w-[68%] h-[68%]" />
                       </div>
-                      <span className="relative z-10 -mt-1.5 scene-action-pill px-2 py-0.5 text-[9.5px] font-black whitespace-nowrap">
-                        Süpür
-                      </span>
                     </div>
                   </button>
                 );
@@ -856,6 +856,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               const deltaX = isDraggingThis ? dragState.currentX - dragState.startX : 0;
               const deltaY = isDraggingThis ? dragState.currentY - dragState.startY : 0;
               const dragTilt = isDraggingThis ? dragState.tilt : 0;
+              const spriteSize = Math.round(itemNode.size * 1.38);
+              const isStoryBookItem = itemNode.sprite.includes('storybook');
               const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
 
               return (
@@ -871,29 +873,45 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   onPointerCancel={handlePointerUpItem}
                   style={{
                     ...nodeStyle,
+                    filter: undefined,
                     zIndex: isDraggingThis ? 90 : isSelected ? 35 : (nodeStyle.zIndex ?? 20),
-                    width: `${itemNode.size + 10}px`,
-                    height: `${itemNode.size + 10}px`,
+                    width: `${spriteSize + 10}px`,
+                    height: `${spriteSize + 10}px`,
                     willChange: isDraggingThis ? 'transform' : undefined,
                     transform: isDraggingThis
                       ? `translate3d(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px), 0) scale(1.24) rotate(${dragTilt.toFixed(1)}deg)`
                       : nodeStyle.transform,
                     touchAction: 'none',
                   }}
-                  className={`absolute flex flex-col items-center justify-center rounded-full focus:outline-none ${
+                  className={`absolute flex flex-col items-center justify-center focus:outline-none ${
                     isDraggingThis
-                      ? 'cursor-grabbing toy-3d-dragging transition-none'
+                      ? 'cursor-grabbing transition-none'
                       : isSelected
-                      ? 'cursor-grab bg-[#FFFDF7]/70 ring-4 ring-[#FAD47B] toy-3d-shadow scale-110 transition-spring'
-                      : 'cursor-grab hover:scale-110 toy-3d-shadow transition-spring'
+                      ? 'cursor-grab scale-112 transition-spring'
+                      : 'cursor-grab hover:scale-110 transition-spring'
                   }`}
                   aria-label={item.name}
                 >
+                  {isStoryBookItem && !isDraggingThis && <div className="storybook-fairy-aura" />}
                   {!isDraggingThis && (
-                    <div className="pointer-events-none absolute bottom-0.5 w-[75%] h-2.5 rounded-full bg-[#3A2214]/45 blur-[2px]" />
+                    <div className="pointer-events-none absolute bottom-0.5 w-[72%] h-2.5 rounded-full bg-[#3A2214]/40 blur-[2px]" />
+                  )}
+                  {isStoryBookItem && !isDraggingThis ? (
+                    <>
+                      <span
+                        className="storybook-star-spark -top-1 -right-0.5"
+                        style={{ animationDelay: '0s' }}
+                      />
+                      <span
+                        className="storybook-star-spark top-2 -left-1.5 w-3 h-3"
+                        style={{ animationDelay: '0.8s' }}
+                      />
+                    </>
+                  ) : (
+                    !isDraggingThis && <span className="asset-twinkle-spark top-0.5 right-1" />
                   )}
                   <div
-                    style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
+                    style={{ width: `${spriteSize}px`, height: `${spriteSize}px` }}
                     className={`relative z-10 flex items-center justify-center ${
                       isBouncing ? 'animate-wiggle' : isDraggingThis ? '' : animClass
                     }`}
@@ -902,14 +920,15 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                       src={itemNode.sprite}
                       alt={itemNode.label}
                       draggable={false}
-                      className="w-full h-full object-contain"
+                      className={`w-full h-full object-contain ${
+                        isDraggingThis || isSelected
+                          ? 'asset-sparkle-glow-active'
+                          : isStoryBookItem
+                          ? 'storybook-magic-glow'
+                          : 'asset-sparkle-glow'
+                      }`}
                     />
                   </div>
-                  {itemNode.badgeText && (
-                    <span className="-mt-1 scene-action-pill px-2 py-0.5 text-[9px] font-black whitespace-nowrap z-20">
-                      {itemNode.badgeText}
-                    </span>
-                  )}
                 </button>
               );
             })}
@@ -926,8 +945,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
           />
         )}
 
-        {/* FOREGROUND STORYBOOK FURNITURE TARGET PODS */}
-        <div className="relative z-20 shrink-0 grid grid-cols-3 gap-2 sm:gap-2.5 px-2.5 pb-2 pt-1.5 bg-gradient-to-t from-[#2B1D14]/75 via-[#4A3222]/30 to-transparent">
+        {/* FOREGROUND STORYBOOK FURNITURE TARGET PODS (Enlarged for 5-7 Year Olds!) */}
+        <div className="relative z-20 shrink-0 grid grid-cols-3 gap-2.5 px-2.5 pb-2.5 pt-2 bg-gradient-to-t from-[#2B1D14]/78 via-[#4A3222]/32 to-transparent">
           {mission.dropZones.map((zone) => {
             const isHovered = hoveredZone === zone.id;
             const isCelebrating = celebratingZone === zone.id;
@@ -950,6 +969,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                 ? 'Kitaplık'
                 : 'Çöp';
 
+            const podBoxSize = Math.round(dropzoneBoxNode.size * 1.62);
+
             return (
               <div
                 key={zone.id}
@@ -957,7 +978,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   dropZoneRefs.current[zone.id] = el;
                 }}
                 onClick={() => handleTapDropZone(zone.id)}
-                className={`relative rounded-[24px] pt-1 pb-1.5 px-1.5 border-[2.5px] bg-white flex flex-col items-center justify-between transition-spring cursor-pointer ${
+                className={`relative rounded-[26px] min-h-[144px] pt-2 pb-2 px-1.5 border-[3px] bg-white flex flex-col items-center justify-between transition-spring cursor-pointer ${
                   isHovered
                     ? 'scale-105 -translate-y-2 ring-4 ring-[#FAD47B] shadow-[0_14px_26px_rgba(245,204,126,0.92)]'
                     : isCelebrating
@@ -965,20 +986,20 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                     : 'hover:scale-[1.03] active:scale-95 scene-drop-pod'
                 }`}
                 style={{
-                  borderColor: isHovered || isCelebrating ? '#5C3D1E' : zone.borderColor,
+                  borderColor: isHovered || isCelebrating ? '#7C4710' : zone.borderColor,
                 }}
               >
                 <div
-                  className="absolute -top-2 -right-1 w-7 h-7 rounded-full bg-[#FFFDF8] border-2 shadow-md flex items-center justify-center z-20"
+                  className="absolute -top-2.5 -right-1.5 w-8 h-8 rounded-full bg-[#FFFDF8] border-2 shadow-md flex items-center justify-center z-20"
                   style={{ borderColor: zone.borderColor }}
                 >
-                  <RoomItemIllustration iconId={categorySampleIcon} className="w-4 h-4" />
+                  <RoomItemIllustration iconId={categorySampleIcon} className="w-5 h-5" />
                 </div>
 
                 {isCelebrating && (
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-30">
-                    <div className="w-20 h-20 rounded-full bg-[#FAD47B]/65 animate-star-burst flex items-center justify-center">
-                      <Star3DIcon className="w-8 h-8" />
+                    <div className="w-24 h-24 rounded-full bg-[#FAD47B]/65 animate-star-burst flex items-center justify-center">
+                      <Star3DIcon className="w-10 h-10" />
                     </div>
                   </div>
                 )}
@@ -986,8 +1007,8 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                 <div className="relative flex flex-col items-center">
                   <div
                     style={{
-                      width: `${dropzoneBoxNode.size}px`,
-                      height: `${dropzoneBoxNode.size}px`,
+                      width: `${podBoxSize}px`,
+                      height: `${podBoxSize}px`,
                     }}
                   >
                     <DropZoneIllustration
@@ -999,20 +1020,20 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   </div>
                   {/* Miniature Storybook Cutouts of Placed Items Tucked Around Container */}
                   {placedItemsInZone.length > 0 && (
-                    <div className="flex items-center justify-center -mt-2 z-20 bg-[#FFFDF8]/95 px-1.5 py-0.5 rounded-full border border-[#D9C8B2] shadow-sm">
+                    <div className="flex items-center justify-center -mt-3 z-20 bg-[#FFFDF8]/95 px-2 py-0.5 rounded-full border-2 border-[#D9C8B2] shadow-sm">
                       {placedItemsInZone.map((pItem) => (
                         <RoomItemIllustration
                           key={pItem.id}
                           iconId={pItem.iconId}
-                          className="w-4 h-4 -ml-1 first:ml-0"
+                          className="w-5 h-5 -ml-1 first:ml-0"
                         />
                       ))}
                     </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-center gap-1 bg-[#FFF9ED] px-2 py-0.5 mt-0.5 rounded-full border border-[#E5CFA2] shadow-inner">
-                  <span className="text-[9px] font-black text-[#5C3D1E] tracking-tight">
+                <div className="w-full flex flex-col items-center justify-center gap-0.5 bg-[#FFF9ED] px-2 py-1 mt-1 rounded-2xl border border-[#E5CFA2] shadow-inner">
+                  <span className="font-storybook text-[12px] font-extrabold text-[#4E2F12] leading-none">
                     {categoryShortLabel}
                   </span>
                   <div className="flex items-center gap-0.5">
@@ -1025,7 +1046,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                             isFilled ? 'scale-110' : 'opacity-25 grayscale'
                           }`}
                         >
-                          <Star3DIcon className="w-3 h-3" />
+                          <Star3DIcon className="w-3.5 h-3.5" />
                         </div>
                       );
                     })}
@@ -1050,27 +1071,27 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               <Star3DIcon className="w-10 h-10 animate-bounce" />
             </div>
 
+            <h3 className="z-10 text-2xl font-extrabold text-[#4A2D12] mt-1">Harikasın! 🎉</h3>
+
             <div className="my-2 z-10">
               <AlienCharacter mood="cheering" className="w-32 h-32" />
             </div>
 
-            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-3">
-              <Star3DIcon className="w-8 h-8 animate-spin" />
-              <span className="text-xl font-black text-[#2A5C45]">➜</span>
-              <Rocket3DIcon className="w-9 h-9 animate-bounce" />
+            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-2.5">
+              <Star3DIcon className="w-7 h-7 animate-spin" />
+              <span className="font-storybook text-lg font-extrabold text-[#1E5C3E]">
+                +{mission.fuelReward} Yıldız Yakıtı!
+              </span>
             </div>
 
             <button
               type="button"
               onClick={() => onCompleteMission(mission.fuelReward)}
               aria-label="Yakıtı Gemiye Gönder"
-              className="z-10 w-full py-4 px-6 storybook-cta-btn scene-shimmer font-black text-2xl flex items-center justify-center gap-3"
+              className="z-10 w-full py-3.5 px-6 storybook-cta-btn scene-shimmer text-xl flex items-center justify-center gap-2.5"
             >
-              <Rocket3DIcon className="w-8 h-8" />
-              <Star3DIcon className="w-8 h-8" />
-              <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
-                <path d="M7 5.5v13l11-6.5-11-6.5z" />
-              </svg>
+              <Rocket3DIcon className="w-7 h-7" />
+              <span>Yakıtı Götür!</span>
             </button>
           </div>
         </div>

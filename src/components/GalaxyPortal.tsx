@@ -162,14 +162,14 @@ export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
 
       {/* Crisp Storybook Galaxy Name Ribbon */}
       <div
-        className={`-mt-2 z-30 px-3.5 py-1 soft-3d-pill border-2 border-[#3E3242] shadow-lg flex items-center gap-1.5 transition-transform ${
+        className={`-mt-2 z-30 px-4 py-1.5 shadow-lg flex items-center gap-1.5 transition-transform ${
           isAllDone
-            ? 'bg-gradient-to-b from-[#ECFCF3] to-[#A3E3C1] text-[#184B32]'
-            : 'bg-gradient-to-b from-[#FFFDF7] via-[#FFF3D1] to-[#F7D184] text-[#3E2812]'
+            ? 'scene-action-pill-mint'
+            : 'scene-action-pill'
         }`}
       >
-        <span className="text-xs leading-none">{galaxy.emoji}</span>
-        <span className="font-storybook text-[12px] font-bold whitespace-nowrap tracking-tight">
+        <span className="text-sm leading-none">{galaxy.emoji}</span>
+        <span className="font-storybook text-[13px] font-extrabold whitespace-nowrap tracking-tight">
           {galaxy.shortTitle}
         </span>
       </div>

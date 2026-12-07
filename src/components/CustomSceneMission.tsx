@@ -304,7 +304,7 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
         spriteUrl: node.sprite,
         fromRect,
         toRect,
-        size: Math.max(46, node.size + 2),
+        size: Math.max(58, Math.round(node.size * 1.38)),
         durationMs: 390,
         onArrive: finalize,
       });
@@ -391,10 +391,11 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
       {/* Interactive Fairy-Tale Book Trigger in the Room */}
       <RoomStoryBookTrigger sceneId={sceneId} isEditMode={isEditMode} />
 
-      {/* Decorative Container Targets (e.g. Laundry Basket, Wooden Bookshelf, Picnic Basket) */}
+      {/* Decorative Container Targets (e.g. Laundry Basket, Wooden Bookshelf, Picnic Basket — Enlarged!) */}
       {decorativeNodes.map((decor) => {
         const { style, animClass } = getNodeVisualStyle(decor);
         const isHovered = hoveredTargetId === decor.id;
+        const decorSize = Math.round(decor.size * 1.65);
         return (
           <div
             key={decor.id}
@@ -403,33 +404,24 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
             }}
             style={{
               ...style,
+              filter: undefined,
               zIndex: isHovered ? 28 : (style.zIndex ?? 15),
-              width: `${decor.size}px`,
-              height: `${decor.size}px`,
+              width: `${decorSize}px`,
+              height: `${decorSize}px`,
               transform: `${style.transform || 'translate(-50%, -50%)'}${
                 isHovered ? ' scale(1.18)' : ''
               }`,
             }}
-            className={`absolute flex flex-col items-center justify-center select-none pointer-events-none transition-spring ${
-              isHovered
-                ? 'drop-shadow-[0_0_18px_rgba(255,214,102,0.98)]'
-                : ''
-            }`}
+            className="absolute flex flex-col items-center justify-center select-none pointer-events-none transition-spring"
           >
-            {isHovered && (
-              <div className="absolute -inset-3 rounded-full bg-[#FFE07D]/45 blur-md animate-pulse" />
-            )}
             <img
               src={decor.sprite}
               alt={decor.label}
               draggable={false}
-              className={`relative z-10 w-full h-full object-contain ${animClass}`}
+              className={`relative z-10 w-full h-full object-contain ${
+                isHovered ? 'asset-sparkle-glow-active' : 'asset-sparkle-glow-soft'
+              } ${animClass}`}
             />
-            {isHovered && (
-              <span className="relative z-20 -mt-1 scene-action-pill-gold scene-shimmer px-2.5 py-0.5 text-[9.5px] font-black whitespace-nowrap">
-                Bırak! ✨
-              </span>
-            )}
           </div>
         );
       })}
@@ -447,6 +439,8 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
 
         const { style, animClass } = getNodeVisualStyle(node);
         const isShaking = shakingNodeId === node.id;
+        const isStoryBookSprite = node.sprite.includes('storybook');
+        const spriteSize = Math.round(node.size * 1.38);
 
         return (
           <button
@@ -461,54 +455,62 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
             onPointerCancel={handlePointerUpTask}
             style={{
               ...style,
+              filter: undefined,
               zIndex: isDraggingThis ? 90 : (style.zIndex ?? 22),
-              width: `${node.size + 14}px`,
-              height: `${node.size + 14}px`,
+              width: `${spriteSize + 12}px`,
+              height: `${spriteSize + 12}px`,
               willChange: isDraggingThis ? 'transform' : undefined,
               transform: isDraggingThis
                 ? `translate3d(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px), 0) scale(1.24) rotate(${dragTilt.toFixed(1)}deg)`
                 : style.transform,
               touchAction: 'none',
             }}
-            className={`absolute rounded-full flex flex-col items-center justify-center focus:outline-none ${
+            className={`absolute flex flex-col items-center justify-center focus:outline-none ${
               isDraggingThis
-                ? 'cursor-grabbing toy-3d-dragging transition-none'
-                : 'cursor-grab hover:scale-110 active:scale-95 toy-3d-shadow transition-spring'
+                ? 'cursor-grabbing transition-none'
+                : 'cursor-grab hover:scale-110 active:scale-95 transition-spring'
             }`}
             aria-label={node.label}
           >
-            {/* Soft golden beckoning halo for real task items */}
-            {!node.isDecoy && !isDraggingThis && (
-              <div className="pointer-events-none absolute inset-0 rounded-full bg-[#FFE07D]/32 blur-sm animate-pulse" />
-            )}
+            {isStoryBookSprite && !isDraggingThis && <div className="storybook-fairy-aura" />}
             {!isDraggingThis && (
-              <div className="pointer-events-none absolute bottom-1 w-[72%] h-2.5 rounded-full bg-[#2E1B10]/38 blur-[2px]" />
+              <div className="pointer-events-none absolute bottom-1 w-[70%] h-2.5 rounded-full bg-[#2E1B10]/36 blur-[2px]" />
+            )}
+            {isStoryBookSprite && !isDraggingThis ? (
+              <>
+                <span
+                  className="storybook-star-spark -top-1 -right-0.5"
+                  style={{ animationDelay: '0s' }}
+                />
+                <span
+                  className="storybook-star-spark top-2 -left-1.5 w-3 h-3"
+                  style={{ animationDelay: '0.8s' }}
+                />
+                <span
+                  className="storybook-star-spark bottom-0 right-0.5 w-3 h-3"
+                  style={{ animationDelay: '1.5s' }}
+                />
+              </>
+            ) : (
+              !node.isDecoy &&
+              !isDraggingThis && <span className="asset-twinkle-spark top-0.5 right-1" />
             )}
 
             <img
               src={node.sprite}
               alt={node.label}
               draggable={false}
-              style={{ width: `${node.size}px`, height: `${node.size}px` }}
+              style={{ width: `${spriteSize}px`, height: `${spriteSize}px` }}
               className={`relative z-10 object-contain ${
-                isShaking ? 'animate-wiggle' : isDraggingThis ? '' : animClass
-              }`}
+                isDraggingThis
+                  ? 'asset-sparkle-glow-active'
+                  : isStoryBookSprite
+                  ? 'storybook-magic-glow'
+                  : node.isDecoy
+                  ? 'asset-sparkle-glow-soft'
+                  : 'asset-sparkle-glow'
+              } ${isShaking ? 'animate-wiggle' : isDraggingThis ? '' : animClass}`}
             />
-            {node.badgeText ? (
-              <div
-                className={`relative z-10 -mt-1.5 px-2.5 py-0.5 text-[10.5px] font-black whitespace-nowrap ${
-                  node.isDecoy
-                    ? 'scene-action-pill-rose'
-                    : 'scene-action-pill scene-shimmer'
-                }`}
-              >
-                {node.badgeText}
-              </div>
-            ) : (
-              <div className="relative z-10 -mt-1.5 scene-action-pill-gold px-2.5 py-0.5 flex items-center gap-0.5 animate-gentle-bob">
-                <Star3DIcon className="w-3.5 h-3.5" />
-              </div>
-            )}
           </button>
         );
       })}
@@ -631,50 +633,60 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
         {/* FULL-SCREEN INTERACTIVE STAGE NODES */}
         {renderStageNodes()}
 
-        {/* Bottom Interactive Drop-Target Mission Basket & Star Progress Strip */}
+        {/* Bottom Interactive Drop-Target Mission Basket & Star Progress Strip (Enlarged for Kids!) */}
         {atm?.showBottomBar !== false ? (
-          <div className="relative z-20 shrink-0 px-3 pb-2.5 pt-1.5 bg-gradient-to-t from-[#1F162B]/80 via-[#1F162B]/40 to-transparent flex flex-col items-center gap-1.5">
+          <div className="relative z-20 shrink-0 px-2.5 pb-2.5 pt-2 bg-gradient-to-t from-[#1F162B]/80 via-[#1F162B]/40 to-transparent flex flex-col items-center gap-1.5">
             <div
               ref={dropTrayRef}
-              className={`w-full soft-3d-card bg-white border-[2.5px] px-3 py-1.5 flex items-center justify-between gap-2 transition-spring ${
+              className={`relative w-full min-h-[96px] rounded-[26px] bg-[#FFFDF8] border-[3px] px-3 py-2 flex items-center justify-between gap-2.5 transition-spring ${
                 hoveredTargetId === 'bottom-tray'
-                  ? 'scale-[1.04] -translate-y-1.5 border-[#3E3242] ring-4 ring-[#FAD47B] shadow-[0_14px_26px_rgba(250,212,123,0.85)]'
+                  ? 'scale-[1.04] -translate-y-1.5 border-[#7C4710] ring-4 ring-[#FAD47B] shadow-[0_14px_26px_rgba(250,212,123,0.85)]'
                   : celebratingTray
                   ? 'scale-[1.03] border-[#52AD82] shadow-[0_12px_22px_rgba(138,209,176,0.85)]'
                   : dragState
                   ? 'border-[#E5A232] ring-2 ring-[#FAD47B]/70'
-                  : 'border-[#E8C882]'
+                  : 'border-[#E5C278] scene-drop-pod'
               }`}
             >
-              {/* Collected Items Mini Strip or Drag Cue */}
-              <div className="flex items-center gap-1.5 min-w-0 flex-1 overflow-x-auto">
+              <div className="pointer-events-none absolute inset-1 rounded-[20px] border border-dashed border-[#EAD5AE]/80" />
+
+              {/* Prominent Basket Illustration + Collected Items Strip */}
+              <div className="relative z-10 flex items-center gap-2.5 min-w-0 flex-1 overflow-x-auto">
+                <img
+                  src={decorativeNodes[0]?.sprite || '/assets/sprites/shopping-basket.png'}
+                  alt="Görev Sepeti"
+                  draggable={false}
+                  className="w-[74px] h-[74px] object-contain shrink-0 drop-shadow-[0_6px_10px_rgba(42,26,16,0.38)]"
+                />
                 {collectedNodes.length > 0 ? (
-                  collectedNodes.map((item) => (
-                    <div
-                      key={item.id}
-                      className="w-8 h-8 rounded-xl bg-[#E8F8EF] border border-[#8AD1B0] flex items-center justify-center shrink-0 animate-pop-in"
-                      title={item.label}
-                    >
-                      <img
-                        src={item.sprite}
-                        alt={item.label}
-                        className="w-6 h-6 object-contain"
-                      />
-                    </div>
-                  ))
+                  <div className="flex items-center flex-wrap gap-1.5">
+                    {collectedNodes.map((item) => (
+                      <div
+                        key={item.id}
+                        className="w-12 h-12 rounded-2xl bg-[#E8F8EF] border-2 border-[#8AD1B0] flex items-center justify-center shrink-0 animate-pop-in shadow-sm"
+                        title={item.label}
+                      >
+                        <img
+                          src={item.sprite}
+                          alt={item.label}
+                          className="w-10 h-10 object-contain"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 ) : (
-                  <span className="text-[11px] font-black text-[#6B4E31] truncate">
+                  <span className="font-storybook text-[13.5px] font-extrabold text-[#5E3C1A] leading-snug">
                     {hoveredTargetId === 'bottom-tray'
                       ? 'Buraya Bırak! ✨'
                       : dragState
                       ? 'Sepete Sürükle! ✨'
-                      : 'Sürükle veya Dokun ✨'}
+                      : 'Sepete Sürükle veya Dokun ✨'}
                   </span>
                 )}
               </div>
 
               {/* Star Progress Counter */}
-              <div className="flex items-center gap-0.5 shrink-0 bg-[#FFFDF7] px-2 py-1 rounded-full border border-[#EAD4A5]">
+              <div className="relative z-10 flex flex-wrap items-center justify-end gap-1 max-w-[92px] shrink-0 bg-[#FFF9ED] px-2.5 py-1.5 rounded-2xl border border-[#EAD4A5] shadow-inner">
                 {Array.from({ length: totalTasks }).map((_, idx) => (
                   <div
                     key={idx}
@@ -682,7 +694,7 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
                       idx < doneCount ? 'scale-110' : 'opacity-25 grayscale'
                     }`}
                   >
-                    <Star3DIcon className="w-3.5 h-3.5" />
+                    <Star3DIcon className="w-4 h-4" />
                   </div>
                 ))}
               </div>
@@ -702,26 +714,24 @@ export const CustomSceneMission: React.FC<CustomSceneMissionProps> = ({
               <Star3DIcon className="w-13 h-13 animate-pulse" />
               <Star3DIcon className="w-10 h-10 animate-bounce" />
             </div>
-            <h3 className="z-10 text-lg font-black text-[#4A3219] mt-1">{sceneDef.title}</h3>
+            <h3 className="z-10 text-2xl font-extrabold text-[#4A2D12] mt-1">Harikasın! 🎉</h3>
+            <p className="z-10 text-sm font-bold text-[#7A5632]">{sceneDef.title}</p>
             <div className="my-2 z-10">
               <AlienCharacter mood="cheering" className="w-32 h-32" />
             </div>
-            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-3">
-              <Star3DIcon className="w-8 h-8 animate-spin" />
-              <span className="text-lg font-black text-[#2A5C45]">+{sceneDef.fuelReward}</span>
-              <span className="text-xl font-black text-[#2A5C45]">➜</span>
-              <Rocket3DIcon className="w-9 h-9 animate-bounce" />
+            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-2.5">
+              <Star3DIcon className="w-7 h-7 animate-spin" />
+              <span className="font-storybook text-lg font-extrabold text-[#1E5C3E]">
+                +{sceneDef.fuelReward} Yıldız Yakıtı!
+              </span>
             </div>
             <button
               type="button"
               onClick={() => onCompleteMission(sceneDef.fuelReward)}
-              className="z-10 w-full py-4 px-6 storybook-cta-btn scene-shimmer font-black text-xl flex items-center justify-center gap-3"
+              className="z-10 w-full py-3.5 px-6 storybook-cta-btn scene-shimmer text-xl flex items-center justify-center gap-2.5"
             >
-              <Rocket3DIcon className="w-8 h-8" />
-              <span>Devam Et</span>
-              <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current">
-                <path d="M7 5.5v13l11-6.5-11-6.5z" />
-              </svg>
+              <Rocket3DIcon className="w-7 h-7" />
+              <span>Yakıtı Götür!</span>
             </button>
           </div>
         </div>

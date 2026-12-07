@@ -73,28 +73,39 @@ export const RoomStoryBookTrigger: React.FC<RoomStoryBookTriggerProps> = ({
           top: `${bookNode.y}%`,
           transform: `translate(-50%, -50%) rotate(${bookNode.rotation}deg)`,
         }}
-        className="group absolute z-25 flex flex-col items-center justify-center focus:outline-none cursor-pointer hover:scale-110 active:scale-95 transition-transform"
+        className="group absolute z-25 flex flex-col items-center justify-center focus:outline-none cursor-pointer"
         aria-label={`${sceneDef.storyBook.title} Masal Kitapçığını Aç`}
         title={`📖 ${sceneDef.storyBook.title} (Masal Kitapçığını Aç)`}
       >
-        {/* Magical Golden Fairy-Tale Glow Halo */}
-        <div className="pointer-events-none absolute -inset-2 rounded-full bg-[#FFE07D]/55 blur-md animate-pulse" />
+        <div className="relative flex items-center justify-center animate-gentle-bob group-hover:scale-112 group-active:scale-95 transition-spring">
+          {/* Soft Feathered Fairy-Tale Golden Aura (No Hard Edges) */}
+          <div className="storybook-fairy-aura" />
 
-        {/* Storybook Illustration Sprite */}
-        <img
-          src={bookNode.sprite || '/assets/sprites/storybook.png'}
-          alt={sceneDef.storyBook.title}
-          draggable={false}
-          style={{ width: `${bookNode.size}px`, height: `${bookNode.size}px` }}
-          className="relative z-10 object-contain drop-shadow-[0_6px_10px_rgba(38,24,14,0.48)]"
-        />
+          {/* 3 Staggered Twinkling Fairy Starlight Sparkles Around the Book */}
+          <span
+            className="storybook-star-spark -top-1.5 -right-1"
+            style={{ animationDelay: '0s' }}
+          />
+          <span
+            className="storybook-star-spark top-2 -left-2 w-3 h-3"
+            style={{ animationDelay: '0.75s' }}
+          />
+          <span
+            className="storybook-star-spark -bottom-1 right-1 w-3 h-3"
+            style={{ animationDelay: '1.45s' }}
+          />
 
-        {/* Mini "📖 Masal" 3D Storybook Ribbon Tag under the Book */}
-        <div className="relative z-20 -mt-1.5 scene-action-pill scene-shimmer px-2.5 py-0.5 flex items-center gap-1">
-          <Star3DIcon className="w-3 h-3" />
-          <span className="text-[9.5px] font-black tracking-tight whitespace-nowrap">
-            Masal
-          </span>
+          {/* Enchanted Storybook Illustration Sprite */}
+          <img
+            src={bookNode.sprite || '/assets/sprites/storybook.png'}
+            alt={sceneDef.storyBook.title}
+            draggable={false}
+            style={{
+              width: `${Math.round(bookNode.size * 1.35)}px`,
+              height: `${Math.round(bookNode.size * 1.35)}px`,
+            }}
+            className="relative z-10 object-contain storybook-magic-glow"
+          />
         </div>
       </button>
 
@@ -403,14 +414,14 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
                   setAutoRead(next);
                   soundEngine.playPickup();
                 }}
-                className={`px-2 py-0.5 rounded-full border text-[10px] font-black transition ${
+                className={`px-2.5 py-1 rounded-full border-2 text-[11px] font-extrabold transition ${
                   autoRead
                     ? 'bg-[#DDF7E8] border-[#52AD82] text-[#1E5C3E]'
-                    : 'bg-[#F5E7CA] border-[#DFC496] text-[#8C6D46]'
+                    : 'bg-[#FFF3D8] border-[#DFC496] text-[#7A5226]'
                 }`}
                 title="Sayfa bitince otomatik olarak sonraki sayfaya geç"
               >
-                {autoRead ? '▶ Oto Sayfa' : '⏸ Manuel'}
+                {autoRead ? '▶ Oto Oku' : '✋ Kendim'}
               </button>
 
               {trVoices.length > 0 && (
@@ -455,16 +466,13 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
               <div className="pointer-events-none absolute inset-2 rounded-[22px] border border-dashed border-[#D9B882]/70" />
 
               {currentPage.audioUrl && currentPage.audioUrl !== '__idb__' ? (
-                <div className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#DDF7E8] border border-[#52AD82] text-[9px] font-black text-[#1E5C3E] shadow-sm">
-                  🎙️ Özel / Gemini Ses
+                <div className="absolute -top-2.5 left-3 px-2.5 py-0.5 rounded-full bg-[#DDF7E8] border border-[#52AD82] text-[10px] font-extrabold text-[#1E5C3E] shadow-sm">
+                  🎙️ Sesli Masal
                 </div>
-              ) : soundEngine.getAudioProviderForText(currentPage.text) === 'gemini' ? (
-                <div className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#EDE9FE] border border-[#8B5CF6] text-[9px] font-black text-[#4C1D95] shadow-sm">
-                  ✨ Gemini TTS (Aoede)
-                </div>
-              ) : soundEngine.hasNeuralAudioForText(currentPage.text) ? (
-                <div className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#FFF2CC] border border-[#D4A052] text-[9px] font-black text-[#6E4716] shadow-sm">
-                  ✨ Emel Nöral Ses
+              ) : soundEngine.getAudioProviderForText(currentPage.text) === 'gemini' ||
+                soundEngine.hasNeuralAudioForText(currentPage.text) ? (
+                <div className="absolute -top-2.5 left-3 px-2.5 py-0.5 rounded-full bg-[#FFF2CC] border border-[#D4A052] text-[10px] font-extrabold text-[#6E4716] shadow-sm">
+                  ✨ Sesli Masal
                 </div>
               ) : null}
 
@@ -540,20 +548,20 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
           </div>
 
           {/* 4. Bottom Page Dots & Page Turn Controls */}
-          <div className="pt-2 border-t-2 border-dashed border-[#E2C696] flex items-center justify-between gap-2">
+          <div className="pt-2.5 border-t-2 border-dashed border-[#E2C696] flex items-center justify-between gap-2">
             {/* Previous Page Button */}
             <button
               type="button"
               disabled={pageIndex === 0}
               onClick={() => handleTurnPage(Math.max(0, pageIndex - 1))}
-              className={`px-3 py-2 soft-3d-pill border-2 font-black text-xs flex items-center gap-1 transition ${
+              className={`px-4 py-2.5 text-sm font-extrabold flex items-center gap-1.5 transition ${
                 pageIndex === 0
-                  ? 'bg-[#E8DEC8]/50 border-[#C9B89C] text-[#9E8C72] opacity-45'
-                  : 'bg-[#FFFDF8] hover:bg-[#FFF3D6] border-[#8C5B32] text-[#4A2E14] active:scale-95'
+                  ? 'rounded-full bg-[#EFE6D6]/70 border-2 border-[#D4C3A8] text-[#9E8C72] opacity-45'
+                  : 'storybook-secondary-btn'
               }`}
             >
               <span>◀</span>
-              <span>Önceki</span>
+              <span>Geri</span>
             </button>
 
             {/* Page Indicator Dots */}
@@ -563,10 +571,10 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
                   key={p.id || idx}
                   type="button"
                   onClick={() => handleTurnPage(idx)}
-                  className={`h-3 rounded-full transition-all ${
+                  className={`h-3.5 rounded-full transition-all ${
                     idx === pageIndex
-                      ? 'w-7 bg-[#E59838] border-2 border-[#4A2E14]'
-                      : 'w-3 bg-[#D9C29C] hover:bg-[#C4A676]'
+                      ? 'w-8 bg-[#E59838] border-2 border-[#7C4710]'
+                      : 'w-3.5 bg-[#D9C29C] hover:bg-[#C4A676]'
                   }`}
                   aria-label={`Sayfa ${idx + 1}`}
                 />
@@ -578,19 +586,19 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleTurnPage(pageIndex + 1)}
-                className="px-3 py-2 soft-3d-pill bg-gradient-to-b from-[#FFF3B0] via-[#FAD066] to-[#E59838] border-2 border-[#4A2E14] text-[#3E2714] font-black text-xs flex items-center gap-1 shadow active:scale-95 transition"
+                className="px-4 py-2.5 scene-action-pill-gold text-sm font-extrabold flex items-center gap-1.5"
               >
-                <span>Sonraki</span>
+                <span>İleri</span>
                 <span>▶</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-2 soft-3d-pill bg-gradient-to-b from-[#B8F5D0] to-[#52B882] border-2 border-[#1E4A32] text-[#143623] font-black text-xs flex items-center gap-1 shadow active:scale-95 transition"
+                className="px-4 py-2.5 storybook-mint-btn text-sm font-extrabold flex items-center gap-1.5"
               >
-                <Star3DIcon className="w-4 h-4" />
-                <span>Bitir</span>
+                <Star3DIcon className="w-5 h-5" />
+                <span>Bitti!</span>
               </button>
             )}
           </div>

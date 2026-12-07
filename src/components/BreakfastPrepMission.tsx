@@ -307,7 +307,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
         spriteUrl,
         fromRect,
         toRect,
-        size: Math.max(46, itemNode.size + 2),
+        size: Math.max(58, Math.round(itemNode.size * 1.38)),
         durationMs: 360,
         onArrive: finalize,
       });
@@ -524,6 +524,7 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
               const dragTilt = isDraggingThis ? dragState.tilt : 0;
               const sprite = BREAKFAST_SPRITES[item.id];
               const itemNode = getNode(item.id);
+              const spriteSize = Math.round(itemNode.size * 1.38);
               const { style: nodeStyle, animClass } = getNodeVisualStyle(itemNode);
 
               const finishBreakfastPointer = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -604,45 +605,47 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
                   onPointerCancel={finishBreakfastPointer}
                   style={{
                     ...nodeStyle,
+                    filter: undefined,
                     zIndex: isDraggingThis ? 90 : isSelected ? 35 : (nodeStyle.zIndex ?? 20),
-                    width: `${itemNode.size + 10}px`,
-                    height: `${itemNode.size + 10}px`,
+                    width: `${spriteSize + 10}px`,
+                    height: `${spriteSize + 10}px`,
                     willChange: isDraggingThis ? 'transform' : undefined,
                     transform: isDraggingThis
                       ? `translate3d(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px), 0) scale(1.25) rotate(${dragTilt.toFixed(1)}deg)`
                       : nodeStyle.transform,
                     touchAction: 'none',
                   }}
-                  className={`absolute rounded-full flex flex-col items-center justify-center focus:outline-none ${
+                  className={`absolute flex flex-col items-center justify-center focus:outline-none ${
                     isDraggingThis
-                      ? 'toy-3d-dragging cursor-grabbing transition-none'
+                      ? 'cursor-grabbing transition-none'
                       : isSelected
-                      ? 'ring-4 ring-[#FAD47B] bg-[#FFFDF7]/75 scale-110 cursor-grab transition-spring'
-                      : 'hover:scale-110 toy-3d-shadow cursor-pointer transition-spring'
+                      ? 'scale-112 cursor-grab transition-spring'
+                      : 'hover:scale-110 cursor-pointer transition-spring'
                   }`}
                 >
+                  {!isDraggingThis && (
+                    <span className="asset-twinkle-spark top-0.5 right-0.5" />
+                  )}
                   <img
                     src={itemNode.sprite || sprite.src}
                     alt={itemNode.label || sprite.alt}
                     draggable={false}
-                    style={{ width: `${itemNode.size}px`, height: `${itemNode.size}px` }}
+                    style={{ width: `${spriteSize}px`, height: `${spriteSize}px` }}
                     className={`object-contain transition-all duration-300 ${
-                      !item.ready ? 'brightness-95 scale-95' : 'brightness-105 scale-100'
-                    } ${isDraggingThis ? '' : animClass}`}
+                      isDraggingThis || isSelected
+                        ? 'asset-sparkle-glow-active'
+                        : 'asset-sparkle-glow'
+                    } ${!item.ready ? 'brightness-95 scale-95' : 'brightness-105 scale-100'} ${
+                      isDraggingThis ? '' : animClass
+                    }`}
                   />
                   {!item.ready ? (
-                    <div className="relative z-10 -mt-1.5 animate-gentle-bob">
-                      <div className="scene-beacon-ring" />
-                      <div className="scene-action-pill-gold scene-shimmer px-2.5 py-0.5 flex items-center gap-1">
-                        <Star3DIcon className="w-3.5 h-3.5" />
-                        <span className="text-[10.5px] font-black whitespace-nowrap">
-                          {item.stepBadge}
-                        </span>
-                      </div>
+                    <div className="absolute -top-1 -right-1 z-20 w-5 h-5 scene-medallion flex items-center justify-center animate-gentle-bob">
+                      <Star3DIcon className="w-3.5 h-3.5" />
                     </div>
                   ) : (
-                    <div className="relative z-10 -mt-1.5 scene-action-pill-mint px-2.5 py-0.5 flex items-center gap-0.5">
-                      <span className="text-[10px] font-black whitespace-nowrap">Tepsiye ✓</span>
+                    <div className="absolute -top-0.5 -right-0.5 z-20 w-4 h-4 rounded-full bg-[#48A175] border border-white text-white text-[9px] font-black flex items-center justify-center shadow-sm">
+                      ✓
                     </div>
                   )}
                 </button>
@@ -662,9 +665,9 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
         )}
 
         {/* ============================================================
-            FOREGROUND: WOODEN BREAKFAST TRAY WITH STORYBOOK BREAKFAST ITEMS
+            FOREGROUND: ENLARGED WOODEN BREAKFAST TRAY WITH STORYBOOK ITEMS
            ============================================================ */}
-        <div className="relative z-20 shrink-0 px-3 pb-2.5 pt-1.5 bg-gradient-to-t from-[#7A4E2D]/35 to-transparent">
+        <div className="relative z-20 shrink-0 px-2.5 pb-2.5 pt-2 bg-gradient-to-t from-[#7A4E2D]/42 to-transparent">
           <div
             ref={trayRef}
             onClick={() => {
@@ -672,109 +675,109 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
                 attemptPlateItem(selectedItem);
               }
             }}
-            className={`w-full soft-3d-card bg-gradient-to-b from-[#E8B882] to-[#B8824A] border-[2.5px] p-2 flex items-center justify-around cursor-pointer transition-spring ${
+            className={`w-full min-h-[126px] soft-3d-card bg-gradient-to-b from-[#E8B882] to-[#B8824A] border-[3px] px-3 py-2.5 flex items-center justify-around gap-2.5 cursor-pointer transition-spring ${
               isTrayHovered
-                ? 'scale-105 -translate-y-1.5 border-[#3E3242] ring-4 ring-[#FAD47B] shadow-[0_14px_24px_rgba(245,204,126,0.9)]'
+                ? 'scale-105 -translate-y-1.5 border-[#7C4710] ring-4 ring-[#FAD47B] shadow-[0_14px_24px_rgba(245,204,126,0.9)]'
                 : celebratingTray
                 ? 'scale-[1.03] border-[#52AD82] shadow-[0_12px_22px_rgba(138,209,176,0.85)]'
                 : 'border-[#8C5B32]'
             }`}
           >
-            {/* Porcelain Breakfast Plate Holding Plated Storybook Illustrations */}
-            <div className="relative w-40 h-20 rounded-[50%] bg-[#FFFDF8] border-2 border-[#3A2E3F] shadow-inner flex items-center justify-center p-1.5">
-              <div className="absolute inset-1.5 rounded-[50%] border border-dashed border-[#E6DCD0] pointer-events-none" />
-              <div className="grid grid-cols-2 gap-1 items-center justify-items-center w-full h-full z-10 px-3">
+            {/* Porcelain Breakfast Plate Holding Enlarged Storybook Illustrations */}
+            <div className="relative flex-1 max-w-[244px] h-[104px] rounded-[50%] bg-[#FFFDF8] border-[2.5px] border-[#7C4710] shadow-inner flex items-center justify-center p-2">
+              <div className="absolute inset-2 rounded-[50%] border border-dashed border-[#E6DCD0] pointer-events-none" />
+              <div className="grid grid-cols-2 gap-1.5 items-center justify-items-center w-full h-full z-10 px-4">
                 {/* Slot 1: Toast */}
-                <div className="w-10 h-8 flex items-center justify-center">
+                <div className="w-14 h-11 flex items-center justify-center">
                   {platedItems.includes('toast') ? (
                     <img
                       src={BREAKFAST_SPRITES.toast.src}
                       alt="Kızarmış Ekmek"
                       draggable={false}
                       style={{
-                        width: `${trayPlateSizeNode.size}px`,
-                        height: `${trayPlateSizeNode.size}px`,
+                        width: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
+                        height: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
                       }}
                       className="object-contain drop-shadow-sm"
                     />
                   ) : (
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#F2EAE0]" />
+                    <div className="w-4 h-4 rounded-full bg-[#EFE5D6]" />
                   )}
                 </div>
 
                 {/* Slot 2: Egg */}
-                <div className="w-10 h-8 flex items-center justify-center">
+                <div className="w-14 h-11 flex items-center justify-center">
                   {platedItems.includes('egg') ? (
                     <img
                       src={BREAKFAST_SPRITES.egg.src}
                       alt="Sahanda Yumurta"
                       draggable={false}
                       style={{
-                        width: `${trayPlateSizeNode.size}px`,
-                        height: `${trayPlateSizeNode.size}px`,
+                        width: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
+                        height: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
                       }}
                       className="object-contain drop-shadow-sm"
                     />
                   ) : (
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#F2EAE0]" />
+                    <div className="w-4 h-4 rounded-full bg-[#EFE5D6]" />
                   )}
                 </div>
 
                 {/* Slot 3: Cheese & Olives */}
-                <div className="w-10 h-8 flex items-center justify-center">
+                <div className="w-14 h-11 flex items-center justify-center">
                   {platedItems.includes('cheese-olives') ? (
                     <img
                       src={BREAKFAST_SPRITES['cheese-olives'].src}
                       alt="Peynir ve Zeytin"
                       draggable={false}
                       style={{
-                        width: `${trayPlateSizeNode.size}px`,
-                        height: `${trayPlateSizeNode.size}px`,
+                        width: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
+                        height: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
                       }}
                       className="object-contain drop-shadow-sm"
                     />
                   ) : (
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#F2EAE0]" />
+                    <div className="w-4 h-4 rounded-full bg-[#EFE5D6]" />
                   )}
                 </div>
 
                 {/* Slot 4: Tomato & Cucumber */}
-                <div className="w-10 h-8 flex items-center justify-center">
+                <div className="w-14 h-11 flex items-center justify-center">
                   {platedItems.includes('tomato-cucumber') ? (
                     <img
                       src={BREAKFAST_SPRITES['tomato-cucumber'].src}
                       alt="Domates ve Salatalık"
                       draggable={false}
                       style={{
-                        width: `${trayPlateSizeNode.size}px`,
-                        height: `${trayPlateSizeNode.size}px`,
+                        width: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
+                        height: `${Math.round(trayPlateSizeNode.size * 1.52)}px`,
                       }}
                       className="object-contain drop-shadow-sm"
                     />
                   ) : (
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#F2EAE0]" />
+                    <div className="w-4 h-4 rounded-full bg-[#EFE5D6]" />
                   )}
                 </div>
               </div>
             </div>
 
             {/* Milk Pitcher / Filled Milk Glass Slot on Right Side of Tray */}
-            <div className="relative w-16 h-18 flex items-center justify-center">
+            <div className="relative w-24 h-24 flex items-center justify-center shrink-0">
               {platedItems.includes('milk-pitcher') ? (
                 <img
                   src={BREAKFAST_SPRITES['milk-pitcher'].src}
                   alt="Taze Süt Sürahisi"
                   draggable={false}
                   style={{
-                    width: `${Math.round(trayPlateSizeNode.size * 1.35)}px`,
-                    height: `${Math.round(trayPlateSizeNode.size * 1.35)}px`,
+                    width: `${Math.round(trayPlateSizeNode.size * 2.05)}px`,
+                    height: `${Math.round(trayPlateSizeNode.size * 2.05)}px`,
                   }}
-                  className="object-contain drop-shadow-[0_4px_8px_rgba(38,24,14,0.38)]"
+                  className="object-contain drop-shadow-[0_5px_10px_rgba(38,24,14,0.4)]"
                 />
               ) : (
-                <div className="w-12 h-16 rounded-xl border-2 border-dashed border-[#FFFDF8]/75 bg-[#FFFDF8]/25 flex flex-col items-center justify-center gap-0.5">
-                  <span className="w-3 h-3 rounded-full bg-[#FFFDF8]/60" />
-                  <Bell3DIcon className="w-4 h-4 opacity-45" />
+                <div className="w-18 h-22 rounded-2xl border-2 border-dashed border-[#FFFDF8]/80 bg-[#FFFDF8]/25 flex flex-col items-center justify-center gap-1">
+                  <span className="w-4 h-4 rounded-full bg-[#FFFDF8]/65" />
+                  <Bell3DIcon className="w-6 h-6 opacity-50" />
                 </div>
               )}
             </div>
@@ -791,24 +794,23 @@ export const BreakfastPrepMission: React.FC<BreakfastPrepMissionProps> = ({
               <Star3DIcon className="w-13 h-13 animate-pulse" />
               <Star3DIcon className="w-10 h-10 animate-bounce" />
             </div>
+            <h3 className="z-10 text-2xl font-extrabold text-[#4A2D12] mt-1">Afiyet Olsun! 🎉</h3>
             <div className="my-2 z-10">
               <AlienCharacter mood="cheering" className="w-32 h-32" />
             </div>
-            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-3">
-              <Star3DIcon className="w-8 h-8 animate-spin" />
-              <span className="text-xl font-black text-[#2A5C45]">➜</span>
-              <Rocket3DIcon className="w-9 h-9 animate-bounce" />
+            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-2.5">
+              <Star3DIcon className="w-7 h-7 animate-spin" />
+              <span className="font-storybook text-lg font-extrabold text-[#1E5C3E]">
+                +{mission.fuelReward} Yıldız Yakıtı!
+              </span>
             </div>
             <button
               type="button"
               onClick={() => onCompleteMission(mission.fuelReward)}
-              className="z-10 w-full py-4 px-6 storybook-cta-btn scene-shimmer font-black text-2xl flex items-center justify-center gap-3"
+              className="z-10 w-full py-3.5 px-6 storybook-cta-btn scene-shimmer text-xl flex items-center justify-center gap-2.5"
             >
-              <Rocket3DIcon className="w-8 h-8" />
-              <Star3DIcon className="w-8 h-8" />
-              <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
-                <path d="M7 5.5v13l11-6.5-11-6.5z" />
-              </svg>
+              <Rocket3DIcon className="w-7 h-7" />
+              <span>Yakıtı Götür!</span>
             </button>
           </div>
         </div>
