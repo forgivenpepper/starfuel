@@ -58,7 +58,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         </button>
       )}
 
-      {/* Main 3D Glass & Watercolor Star-Fuel Capsule */}
+      {/* Main Minimal Star-Fuel Capsule */}
       <div
         onClick={onOpenMap}
         role="button"
@@ -66,13 +66,13 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') onOpenMap();
         }}
-        className="flex-1 soft-3d-pill bg-white border-2 border-[#E8C882] px-2 py-1 flex items-center gap-2 cursor-pointer hover:brightness-102 active:scale-[0.99] transition"
+        className="flex-1 soft-3d-pill bg-white border border-[#EAE0CE] px-2 py-1 flex items-center gap-2 cursor-pointer hover:bg-[#FFFDF8] active:scale-[0.99] transition"
         title="Yolculuk Haritasını Gör"
       >
-        {/* 3D Glowing Star Medallion */}
+        {/* Star Medallion */}
         <div
-          className={`relative w-9 h-9 rounded-full bg-gradient-to-b from-[#FFF3B8] via-[#FAD06C] to-[#E29B38] border-2 border-[#6B4E2E] shadow-[0_4px_10px_rgba(226,155,56,0.45),inset_0_2px_4px_#FFFFFF] flex items-center justify-center shrink-0 transition-transform duration-300 ${
-            isCharging ? 'scale-115 animate-gentle-bob' : ''
+          className={`relative w-8 h-8 rounded-full bg-gradient-to-b from-[#FDE28A] to-[#F3BA40] border border-[#D99B24] shadow-sm flex items-center justify-center shrink-0 transition-transform duration-300 ${
+            isCharging ? 'scale-110 animate-gentle-bob' : ''
           }`}
         >
           <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none">
@@ -129,10 +129,10 @@ export const FuelBar: React.FC<FuelBarProps> = ({
 
         {/* Destination Home Planet Mini Emblem */}
         <div
-          className={`w-8 h-8 rounded-full border-2 border-[#3E3242] flex items-center justify-center shrink-0 shadow-sm transition-transform ${
+          className={`w-8 h-8 rounded-full border border-[#6BC496] flex items-center justify-center shrink-0 transition-transform ${
             percentage >= 100
               ? 'bg-[#8CE8B8] scale-110 animate-gentle-bob'
-              : 'bg-[#D6F2E2]'
+              : 'bg-[#E6F8EE]'
           }`}
         >
           <svg viewBox="0 0 36 36" className="w-5 h-5" fill="none">

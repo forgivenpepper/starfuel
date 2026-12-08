@@ -12,18 +12,26 @@ interface GalaxyPortalProps {
 
 const GALAXY_SPHERE_GRADIENTS: Record<GalaxyId, string> = {
   'ev-isleri':
-    'radial-gradient(circle at 30% 25%, #8D7AE0 0%, #48378E 52%, #1C1442 94%)',
+    'radial-gradient(circle at 32% 24%, #DFD4FF 0%, #9F8CF2 48%, #6B56D6 94%)',
   'el-lezzeti':
-    'radial-gradient(circle at 30% 25%, #F2A85C 0%, #9E5026 52%, #33171B 94%)',
+    'radial-gradient(circle at 32% 24%, #FFF1BA 0%, #FFB864 48%, #E97E3B 94%)',
   'carsi-saglik':
-    'radial-gradient(circle at 30% 25%, #6DC2E3 0%, #2B7091 52%, #122E47 94%)',
+    'radial-gradient(circle at 32% 24%, #D2F8FF 0%, #5AC8F5 48%, #2E95CF 94%)',
   'masal-gece':
-    'radial-gradient(circle at 30% 25%, #AA74ED 0%, #522E8F 52%, #1B113D 94%)',
+    'radial-gradient(circle at 32% 24%, #F8D4FF 0%, #C684F8 48%, #854AD6 94%)',
+};
+
+const GALAXY_RING_COLORS: Record<GalaxyId, { main: string; highlight: string }> = {
+  'ev-isleri': { main: '#FFD970', highlight: '#FFF9DE' },
+  'el-lezzeti': { main: '#FFF0A8', highlight: '#FFFFFF' },
+  'carsi-saglik': { main: '#9DF0C8', highlight: '#FFFFFF' },
+  'masal-gece': { main: '#FFD584', highlight: '#FFFDF0' },
 };
 
 /**
- * 3D Volumetric Watercolor Galaxy Portal Sphere with Bespoke Nebula Palette,
- * Wrapping Orbital Rings, Zero-Gravity Floating Motion & Storybook Ribbon!
+ * Bright, Glossy 2.5D Illustrated Kids-App Galaxy Portal Orb
+ * Matches our Welcome Splash aesthetic: smooth lineless pastel spheres,
+ * crisp white rim, clean glowing orbital ring, focal sprite & minimal pill title.
  */
 export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
   galaxy,
@@ -35,6 +43,8 @@ export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
   const isAllDone = totalCount > 0 && completedCount >= totalCount;
   const sphereGradient =
     GALAXY_SPHERE_GRADIENTS[galaxy.id] || GALAXY_SPHERE_GRADIENTS['ev-isleri'];
+  const ringColors =
+    GALAXY_RING_COLORS[galaxy.id] || GALAXY_RING_COLORS['ev-isleri'];
 
   return (
     <button
@@ -44,132 +54,104 @@ export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
       className="group relative flex flex-col items-center focus:outline-none transition-transform duration-300 ease-out hover:scale-108 active:scale-95 cursor-pointer animate-zero-g-float"
       aria-label={galaxy.title}
     >
-      {/* 3D Galaxy Sphere + Wrapping Saturn Accretion Ring */}
+      {/* 2.5D Glossy Candy Planet Sphere + Smooth Tilted Orbital Ring */}
       <div className="relative flex items-center justify-center w-36 h-28 sm:w-40 sm:h-30">
-        {/* Volumetric Outer Nebula Halo */}
+        {/* Soft Luminous Pastel Halo */}
         <div
-          className="absolute w-30 h-30 rounded-full blur-2xl opacity-80 animate-pulse-ring transition-opacity"
-          style={{ background: galaxy.portalTheme.glow }}
+          className="absolute w-28 h-28 rounded-full blur-2xl opacity-75 animate-pulse-ring transition-opacity"
+          style={{ background: isAllDone ? 'rgba(116, 232, 168, 0.72)' : galaxy.portalTheme.glow }}
         />
 
-        {/* BACK HALF of 3D Tilted Orbital Ring */}
+        {/* BACK HALF of Smooth 2.5D Tilted Ring */}
         <svg
           viewBox="0 0 200 150"
           className="absolute inset-0 w-full h-full pointer-events-none"
           fill="none"
         >
-          <g transform="rotate(-15 100 75)" filter="url(#wc-paint)">
+          <g transform="rotate(-14 100 75)">
             <path
-              d="M 12 75 A 88 26 0 0 1 188 75"
-              stroke={galaxy.portalTheme.primary}
-              strokeWidth="12"
+              d="M 14 75 A 86 24 0 0 1 186 75"
+              stroke={ringColors.main}
+              strokeWidth="10"
               strokeLinecap="round"
               opacity="0.72"
-            />
-            <path
-              d="M 20 75 A 80 20 0 0 1 180 75"
-              stroke={galaxy.portalTheme.secondary}
-              strokeWidth="5"
-              strokeDasharray="14 10"
-              strokeLinecap="round"
-              opacity="0.9"
             />
           </g>
         </svg>
 
-        {/* 3D VOLUMETRIC WATERCOLOR GALAXY SPHERE */}
+        {/* GLOSSY 2.5D PASTEL PLANET SPHERE */}
         <div
-          className="relative w-24 h-24 sm:w-26 sm:h-26 rounded-full flex items-center justify-center overflow-hidden transition-transform duration-500"
+          className="relative w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300"
           style={{
             background: sphereGradient,
-            boxShadow: `0 16px 30px rgba(8, 5, 24, 0.78),
-              inset -7px -10px 18px rgba(10, 6, 28, 0.72),
-              inset 6px 6px 14px rgba(255, 250, 232, 0.52),
-              0 0 24px ${galaxy.portalTheme.glow},
-              0 0 0 3px ${isAllDone ? '#7ED9A6' : '#FCE4A2'}`,
+            boxShadow: `0 14px 26px rgba(52, 42, 118, 0.34),
+              inset -6px -10px 16px rgba(42, 30, 96, 0.24),
+              inset 5px 6px 14px rgba(255, 255, 255, 0.56),
+              0 0 0 3px ${isAllDone ? '#7CE5AF' : '#FFFFFF'}`,
           }}
         >
-          {/* Swirling Inner Starlight Ring */}
-          <div className="absolute inset-1.5 rounded-full border border-dashed border-[#FFF7D6]/45 animate-spin-slow" />
-
-          {/* Composite Hand-Painted Storybook Vignette */}
-          <div className="relative z-10 w-20 h-20 flex items-center justify-center">
-            <img
-              src={galaxy.vignetteSprites.left}
-              alt=""
-              draggable={false}
-              className="absolute -left-1 bottom-2 w-10 h-10 object-contain -rotate-12 drop-shadow-md"
-            />
-            <img
-              src={galaxy.vignetteSprites.right}
-              alt=""
-              draggable={false}
-              className="absolute -right-1 top-1.5 w-10 h-10 object-contain rotate-12 drop-shadow-md"
-            />
-            <img
-              src={galaxy.vignetteSprites.main}
-              alt={galaxy.title}
-              draggable={false}
-              className="relative z-10 w-13 h-13 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.52)]"
-            />
-          </div>
-
-          {/* 3D Glass Sphere Top-Left Specular Crescent Highlight */}
+          {/* Soft Inner Specular Highlight */}
           <div
-            className="pointer-events-none absolute top-1.5 left-2.5 w-9 h-4 rounded-full bg-white/42 blur-[0.5px]"
-            style={{ transform: 'rotate(-28deg)' }}
+            className="pointer-events-none absolute top-2 left-3 w-10 h-4 rounded-full bg-white/55 blur-[0.5px]"
+            style={{ transform: 'rotate(-26deg)' }}
+          />
+          <div className="pointer-events-none absolute top-6 left-3 w-2.5 h-2.5 rounded-full bg-white/55" />
+
+          {/* Clean Focal Storybook Sprite */}
+          <img
+            src={galaxy.vignetteSprites.main}
+            alt={galaxy.title}
+            draggable={false}
+            className="relative z-10 w-16 h-16 object-contain drop-shadow-[0_8px_12px_rgba(40,28,90,0.3)] group-hover:scale-108 transition-transform duration-300"
           />
         </div>
 
-        {/* FRONT HALF of 3D Tilted Orbital Ring */}
+        {/* FRONT HALF of Smooth 2.5D Tilted Ring */}
         <svg
           viewBox="0 0 200 150"
           className="absolute inset-0 w-full h-full pointer-events-none z-20"
           fill="none"
         >
-          <g transform="rotate(-15 100 75)" filter="url(#wc-paint)">
+          <g transform="rotate(-14 100 75)">
             <path
-              d="M 188 75 A 88 26 0 0 1 12 75"
-              stroke={galaxy.portalTheme.ringColor}
-              strokeWidth="10"
+              d="M 186 75 A 86 24 0 0 1 14 75"
+              stroke={ringColors.main}
+              strokeWidth="9"
+              strokeLinecap="round"
+              opacity="0.92"
+            />
+            <path
+              d="M 176 76 A 76 19 0 0 1 26 76"
+              stroke={ringColors.highlight}
+              strokeWidth="3"
               strokeLinecap="round"
               opacity="0.88"
             />
-            <path
-              d="M 180 75 A 80 20 0 0 1 20 75"
-              stroke="#FFFDF7"
-              strokeWidth="3.5"
-              strokeDasharray="16 12"
-              strokeLinecap="round"
-              opacity="0.95"
-            />
-            <circle cx="152" cy="95" r="4.5" fill="#FFF9E6" stroke="#3E3242" strokeWidth="1.5" />
+            <circle cx="156" cy="92" r="4.5" fill="#FFFFFF" />
           </g>
         </svg>
 
-        {/* Top-Right Level Star Counter Badge */}
+        {/* Clean Top-Right Star Counter Pill */}
         <div
-          className={`absolute top-0 right-1 z-30 px-2 py-0.5 rounded-full border-2 border-[#3E3242] shadow-md flex items-center gap-0.5 text-[10px] font-black ${
+          className={`absolute top-0 right-1 z-30 px-2.5 py-0.5 rounded-full border shadow-sm flex items-center gap-1 text-[11px] font-bold ${
             isAllDone
-              ? 'bg-gradient-to-b from-[#DDF7E8] to-[#7ED9A6] text-[#174A31]'
-              : 'bg-[#FFFDF7] text-[#5C3D1E]'
+              ? 'bg-[#E8FAF0] border-[#6BC496] text-[#154A30]'
+              : 'bg-white/96 border-[#EAE4F8] text-[#3B3066]'
           }`}
         >
-          <span>{isAllDone ? '👑' : `${completedCount}/${totalCount}`}</span>
+          <span>{isAllDone ? 'Tamam' : `${completedCount}/${totalCount}`}</span>
           <Star3DIcon className="w-3.5 h-3.5" />
         </div>
       </div>
 
-      {/* Crisp Storybook Galaxy Name Ribbon */}
+      {/* Clean Minimal Pill Ribbon Under Orb */}
       <div
-        className={`-mt-2 z-30 px-4 py-1.5 shadow-lg flex items-center gap-1.5 transition-transform ${
-          isAllDone
-            ? 'scene-action-pill-mint'
-            : 'scene-action-pill'
+        className={`-mt-2 z-30 px-4 py-1.5 flex items-center gap-1.5 transition-transform ${
+          isAllDone ? 'scene-action-pill-mint' : 'scene-action-pill'
         }`}
       >
         <span className="text-sm leading-none">{galaxy.emoji}</span>
-        <span className="font-storybook text-[13px] font-extrabold whitespace-nowrap tracking-tight">
+        <span className="font-storybook text-[13px] font-bold whitespace-nowrap">
           {galaxy.shortTitle}
         </span>
       </div>

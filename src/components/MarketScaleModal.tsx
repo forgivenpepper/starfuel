@@ -410,7 +410,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D162C]/70 backdrop-blur-sm p-3.5 select-none">
-      <div className="w-full max-w-[388px] soft-3d-card bg-white border-[4px] border-[#EBC97C] px-4 pt-3.5 pb-4 flex flex-col items-center relative overflow-visible animate-pop-in">
+      <div className="w-full max-w-[388px] soft-3d-card bg-white border border-[#EDE1C8] px-4 pt-4 pb-4 flex flex-col items-center relative overflow-visible animate-pop-in">
         {/* Cold-Press Watercolor Paper Grain Across Modal Card */}
         <svg
           className="pointer-events-none absolute inset-0 w-full h-full rounded-[26px] opacity-[0.10] mix-blend-multiply"
@@ -454,7 +454,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Kapat"
-                className="w-9 h-9 rounded-full bg-[#FCE4E8] border-2 border-[#D97E90] text-[#7A2234] font-black text-sm flex items-center justify-center hover:bg-[#F8CCD4] active:scale-90 transition shadow-sm"
+                className="w-9 h-9 rounded-full bg-[#FFF5F6] border border-[#F2BCC7] text-[#9F2442] font-bold text-sm flex items-center justify-center hover:bg-[#FDE6EA] active:scale-95 transition"
               >
                 ✕
               </button>
@@ -906,9 +906,9 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
           <button
             type="button"
             onClick={onCompleteWeighing}
-            className="relative z-10 w-full mt-3 py-3.5 px-5 storybook-mint-btn scene-shimmer text-lg flex items-center justify-center gap-2 animate-pop-in"
+            className="relative z-10 w-full mt-3 py-3.5 px-5 storybook-mint-btn text-[16px] flex items-center justify-center gap-2 animate-pop-in"
           >
-            <Star3DIcon className="w-6 h-6" />
+            <Star3DIcon className="w-5 h-5" />
             <span>Harika! Sepete Koy</span>
           </button>
         )}

@@ -554,13 +554,13 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
               type="button"
               disabled={pageIndex === 0}
               onClick={() => handleTurnPage(Math.max(0, pageIndex - 1))}
-              className={`px-4 py-2.5 text-sm font-extrabold flex items-center gap-1.5 transition ${
+              className={`px-4 py-2 text-[14px] font-bold flex items-center gap-1.5 transition ${
                 pageIndex === 0
-                  ? 'rounded-full bg-[#EFE6D6]/70 border-2 border-[#D4C3A8] text-[#9E8C72] opacity-45'
+                  ? 'rounded-full bg-[#F5EFE4] border border-[#E6DAC4] text-[#A89882] opacity-55'
                   : 'storybook-secondary-btn'
               }`}
             >
-              <span>◀</span>
+              <span className="text-xs opacity-75">←</span>
               <span>Geri</span>
             </button>
 
@@ -571,10 +571,10 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
                   key={p.id || idx}
                   type="button"
                   onClick={() => handleTurnPage(idx)}
-                  className={`h-3.5 rounded-full transition-all ${
+                  className={`h-2.5 rounded-full transition-all ${
                     idx === pageIndex
-                      ? 'w-8 bg-[#E59838] border-2 border-[#7C4710]'
-                      : 'w-3.5 bg-[#D9C29C] hover:bg-[#C4A676]'
+                      ? 'w-7 bg-[#E59D2C]'
+                      : 'w-2.5 bg-[#E0D2BC] hover:bg-[#CBB799]'
                   }`}
                   aria-label={`Sayfa ${idx + 1}`}
                 />
@@ -586,19 +586,19 @@ export const RoomStoryBookletModal: React.FC<RoomStoryBookletModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleTurnPage(pageIndex + 1)}
-                className="px-4 py-2.5 scene-action-pill-gold text-sm font-extrabold flex items-center gap-1.5"
+                className="px-4 py-2 scene-action-pill-gold text-[14px] font-bold flex items-center gap-1.5"
               >
                 <span>İleri</span>
-                <span>▶</span>
+                <span className="text-xs opacity-75">→</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 storybook-mint-btn text-sm font-extrabold flex items-center gap-1.5"
+                className="px-4 py-2 storybook-mint-btn rounded-full text-[14px] font-bold flex items-center gap-1.5"
               >
-                <Star3DIcon className="w-5 h-5" />
-                <span>Bitti!</span>
+                <Star3DIcon className="w-4 h-4" />
+                <span>Bitti</span>
               </button>
             )}
           </div>

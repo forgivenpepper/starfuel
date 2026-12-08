@@ -274,36 +274,42 @@ export const App: React.FC = () => {
       <main
         className={`relative w-full ${
           isEditMode ? 'h-[50dvh] lg:h-[92dvh]' : 'h-[100dvh] sm:h-[92dvh]'
-        } sm:max-h-[860px] sm:max-w-[445px] bg-gradient-to-b from-[#1A1833] via-[#222042] to-[#2B264D] sm:rounded-[42px] sm:border-[5px] sm:border-white sm:shadow-[0_28px_80px_rgba(4,2,16,0.9),0_0_45px_rgba(184,169,255,0.18)] flex flex-col overflow-hidden transition-all`}
+        } sm:max-h-[860px] sm:max-w-[445px] ${
+          isLayeredCosmosActive
+            ? 'bg-gradient-to-b from-[#8A9AF8] via-[#A3AEFA] to-[#C8C3FA]'
+            : 'bg-gradient-to-b from-[#1A1833] via-[#222042] to-[#2B264D]'
+        } sm:rounded-[42px] sm:border-[5px] sm:border-white sm:shadow-[0_28px_80px_rgba(4,2,16,0.9),0_0_45px_rgba(184,169,255,0.18)] flex flex-col overflow-hidden transition-all`}
       >
-        {/* Cold-Press Watercolor Paper Grain Overlay */}
-        <PaperTextureOverlay />
+        {/* Cold-Press Watercolor Paper Grain Overlay (Only on Watercolor Mission Rooms) */}
+        {!isLayeredCosmosActive && <PaperTextureOverlay />}
 
-        {/* Visual Icon-First 3D Star Fuel Bar (with Integrated Back, Map & Level Editor Toggle) */}
-        <FuelBar
-          fuel={fuel}
-          maxFuel={missionDB.maxFuel}
-          isCharging={isCharging}
-          isMuted={isMuted}
-          onToggleMute={handleToggleMute}
-          onOpenMap={() => {
-            soundEngine.playPickup();
-            handleOpenMap('map');
-          }}
-          showHomeButton={currentScreen !== 'space-base' && !isExitingGalaxy}
-          onBackToBase={handleBackNavigation}
-          isEditMode={isEditMode}
-          onToggleEditMode={() => {
-            setShowWelcomeIntro(false);
-            setIsEditMode((prev) => {
-              const next = !prev;
-              if (next && currentScreen === 'galaxy-levels') {
-                setCurrentScreen('space-base');
-              }
-              return next;
-            });
-          }}
-        />
+        {/* Visual Icon-First Star Fuel Bar (Floats cleanly over bright sky on Space Base / Galaxies!) */}
+        <div className={isLayeredCosmosActive ? 'absolute inset-x-0 top-0 z-30' : 'relative z-30'}>
+          <FuelBar
+            fuel={fuel}
+            maxFuel={missionDB.maxFuel}
+            isCharging={isCharging}
+            isMuted={isMuted}
+            onToggleMute={handleToggleMute}
+            onOpenMap={() => {
+              soundEngine.playPickup();
+              handleOpenMap('map');
+            }}
+            showHomeButton={currentScreen !== 'space-base' && !isExitingGalaxy}
+            onBackToBase={handleBackNavigation}
+            isEditMode={isEditMode}
+            onToggleEditMode={() => {
+              setShowWelcomeIntro(false);
+              setIsEditMode((prev) => {
+                const next = !prev;
+                if (next && currentScreen === 'galaxy-levels') {
+                  setCurrentScreen('space-base');
+                }
+                return next;
+              });
+            }}
+          />
+        </div>
 
         {/* Active Screen Stage */}
         {isLayeredCosmosActive ? (

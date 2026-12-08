@@ -23,44 +23,37 @@
   }
 }
 
-/* Boutique Storybook Gold Embossed Title */
+/* Refined Warm Storybook Gold Title */
 .storybook-title-gold {
   font-family: 'Baloo 2', 'Nunito', sans-serif;
-  background: linear-gradient(180deg, #FFFDF5 0%, #FFE799 52%, #F5B445 100%);
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFEBA8 56%, #F4BA4E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 0 rgba(58, 34, 18, 0.82))
-          drop-shadow(0 8px 18px rgba(255, 210, 100, 0.4));
+  filter: drop-shadow(0 2px 0 rgba(48, 28, 12, 0.52))
+          drop-shadow(0 8px 18px rgba(255, 214, 118, 0.28));
 }
 
-/* Solid Crisp White Elevated Storybook Surface (Zero Transparency!) */
+/* Crisp Pure White Minimal Elevated Surfaces */
 .cosmic-glass {
   background: #FFFFFF;
   box-shadow:
-    0 12px 26px -6px rgba(14, 10, 36, 0.36),
-    0 3px 8px -2px rgba(14, 10, 36, 0.2),
-    inset 0 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -3px 6px rgba(215, 198, 172, 0.28);
+    0 10px 24px -6px rgba(15, 12, 34, 0.24),
+    0 2px 6px -1px rgba(15, 12, 34, 0.12);
 }
 
-/* AAA Boutique 3D Pure White Storybook Surfaces & Tactile Bevels */
 .soft-3d-pill {
   border-radius: 9999px;
   box-shadow:
-    0 10px 24px -5px rgba(14, 9, 34, 0.38),
-    0 3px 8px -2px rgba(14, 9, 34, 0.22),
-    inset 0 2px 3px rgba(255, 255, 255, 0.98),
-    inset 0 -3px 6px rgba(196, 168, 130, 0.24);
+    0 8px 20px -6px rgba(15, 12, 34, 0.26),
+    0 2px 6px -1px rgba(15, 12, 34, 0.12);
 }
 
 .soft-3d-card {
-  border-radius: 30px;
+  border-radius: 24px;
   box-shadow:
-    0 22px 48px -10px rgba(10, 6, 30, 0.48),
-    0 6px 14px -3px rgba(10, 6, 30, 0.24),
-    inset 0 2px 4px rgba(255, 255, 255, 0.98),
-    inset 0 -4px 10px rgba(200, 174, 140, 0.22);
+    0 20px 44px -12px rgba(12, 9, 32, 0.36),
+    0 4px 12px -2px rgba(12, 9, 32, 0.14);
 }
 
 /* Physical 3D Toy Object Drop Shadow on the 3D Room Floor */
@@ -502,318 +495,261 @@
 }
 
 /* ============================================================================
-   AAA BOUTIQUE 3D ENAMEL-WATERCOLOR STORYBOOK INTERACTIVE BUTTON SYSTEM
-   Curved top gloss highlight (::before), subtle inner cream bevel ring,
-   deep sculpted 3D tactile base ledge, smooth shimmer sweep (::after),
-   and spring-press depression physics.
+   MINIMAL, REFINED & READABLE STORYBOOK BUTTON & BADGE SYSTEM
+   Clean soft surfaces, subtle hairline borders, crisp high-contrast Turkish
+   typography (Baloo 2 + Nunito), zero plastic sheen or visual clutter.
    ============================================================================ */
 .scene-action-pill,
 .scene-action-pill-gold,
 .scene-action-pill-mint,
 .scene-action-pill-rose,
-.storybook-cta-btn,
-.storybook-mint-btn,
 .storybook-secondary-btn {
   font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
   position: relative;
-  overflow: hidden;
   border-radius: 9999px;
-  isolation: isolate;
-  letter-spacing: 0.015em;
-  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
   transition:
-    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease,
-    filter 180ms ease;
+    background-color 160ms ease,
+    filter 160ms ease;
 }
 
-.scene-action-pill::before,
-.scene-action-pill-gold::before,
-.scene-action-pill-mint::before,
-.scene-action-pill-rose::before,
-.storybook-cta-btn::before,
-.storybook-mint-btn::before,
-.storybook-secondary-btn::before {
-  content: '';
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 2px;
-  height: 46%;
-  border-radius: 9999px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.14) 100%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.scene-action-pill > *,
-.scene-action-pill-gold > *,
-.scene-action-pill-mint > *,
-.scene-action-pill-rose > *,
-.storybook-cta-btn > *,
-.storybook-mint-btn > *,
-.storybook-secondary-btn > * {
+.storybook-cta-btn,
+.storybook-mint-btn {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
   position: relative;
-  z-index: 1;
+  border-radius: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    filter 160ms ease;
 }
 
-/* 1. Warm Ivory-Parchment Tactile Pill */
+/* 1. Clean Warm Ivory Pill */
 .scene-action-pill {
-  background: linear-gradient(180deg, #FFFDF9 0%, #FFF4D4 58%, #F4D284 100%);
-  border: 2px solid #B67A24;
-  color: #4A2D12;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  background: #FFFFFF;
+  border: 1.5px solid #E6D6BC;
+  color: #362516;
   box-shadow:
-    0 4px 0 #8F5C17,
-    0 9px 18px rgba(42, 22, 8, 0.34),
-    inset 0 0 0 1.5px rgba(255, 253, 244, 0.78),
-    inset 0 -2px 3px rgba(182, 122, 36, 0.24);
+    0 2px 0 #DECBB0,
+    0 6px 14px rgba(28, 19, 12, 0.14);
 }
 
 .scene-action-pill:hover,
 .group:hover .scene-action-pill {
-  filter: brightness(1.04);
-  transform: translateY(-1.5px) scale(1.03);
+  background: #FFFDF8;
+  transform: translateY(-1px);
   box-shadow:
-    0 5.5px 0 #8F5C17,
-    0 13px 22px rgba(42, 22, 8, 0.38),
-    inset 0 0 0 1.5px rgba(255, 253, 244, 0.9),
-    inset 0 -2px 3px rgba(182, 122, 36, 0.22);
+    0 3px 0 #DECBB0,
+    0 9px 18px rgba(28, 19, 12, 0.18);
 }
 
 .scene-action-pill:active,
 .group:active .scene-action-pill {
-  transform: translateY(3px) scale(0.96);
+  transform: translateY(1.5px) scale(0.98);
   box-shadow:
-    0 1px 0 #8F5C17,
-    0 3px 8px rgba(42, 22, 8, 0.28),
-    inset 0 1px 3px rgba(143, 92, 23, 0.25);
+    0 1px 0 #DECBB0,
+    0 3px 8px rgba(28, 19, 12, 0.12);
 }
 
-/* 2. Radiant Honey-Brass Primary Action Pill */
+/* 2. Refined Warm Amber-Honey Primary Pill */
 .scene-action-pill-gold {
-  background: linear-gradient(180deg, #FFF6BE 0%, #FBD263 48%, #E59626 100%);
-  border: 2px solid #7A4610;
-  color: #3B2108;
-  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.78);
+  background: linear-gradient(180deg, #FDE28A 0%, #F5BE42 100%);
+  border: 1.5px solid #DA9B24;
+  color: #2E1B08;
   box-shadow:
-    0 4.5px 0 #8B4F10,
-    0 11px 22px rgba(229, 150, 38, 0.48),
-    0 5px 12px rgba(42, 22, 6, 0.34),
-    inset 0 0 0 1.5px rgba(255, 252, 232, 0.72),
-    inset 0 -3px 4px rgba(164, 92, 14, 0.28);
+    0 2.5px 0 #CE8F1D,
+    0 7px 16px rgba(218, 155, 36, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .scene-action-pill-gold:hover,
 .group:hover .scene-action-pill-gold {
-  filter: brightness(1.05);
-  transform: translateY(-1.5px) scale(1.04);
+  filter: brightness(1.03);
+  transform: translateY(-1px);
   box-shadow:
-    0 6px 0 #8B4F10,
-    0 14px 26px rgba(235, 162, 42, 0.56),
-    0 6px 14px rgba(42, 22, 6, 0.36),
-    inset 0 0 0 1.5px rgba(255, 253, 240, 0.85);
+    0 3.5px 0 #CE8F1D,
+    0 10px 20px rgba(218, 155, 36, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .scene-action-pill-gold:active,
 .group:active .scene-action-pill-gold {
-  transform: translateY(3.5px) scale(0.95);
+  transform: translateY(1.5px) scale(0.98);
   box-shadow:
-    0 1px 0 #8B4F10,
-    0 4px 10px rgba(42, 22, 6, 0.32),
-    inset 0 1px 3px rgba(122, 70, 16, 0.32);
+    0 1px 0 #CE8F1D,
+    0 3px 8px rgba(46, 27, 8, 0.16);
 }
 
-/* 3. Emerald-Mint Completed / Ready Pill */
+/* 3. Fresh Calm Mint Completed Pill */
 .scene-action-pill-mint {
-  background: linear-gradient(180deg, #F4FEF8 0%, #CDF3DF 55%, #8AD6B0 100%);
-  border: 2px solid #2D7D57;
+  background: linear-gradient(180deg, #E8FAF0 0%, #C4EED7 100%);
+  border: 1.5px solid #6BC496;
   color: #154A30;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 3.5px 0 #256848,
-    0 8px 16px rgba(28, 96, 62, 0.28),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.75),
-    inset 0 -2px 3px rgba(45, 125, 87, 0.22);
+    0 2px 0 #58B484,
+    0 6px 14px rgba(21, 74, 48, 0.14);
 }
 
 .scene-action-pill-mint:hover,
 .group:hover .scene-action-pill-mint {
-  transform: translateY(-1px) scale(1.03);
+  transform: translateY(-1px);
 }
 
-/* 4. Gentle Pastel Rose Decoy Tag */
+/* 4. Gentle Coral-Rose Status Pill */
 .scene-action-pill-rose {
-  background: linear-gradient(180deg, #FFF9FC 0%, #FDE2EE 60%, #F6BDD5 100%);
-  border: 1.8px solid #C45E84;
-  color: #741B40;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-  box-shadow:
-    0 3px 0 #A5496C,
-    0 6px 12px rgba(116, 27, 64, 0.22),
-    inset 0 0 0 1.2px rgba(255, 255, 255, 0.75);
+  background: #FFF1F3;
+  border: 1.5px solid #F0B6C2;
+  color: #9A2641;
+  box-shadow: 0 4px 10px rgba(154, 38, 65, 0.12);
 }
 
-/* 5. Circular Sculpted 3D Storybook Medallion */
+/* 4b. Minimal Readable Alert Badge (e.g. Yakıt Az!, %10) */
+.storybook-badge-alert {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  background: #FFF5F6;
+  border: 1.5px solid #F2BCC7;
+  color: #9F2442;
+  border-radius: 9999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  box-shadow:
+    0 6px 14px rgba(18, 12, 36, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 5. Clean Minimal Circular Medallion */
 .scene-medallion {
   position: relative;
-  overflow: hidden;
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 24%, #FFFFFF 0%, #FFF6DA 52%, #F1C96D 100%);
-  border: 2.5px solid #9E6218;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF5DC 100%);
+  border: 1.5px solid #E3BF72;
   box-shadow:
-    0 4.5px 0 #7E4B0E,
-    0 11px 22px rgba(44, 24, 8, 0.36),
-    0 0 18px rgba(255, 214, 102, 0.62),
-    inset 0 0 0 1.8px rgba(255, 253, 244, 0.85),
-    inset 0 -3px 5px rgba(164, 98, 22, 0.25);
+    0 2.5px 0 #D4AC5A,
+    0 7px 16px rgba(34, 22, 10, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
-    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease;
-}
-
-.scene-medallion::before {
-  content: '';
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 4px;
-  height: 36%;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 100%);
-  pointer-events: none;
 }
 
 .scene-medallion:hover,
 .group:hover .scene-medallion {
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-1.5px) scale(1.04);
   box-shadow:
-    0 6px 0 #7E4B0E,
-    0 15px 26px rgba(44, 24, 8, 0.4),
-    0 0 24px rgba(255, 214, 102, 0.78),
-    inset 0 0 0 1.8px rgba(255, 253, 244, 0.94);
+    0 3.5px 0 #D4AC5A,
+    0 10px 20px rgba(34, 22, 10, 0.22);
 }
 
 .scene-medallion:active,
 .group:active .scene-medallion {
-  transform: translateY(3px) scale(0.92);
+  transform: translateY(1.5px) scale(0.95);
   box-shadow:
-    0 1px 0 #7E4B0E,
-    0 4px 10px rgba(44, 24, 8, 0.28),
-    inset 0 1px 3px rgba(126, 75, 14, 0.28);
+    0 1px 0 #D4AC5A,
+    0 3px 8px rgba(34, 22, 10, 0.14);
 }
 
-/* 6. Large Hero Storybook Modal Primary CTA Button (Chunky & Kid-Friendly) */
+/* 6. Refined Minimal Hero Primary CTA Button (Warm Honey Gold) */
 .storybook-cta-btn {
-  background: linear-gradient(180deg, #FFF7C8 0%, #FCD365 46%, #EB9B2A 100%);
-  border: 3px solid #7C4710;
-  color: #3E2208;
-  font-weight: 800;
-  text-shadow: 0 1px 0 rgba(255, 250, 224, 0.88);
+  background: linear-gradient(180deg, #FDE38E 0%, #F4BC43 100%);
+  border: 1.5px solid #D99B24;
+  color: #2B1A08;
   box-shadow:
-    0 6px 0 #945412,
-    0 14px 28px rgba(235, 155, 42, 0.45),
-    0 6px 14px rgba(32, 18, 6, 0.3),
-    inset 0 0 0 2px rgba(255, 253, 238, 0.78),
-    inset 0 -4px 6px rgba(152, 82, 12, 0.24);
+    0 3px 0 #CA8D1B,
+    0 10px 22px rgba(217, 155, 36, 0.26),
+    0 3px 8px rgba(28, 18, 8, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
 }
 
 .storybook-cta-btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.03);
+  transform: translateY(-1px);
   box-shadow:
-    0 8px 0 #945412,
-    0 18px 34px rgba(235, 155, 42, 0.54),
-    0 8px 16px rgba(32, 18, 6, 0.34),
-    inset 0 0 0 2px rgba(255, 254, 244, 0.9);
+    0 4px 0 #CA8D1B,
+    0 14px 26px rgba(217, 155, 36, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .storybook-cta-btn:active {
-  transform: translateY(4px) scale(0.97);
+  transform: translateY(2px) scale(0.985);
   box-shadow:
-    0 1.5px 0 #945412,
-    0 5px 12px rgba(32, 18, 6, 0.28),
-    inset 0 2px 4px rgba(110, 62, 14, 0.28);
+    0 1px 0 #CA8D1B,
+    0 4px 10px rgba(28, 18, 8, 0.14);
 }
 
-/* 6b. Playful Mint-Green Kid CTA Button */
+/* 6b. Refined Minimal Emerald-Mint CTA Button */
 .storybook-mint-btn {
-  background: linear-gradient(180deg, #DBFCEB 0%, #8AE0B4 48%, #4FB882 100%);
-  border: 3px solid #246846;
-  color: #123D27;
-  font-weight: 800;
-  text-shadow: 0 1px 0 rgba(238, 255, 246, 0.84);
+  background: linear-gradient(180deg, #86E3B4 0%, #4CC587 100%);
+  border: 1.5px solid #35A56D;
+  color: #0F3B24;
   box-shadow:
-    0 6px 0 #266E4A,
-    0 14px 26px rgba(79, 184, 130, 0.42),
-    0 6px 14px rgba(18, 52, 34, 0.28),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.76),
-    inset 0 -4px 6px rgba(36, 104, 70, 0.22);
+    0 3px 0 #2E9762,
+    0 10px 20px rgba(53, 165, 109, 0.24),
+    0 3px 8px rgba(15, 59, 36, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .storybook-mint-btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.03);
+  transform: translateY(-1px);
   box-shadow:
-    0 8px 0 #266E4A,
-    0 18px 32px rgba(79, 184, 130, 0.5),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+    0 4px 0 #2E9762,
+    0 14px 24px rgba(53, 165, 109, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .storybook-mint-btn:active {
-  transform: translateY(4px) scale(0.97);
+  transform: translateY(2px) scale(0.985);
   box-shadow:
-    0 1.5px 0 #266E4A,
-    0 4px 10px rgba(18, 52, 34, 0.26);
+    0 1px 0 #2E9762,
+    0 4px 10px rgba(15, 59, 36, 0.14);
 }
 
-/* 6c. Soft Pillowy Cream Secondary Button */
+/* 6c. Crisp Minimal White Secondary Button */
 .storybook-secondary-btn {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7E4 58%, #F4DFB4 100%);
-  border: 2.5px solid #B67D2C;
-  color: #4A2D12;
-  font-weight: 800;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8C2;
+  color: #382717;
   box-shadow:
-    0 4.5px 0 #94601B,
-    0 9px 18px rgba(42, 22, 8, 0.22),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+    0 2px 0 #DFCEB4,
+    0 6px 14px rgba(28, 19, 12, 0.12);
 }
 
 .storybook-secondary-btn:hover {
-  filter: brightness(1.03);
-  transform: translateY(-1.5px) scale(1.02);
+  background: #FFFDF8;
+  transform: translateY(-1px);
   box-shadow:
-    0 6px 0 #94601B,
-    0 12px 22px rgba(42, 22, 8, 0.26),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.96);
+    0 3px 0 #DFCEB4,
+    0 9px 18px rgba(28, 19, 12, 0.16);
 }
 
 .storybook-secondary-btn:active {
-  transform: translateY(3px) scale(0.96);
+  transform: translateY(1.5px) scale(0.98);
   box-shadow:
-    0 1px 0 #94601B,
-    0 3px 8px rgba(42, 22, 8, 0.2);
+    0 1px 0 #DFCEB4,
+    0 3px 8px rgba(28, 19, 12, 0.1);
 }
 
-/* 7. Step Number Crest Inside Multi-Step Scene Buttons */
+/* 7. Clean Step Number Crest Inside Multi-Step Scene Buttons */
 .scene-step-crest {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF2CC 100%);
-  border: 1.5px solid #9E6218;
-  color: #5C3610;
-  font-size: 10.5px;
-  font-weight: 900;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 1.5px 2px rgba(92, 54, 16, 0.25);
+  background: #FFFFFF;
+  border: 1.5px solid #D9A23A;
+  color: #5A3510;
+  font-size: 11px;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -821,14 +757,14 @@
 @keyframes beacon-ring {
   0% {
     transform: scale(0.86);
-    opacity: 0.78;
+    opacity: 0.72;
   }
   70% {
-    transform: scale(1.36);
+    transform: scale(1.32);
     opacity: 0;
   }
   100% {
-    transform: scale(1.36);
+    transform: scale(1.32);
     opacity: 0;
   }
 }
@@ -838,44 +774,214 @@
   position: absolute;
   inset: -4px;
   border-radius: 9999px;
-  border: 2.5px solid #FFE07D;
-  box-shadow: 0 0 12px rgba(255, 214, 102, 0.65);
-  animation: beacon-ring 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  border: 2px solid #FFE07D;
+  box-shadow: 0 0 10px rgba(255, 214, 102, 0.55);
+  animation: beacon-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* 9. Sculpted 3-Stage Top Storybook Ribbon */
+/* 9. Clean Minimal 3-Stage Top Storybook Ribbon */
 .scene-stage-ribbon {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
-  border: 2px solid #E5C278;
+  background: #FFFFFF;
+  border: 1.5px solid #EADBC2;
   box-shadow:
-    0 3px 0 rgba(180, 126, 46, 0.36),
-    0 8px 18px rgba(28, 16, 8, 0.24),
-    inset 0 2px 1px rgba(255, 255, 255, 0.96);
+    0 2px 0 rgba(196, 168, 126, 0.32),
+    0 6px 14px rgba(24, 16, 8, 0.14);
 }
 
-.scene-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 44%;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.68) 50%,
-    transparent 100%
-  );
-  animation: shimmer-sweep 3.2s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 2;
+/* Subtle disabled shimmer class kept as no-op for clean minimal aesthetic */
+.scene-shimmer {
+  /* Intentionally minimal: no distracting light sweeps over readable text */
+}
+
+/* Radiant Golden Sky Play Button & Compact Listen Pill (Welcome Splash Screen) */
+@keyframes sky-gold-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 22px rgba(255, 224, 108, 0.72),
+      0 0 44px rgba(255, 198, 64, 0.34),
+      0 4px 0 #CE8614,
+      0 10px 22px rgba(68, 44, 12, 0.26),
+      inset 0 2px 3px rgba(255, 255, 255, 0.82);
+  }
+  50% {
+    box-shadow:
+      0 0 32px rgba(255, 232, 130, 0.96),
+      0 0 60px rgba(255, 206, 76, 0.52),
+      0 4px 0 #CE8614,
+      0 12px 26px rgba(68, 44, 12, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.92);
+  }
+}
+
+.sky-play-btn {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #FFF7BA 0%, #FFD452 50%, #F2A51E 100%);
+  border: 2px solid #FFF2B8;
+  color: #3A2206;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  animation: sky-gold-glow 2.6s ease-in-out infinite;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
+}
+
+.sky-play-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.sky-play-btn:active {
+  transform: translateY(2px) scale(0.96);
+}
+
+.sky-listen-btn {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  color: #34265E;
+  font-weight: 700;
+  box-shadow:
+    0 3px 0 rgba(162, 152, 206, 0.45),
+    0 8px 20px rgba(56, 46, 122, 0.2);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+.sky-listen-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+/* ============================================================================
+   LIVELY CANONICAL ZUMI POSE CHOREOGRAPHY (Squash & Stretch + Expressive Variety)
+   ============================================================================ */
+@keyframes zumi-pose-wave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1, 1);
+  }
+  25% {
+    transform: translate3d(0, -4px, 0) rotate(3.5deg) scale(0.98, 1.02);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(-1deg) scale(1.02, 0.98);
+  }
+  75% {
+    transform: translate3d(0, -3px, 0) rotate(-4deg) scale(0.99, 1.01);
+  }
+}
+
+@keyframes zumi-pose-hop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+  14% {
+    transform: translate3d(0, 3px, 0) scale(1.08, 0.91) rotate(-2deg);
+  }
+  42% {
+    transform: translate3d(0, -14px, 0) scale(0.94, 1.07) rotate(5deg);
+  }
+  66% {
+    transform: translate3d(0, 2px, 0) scale(1.06, 0.94) rotate(-2deg);
+  }
+  82% {
+    transform: translate3d(0, -4px, 0) scale(0.98, 1.02) rotate(1.5deg);
+  }
+}
+
+@keyframes zumi-pose-peek {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translate3d(4px, -3px, 0) rotate(8.5deg) scale(1.03);
+  }
+  65% {
+    transform: translate3d(-3px, -2px, 0) rotate(-6.5deg) scale(1.02);
+  }
+}
+
+@keyframes zumi-pose-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4.5deg);
+  }
+}
+
+@keyframes zumi-pose-giggle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(-2px, -4px, 0) scale(1.05, 0.95) rotate(-7deg);
+  }
+  36% {
+    transform: translate3d(2px, -7px, 0) scale(0.96, 1.05) rotate(7deg);
+  }
+  54% {
+    transform: translate3d(-2px, -4px, 0) scale(1.05, 0.95) rotate(-5deg);
+  }
+  72% {
+    transform: translate3d(2px, -6px, 0) scale(0.97, 1.04) rotate(5deg);
+  }
+}
+
+@keyframes zumi-pose-hero {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+  }
+  45% {
+    transform: translate3d(2px, -8px, 0) rotate(5deg) scale(1.06);
+  }
+}
+
+.zumi-pose-wave {
+  transform-origin: bottom center;
+  animation: zumi-pose-wave 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zumi-pose-hop {
+  transform-origin: bottom center;
+  animation: zumi-pose-hop 1.45s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  will-change: transform;
+}
+
+.zumi-pose-peek {
+  transform-origin: bottom center;
+  animation: zumi-pose-peek 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zumi-pose-float {
+  transform-origin: center center;
+  animation: zumi-pose-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zumi-pose-giggle {
+  transform-origin: bottom center;
+  animation: zumi-pose-giggle 1.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zumi-pose-hero {
+  transform-origin: bottom center;
+  animation: zumi-pose-hero 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sky-listen-btn:active {
+  transform: translateY(1.5px) scale(0.96);
 }
 
 .scene-drop-pod {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF4 100%);
+  background: #FFFFFF;
   box-shadow:
-    0 5px 0 rgba(108, 68, 30, 0.42),
-    0 12px 22px rgba(25, 15, 10, 0.44),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.96),
-    inset 0 -3px 6px rgba(212, 184, 146, 0.28);
+    0 3px 0 rgba(164, 134, 96, 0.32),
+    0 10px 20px rgba(24, 15, 10, 0.24);
 }
 
 /* ============================================================================

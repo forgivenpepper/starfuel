@@ -85,9 +85,9 @@ export const GALAXIES: GalaxyConfig[] = [
   },
   {
     id: 'carsi-saglik',
-    title: 'Çarşı & Sağlık Galaksisi',
-    shortTitle: 'Çarşı & Sağlık',
-    subtitle: 'Mahalle Marketi, Çiftlik Mandırası & Fırın',
+    title: 'Çarşı ve Sağlık Galaksisi',
+    shortTitle: 'Çarşı ve Sağlık',
+    subtitle: 'Mahalle Marketi, Çiftlik Mandırası ve Fırın',
     emoji: '🛒',
     introVoice:
       'Çarşı ve Sağlık Galaksisine hoş geldin! Mahalle marketinde, çiftlik mandırasında ve sıcacık fırında en sağlıklı yiyecekleri seçeceğiz!',
@@ -111,9 +111,9 @@ export const GALAXIES: GalaxyConfig[] = [
   },
   {
     id: 'masal-gece',
-    title: 'Masal & Gece Galaksisi',
-    shortTitle: 'Masal & Gece',
-    subtitle: 'Uyku Rutini, Masal Kütüphanesi & Roket',
+    title: 'Masal ve Gece Galaksisi',
+    shortTitle: 'Masal ve Gece',
+    subtitle: 'Uyku Rutini, Masal Kütüphanesi ve Roket',
     emoji: '🌙',
     introVoice:
       'Masal ve Gece Galaksisine hoş geldin! Uyku öncesi oda hazırlığı, masal kütüphanesi keşfi ve Pırıltı Yedi roketinin yıldız yolculuğu seni bekliyor!',

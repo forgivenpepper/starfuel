@@ -1,10 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { GALAXIES, GalaxyConfig, GalaxyId } from '../data/galaxies';
 import { GalaxyPortal } from './GalaxyPortal';
-import { AlienCharacter, SpaceshipIllustration } from './illustrations/SpaceIllustrations';
+import { AlienCharacter, ZumiPose } from './illustrations/SpaceIllustrations';
 import {
-  Heart3DIcon,
-  HomePlanet3DIcon,
   Rocket3DIcon,
   Star3DIcon,
   Storybook3DIcon,
@@ -91,9 +89,13 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
   const bgVisual = getSceneBackgroundStyle(sceneDef.atmosphere);
   const zumiNode = getNode('zumi-base');
   const shipNode = getNode('ship-base');
+  const [tapPose, setTapPose] = useState<ZumiPose | null>(null);
 
   const handleTapZumiVoice = () => {
     soundEngine.playPickup();
+    const playfulPoses: ZumiPose[] = ['hop', 'giggle', 'hero', 'peek'];
+    setTapPose(playfulPoses[Math.floor(Math.random() * playfulPoses.length)]);
+    setTimeout(() => setTapPose(null), 2400);
     if (fuelPercent >= 100) {
       soundEngine.speakTurkish(
         'Yaşasın! Yakıtımız doldu! Haritaya dokun, Ev Gezegenime uçalım!'
@@ -143,15 +145,19 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
           transition: cameraTransition,
           willChange: 'transform, opacity',
         }}
-        className="relative flex-1 flex flex-col justify-between px-3.5 pb-3 pt-1 overflow-hidden"
+        className="relative flex-1 flex flex-col justify-between px-3.5 pb-3 pt-[60px] overflow-hidden"
       >
-      {/* High-Resolution 3D Watercolor-Gouache Floating Asteroid & Nebula Cosmos Painting */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Full-Bleed Bright 2.5D Pastel Illustrated Cosmos Backdrop + Floating Meadow Landing Island */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#8D9BF6]">
         <img
-          src={sceneDef.backgroundUrl || '/assets/space-base-3d.jpg'}
+          src={
+            sceneDef.backgroundUrl && sceneDef.backgroundUrl !== '/assets/space-base-3d.jpg'
+              ? sceneDef.backgroundUrl
+              : '/assets/welcome-story-backdrop.jpg?v=2'
+          }
           alt={sceneDef.title}
           style={bgVisual.imgStyle}
-          className="w-full h-full object-bottom scale-[1.02] transition-all duration-300"
+          className="w-full h-full object-cover object-center transition-all duration-300"
         />
         {bgVisual.tintOpacity > 0 && (
           <div
@@ -162,9 +168,92 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
             className="absolute inset-0 pointer-events-none transition-all duration-300"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#131129]/45 via-transparent to-[#141028]/35" />
 
-        {/* Animated Twinkling Starfield & Gentle Shooting Star */}
+        {/* Lush 2.5D Lineless Floating Cloud-Meadow Landing Island for Zumi & Pırıltı-7 */}
+        <svg
+          viewBox="0 0 440 270"
+          preserveAspectRatio="xMidYMax slice"
+          className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[36%]"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="hubGrassGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stopColor="#B8F07A" />
+              <stop offset="52%" stopColor="#7AD66A" />
+              <stop offset="100%" stopColor="#4CAF65" />
+            </linearGradient>
+            <linearGradient id="hubPadGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stopColor="#FFF7DC" />
+              <stop offset="100%" stopColor="#F2D79B" />
+            </linearGradient>
+            <linearGradient id="hubCloudGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E6DEFA" />
+            </linearGradient>
+            <linearGradient id="hubCrystalGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stopColor="#D6FFFF" />
+              <stop offset="55%" stopColor="#6CE5D8" />
+              <stop offset="100%" stopColor="#3BB3B8" />
+            </linearGradient>
+          </defs>
+
+          {/* Soft under-island shadow */}
+          <ellipse cx="220" cy="238" rx="188" ry="26" fill="#7D72B8" opacity="0.24" />
+
+          {/* Main Lush Rounded Meadow Island Hilltop */}
+          <ellipse cx="220" cy="182" rx="194" ry="74" fill="url(#hubGrassGrad)" />
+          <ellipse cx="220" cy="170" rx="164" ry="48" fill="#C9F58E" opacity="0.45" />
+
+          {/* Warm Sandstone Circular Landing Pad for Pırıltı-7 & Zumi */}
+          <ellipse cx="242" cy="178" rx="92" ry="30" fill="#D5B274" opacity="0.5" />
+          <ellipse cx="242" cy="174" rx="88" ry="28" fill="url(#hubPadGrad)" />
+          <ellipse
+            cx="242"
+            cy="174"
+            rx="68"
+            ry="20"
+            stroke="#E5C072"
+            strokeWidth="2.5"
+            strokeDasharray="8 6"
+            opacity="0.7"
+          />
+
+          {/* Glowing Aqua Star Crystals on Left */}
+          <g transform="translate(52, 134)">
+            <polygon points="14,0 24,18 20,38 6,38 2,18" fill="url(#hubCrystalGrad)" />
+            <polygon points="14,0 24,18 14,38" fill="#FFFFFF" opacity="0.28" />
+            <polygon points="28,12 36,24 33,40 22,40 20,24" fill="url(#hubCrystalGrad)" />
+          </g>
+
+          {/* Cute Pink & Yellow Wildflowers */}
+          <g>
+            <circle cx="98" cy="166" r="5" fill="#FF94B8" />
+            <circle cx="98" cy="166" r="2" fill="#FFF3A8" />
+            <circle cx="116" cy="192" r="4.5" fill="#FFE07D" />
+            <circle cx="116" cy="192" r="1.8" fill="#FFFFFF" />
+            <circle cx="354" cy="164" r="5" fill="#FF94B8" />
+            <circle cx="354" cy="164" r="2" fill="#FFF3A8" />
+            <circle cx="332" cy="194" r="4.5" fill="#FFE07D" />
+            <circle cx="332" cy="194" r="1.8" fill="#FFFFFF" />
+          </g>
+
+          {/* Cozy Golden Star Lantern on Right */}
+          <g transform="translate(362, 114)">
+            <rect x="8" y="20" width="5" height="44" rx="2.5" fill="#D99B3A" />
+            <path d="M10.5 22 C10.5 10, 26 10, 26 20" stroke="#D99B3A" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <circle cx="26" cy="27" r="11" fill="#FFE88A" opacity="0.45" />
+            <rect x="20" y="20" width="12" height="14" rx="5" fill="#FFF4B8" stroke="#D99B3A" strokeWidth="2" />
+          </g>
+
+          {/* Fluffy Pastel Lavender-Cream Clouds Framing Bottom Corners */}
+          <circle cx="36" cy="242" r="54" fill="url(#hubCloudGrad)" />
+          <circle cx="102" cy="256" r="46" fill="url(#hubCloudGrad)" />
+          <circle cx="342" cy="258" r="48" fill="url(#hubCloudGrad)" />
+          <circle cx="408" cy="240" r="56" fill="url(#hubCloudGrad)" />
+          <ellipse cx="220" cy="268" rx="150" ry="34" fill="url(#hubCloudGrad)" />
+        </svg>
+
+        {/* Gentle Sparkle Stars & Subtle Shooting Star */}
         {COSMOS_TWINKLES.map((st, idx) => (
           <div
             key={idx}
@@ -176,25 +265,25 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
               animationDelay: st.delay,
               animationDuration: st.dur,
             }}
-            className="absolute rounded-full bg-[#FFF8CE] shadow-[0_0_8px_#FFE07D] animate-twinkle"
+            className="absolute rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)] animate-twinkle"
           />
         ))}
         <div
-          style={{ left: '16%', top: '14%', animationDelay: '1.8s' }}
-          className="absolute w-16 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#FFF7C8] to-white animate-shooting-star"
+          style={{ left: '16%', top: '16%', animationDelay: '1.8s' }}
+          className="absolute w-16 h-[2px] rounded-full bg-gradient-to-r from-transparent via-white to-white animate-shooting-star"
         />
       </div>
 
-      {/* Winding Golden Constellation Paths Connecting the 4 Galaxies */}
+      {/* Delicate Luminous Dotted Sky Trails Connecting the 4 Floating Galaxies */}
       <svg
         viewBox="0 0 400 680"
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-0 w-full h-full z-10"
       >
-        <g opacity="0.62">
+        <g opacity="0.58">
           <path
-            d="M 112 180 C 165 142, 235 142, 288 180"
-            stroke="#FFE07D"
+            d="M 112 205 C 165 170, 235 170, 288 205"
+            stroke="#FFFFFF"
             strokeWidth="3"
             strokeDasharray="6 10"
             strokeLinecap="round"
@@ -202,53 +291,35 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
             className="animate-star-flow"
           />
           <path
-            d="M 108 335 C 165 305, 235 305, 292 335"
-            stroke="#B9D8F2"
-            strokeWidth="2.6"
+            d="M 108 355 C 165 326, 235 326, 292 355"
+            stroke="#FFF4BD"
+            strokeWidth="2.8"
             strokeDasharray="6 10"
             strokeLinecap="round"
             fill="none"
             className="animate-star-flow"
           />
           <path
-            d="M 112 195 C 98 250, 98 290, 108 330"
-            stroke="#D6C4FF"
+            d="M 112 218 C 98 272, 98 310, 108 350"
+            stroke="#FFFFFF"
             strokeWidth="2.4"
             strokeDasharray="5 9"
             strokeLinecap="round"
             fill="none"
           />
           <path
-            d="M 288 195 C 302 250, 302 290, 292 330"
-            stroke="#FAD47B"
+            d="M 288 218 C 302 272, 302 310, 292 350"
+            stroke="#FFFFFF"
             strokeWidth="2.4"
             strokeDasharray="5 9"
             strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M 200 540 C 200 450, 155 400, 115 350"
-            stroke="#FFE07D"
-            strokeWidth="2.2"
-            strokeDasharray="5 9"
-            strokeLinecap="round"
-            opacity="0.65"
-            fill="none"
-          />
-          <path
-            d="M 200 540 C 200 450, 245 400, 285 350"
-            stroke="#FFE07D"
-            strokeWidth="2.2"
-            strokeDasharray="5 9"
-            strokeLinecap="round"
-            opacity="0.65"
             fill="none"
           />
         </g>
       </svg>
 
       {/* ============================================================
-          TOP INTERACTIVE SKY-JOURNEY BRIDGE (Solid White Storybook Pill)
+          CLEAN MINIMAL JOURNEY STRIP (Frosted White Pill + Story Trigger)
          ============================================================ */}
       <div className="relative z-20 flex items-center justify-between gap-2 pt-0.5">
         <button
@@ -257,15 +328,15 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
             soundEngine.playPickup();
             onOpenMap('map');
           }}
-          className="flex-1 soft-3d-pill bg-white hover:bg-[#FFFDF7] active:scale-[0.99] border-2 border-[#E8C882] px-3 py-1.5 flex items-center justify-between gap-1.5 transition"
+          className="flex-1 soft-3d-pill bg-white/95 hover:bg-white active:scale-[0.99] border border-[#EAE4F8] px-3 py-1.5 flex items-center justify-between gap-2 transition"
           title="Zumi'nin Ev Yolculuğu Haritasını Aç"
         >
           <div className="flex items-center gap-1 shrink-0">
-            <Rocket3DIcon className="w-6 h-6" />
+            <Rocket3DIcon className="w-5 h-5" />
           </div>
 
           <div className="flex-1 flex items-center justify-evenly px-1 relative">
-            <div className="absolute inset-x-2 h-0.5 border-b-2 border-dashed border-[#E5B85C]/70" />
+            <div className="absolute inset-x-2 h-0.5 border-b-2 border-dashed border-[#DFD6F2]" />
             {Array.from({ length: totalBridgeStars }).map((_, idx) => {
               const isLit = idx < litBridgeStars;
               const isCurrentShipNode = idx === litBridgeStars - 1;
@@ -274,25 +345,29 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
                   key={idx}
                   className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-500 ${
                     isCurrentShipNode
-                      ? 'bg-[#FFE07D] border-2 border-[#3E3242] scale-120 shadow-[0_0_10px_rgba(250,208,102,0.85)]'
+                      ? 'bg-[#FFE58A] border-2 border-[#E59D2C] scale-115 shadow-[0_0_10px_rgba(255,214,96,0.75)]'
                       : isLit
-                      ? 'bg-[#FFF0B8] border border-[#D49A3A]'
-                      : 'bg-[#F3EFE6] border border-[#DDD3C1]'
+                      ? 'bg-[#FFF5CC] border border-[#EBC76E]'
+                      : 'bg-[#F4F1FA] border border-[#E2DCF0]'
                   }`}
                 >
                   {isLit ? (
-                    <Star3DIcon className="w-4 h-4" />
+                    <Star3DIcon className="w-3.5 h-3.5" />
                   ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C7B9A5]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8C0DB]" />
                   )}
                 </div>
               );
             })}
           </div>
 
-          <div className="relative flex items-center gap-1 bg-[#E6FAEE] border-2 border-[#68C496] rounded-full px-2 py-0.5 shrink-0 shadow-sm">
-            <HomePlanet3DIcon className="w-7 h-7" />
-            <Heart3DIcon className="w-4 h-4" />
+          <div className="relative flex items-center gap-1 bg-[#EBFBF2] border border-[#ADE8C9] rounded-full px-2 py-0.5 shrink-0">
+            <img
+              src="/assets/sprites/welcome-planet-2d.png"
+              alt="Ev Gezegeni"
+              draggable={false}
+              className="w-6 h-6 object-contain"
+            />
           </div>
         </button>
 
@@ -303,10 +378,10 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
             onOpenMap('story');
           }}
           aria-label="Zumi'nin Hikâyesini İzle ve Dinle"
-          className="w-11 h-11 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center shadow-md shrink-0 transition"
+          className="w-10 h-10 storybook-secondary-btn flex items-center justify-center shrink-0"
           title="Zumi'nin Hikâyesi"
         >
-          <Storybook3DIcon className="w-6 h-6" />
+          <Storybook3DIcon className="w-5 h-5" />
         </button>
       </div>
 
@@ -375,23 +450,21 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
 
       <div className="flex-1" />
 
-      {/* Alien Zumi Positioned via SceneLayoutStore */}
+      {/* Ultra-Detailed Canonical Zumi Standing on Meadow Landing Island with Lively Poses */}
       <button
         type="button"
         onClick={handleTapZumiVoice}
         style={{
           left: `${zumiNode.x}%`,
           top: `${zumiNode.y}%`,
-          width: `${zumiNode.size}px`,
-          height: `${zumiNode.size}px`,
+          width: `${Math.round(zumiNode.size * 1.08)}px`,
+          height: `${Math.round(zumiNode.size * 1.08)}px`,
           transform: `translate(-50%, -50%) rotate(${zumiNode.rotation}deg)`,
         }}
-        className={`absolute z-20 flex flex-col items-center justify-center focus:outline-none cursor-pointer ${
-          isCharging || fuelPercent >= 100 ? 'animate-bounce' : ' hover:scale-105 transition'
-        }`}
+        className="absolute z-20 flex flex-col items-center justify-center focus:outline-none cursor-pointer hover:scale-105 transition"
         title="Zumi'yi Dinle"
       >
-        <div className="pointer-events-none absolute bottom-1 w-[75%] h-4 rounded-full bg-[#120C28]/55 blur-[3px]" />
+        <div className="pointer-events-none absolute bottom-1 w-[68%] h-4 rounded-full bg-[#2E5E38]/32 blur-[3px]" />
         <AlienCharacter
           mood={
             isCharging || fuelPercent >= 100
@@ -400,33 +473,40 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
               ? 'excited'
               : 'normal'
           }
-          className="w-full h-full drop-shadow-[0_12px_10px_rgba(18,12,38,0.6)] relative z-10"
+          pose={tapPose ?? (isCharging || fuelPercent >= 100 ? 'hop' : 'auto')}
+          className="w-full h-full relative z-10"
         />
       </button>
 
-      {/* Pırıltı-7 Spaceship Positioned via SceneLayoutStore */}
+      {/* Ultra-Detailed 2.5D Illustrated Pırıltı-7 Rocket on Landing Pad */}
       <div
         style={{
           left: `${shipNode.x}%`,
           top: `${shipNode.y}%`,
-          width: `${shipNode.size}px`,
-          height: `${shipNode.size}px`,
+          width: `${Math.round(shipNode.size * 1.06)}px`,
+          height: `${Math.round(shipNode.size * 1.06)}px`,
           transform: `translate(-50%, -50%) rotate(${shipNode.rotation}deg)`,
         }}
         className="absolute z-20 flex flex-col items-center justify-center"
       >
-        <div className="pointer-events-none absolute bottom-1.5 w-[80%] h-5 rounded-full bg-[#120C28]/60 blur-[4px]" />
-        <SpaceshipIllustration
-          fuelPercent={fuelPercent}
-          isCharging={isCharging}
-          className="w-full h-full drop-shadow-[0_14px_12px_rgba(18,12,38,0.65)] relative z-10"
+        {isCharging && (
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-[#FFE28A]/55 blur-2xl animate-pulse" />
+        )}
+        <div className="pointer-events-none absolute bottom-1.5 w-[72%] h-4 rounded-full bg-[#4A3B22]/28 blur-[3px]" />
+        <img
+          src="/assets/sprites/welcome-rocket-2d.png?v=2"
+          alt="Pırıltı-7 Uzay Gemisi"
+          draggable={false}
+          className={`w-full h-full object-contain drop-shadow-[0_12px_16px_rgba(44,36,102,0.28)] relative z-10 ${
+            isCharging ? 'animate-gentle-bob' : ''
+          }`}
         />
         {fuelPercent > 20 && (
           <button
             type="button"
             onClick={onResetGame}
             aria-label="Yeniden Başlat"
-            className="absolute -bottom-1 right-1 z-20 w-7 h-7 rounded-full bg-white hover:bg-[#FFF9ED] border-2 border-[#E8C882] shadow flex items-center justify-center text-xs text-[#5A465C] active:scale-90 transition"
+            className="absolute -bottom-1 right-1 z-20 w-8 h-8 storybook-secondary-btn flex items-center justify-center text-xs"
             title="Baştan Oyna"
           >
             🔄

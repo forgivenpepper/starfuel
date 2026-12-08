@@ -753,7 +753,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               >
                 <div className="relative animate-gentle-bob">
                   <div className="scene-beacon-ring" />
-                  <div className="scene-action-pill-gold scene-shimmer px-3.5 py-1.5 flex items-center gap-1.5">
+                  <div className="scene-action-pill-gold px-3.5 py-1.5 flex items-center gap-1.5">
                     <span className="scene-step-crest">1</span>
                     <img
                       src="/assets/sprites/pillow-blanket.png"
@@ -764,7 +764,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                       }}
                       className="object-contain"
                     />
-                    <span className="text-[12px] font-extrabold whitespace-nowrap">Yorganı Düzelt</span>
+                    <span className="text-[12.5px] font-bold whitespace-nowrap">Yorganı Düzelt</span>
                   </div>
                 </div>
               </button>
@@ -788,7 +788,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                   {isQuiltFolded && <div className="scene-beacon-ring" />}
                   <div
                     className={`${
-                      isQuiltFolded ? 'scene-action-pill-gold scene-shimmer' : 'scene-action-pill'
+                      isQuiltFolded ? 'scene-action-pill-gold' : 'scene-action-pill'
                     } px-3.5 py-1.5 flex items-center gap-1.5`}
                   >
                     <span className="scene-step-crest">2</span>
@@ -801,7 +801,7 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
                       }}
                       className="object-contain"
                     />
-                    <span className="text-[12px] font-extrabold whitespace-nowrap">Yastığı Kabart</span>
+                    <span className="text-[12.5px] font-bold whitespace-nowrap">Yastığı Kabart</span>
                   </div>
                 </div>
               </button>
@@ -1058,29 +1058,26 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
         </div>
       </div>
 
-      {/* CHILD-FRIENDLY VISUAL CELEBRATION MODAL (Solid White) */}
+      {/* CHILD-FRIENDLY VISUAL CELEBRATION MODAL (Clean Minimal Pure White) */}
       {showVictoryModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18152E]/75 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xs soft-3d-card bg-white border-4 border-[#F0C869] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
-            <div className="pointer-events-none absolute -top-10 -left-10 w-36 h-36 rounded-full bg-[#FAD47B]/35 blur-2xl" />
-            <div className="pointer-events-none absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-[#A9E5C3]/40 blur-2xl" />
-
-            <div className="flex items-center justify-center gap-3 mb-1 z-10">
-              <Star3DIcon className="w-10 h-10 animate-bounce" />
-              <Star3DIcon className="w-13 h-13 animate-pulse" />
-              <Star3DIcon className="w-10 h-10 animate-bounce" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18152E]/72 backdrop-blur-sm p-4">
+          <div className="w-full max-w-xs soft-3d-card bg-white border border-[#EDE1C8] p-6 text-center flex flex-col items-center animate-float-slow relative overflow-hidden">
+            <div className="flex items-center justify-center gap-2.5 mb-1 z-10">
+              <Star3DIcon className="w-9 h-9" />
+              <Star3DIcon className="w-12 h-12" />
+              <Star3DIcon className="w-9 h-9" />
             </div>
 
-            <h3 className="z-10 text-2xl font-extrabold text-[#4A2D12] mt-1">Harikasın! 🎉</h3>
+            <h3 className="z-10 text-[22px] font-bold text-[#2D1E12] mt-1">Harikasın!</h3>
 
             <div className="my-2 z-10">
               <AlienCharacter mood="cheering" className="w-32 h-32" />
             </div>
 
-            <div className="w-full soft-3d-pill bg-[#E8F8EF] border-2 border-[#8AD1B0] px-4 py-2.5 mb-5 z-10 flex items-center justify-center gap-2.5">
-              <Star3DIcon className="w-7 h-7 animate-spin" />
-              <span className="font-storybook text-lg font-extrabold text-[#1E5C3E]">
-                +{mission.fuelReward} Yıldız Yakıtı!
+            <div className="w-full rounded-full bg-[#ECFBF2] border border-[#BDE9CF] px-4 py-2 mb-5 z-10 flex items-center justify-center gap-2">
+              <Star3DIcon className="w-6 h-6" />
+              <span className="font-storybook text-[16px] font-bold text-[#1A5839]">
+                +{mission.fuelReward} Yıldız Yakıtı
               </span>
             </div>
 
@@ -1088,10 +1085,10 @@ export const RoomCleanupMission: React.FC<RoomCleanupMissionProps> = ({
               type="button"
               onClick={() => onCompleteMission(mission.fuelReward)}
               aria-label="Yakıtı Gemiye Gönder"
-              className="z-10 w-full py-3.5 px-6 storybook-cta-btn scene-shimmer text-xl flex items-center justify-center gap-2.5"
+              className="z-10 w-full py-3.5 px-5 storybook-cta-btn text-[17px] flex items-center justify-center gap-2.5"
             >
-              <Rocket3DIcon className="w-7 h-7" />
-              <span>Yakıtı Götür!</span>
+              <Rocket3DIcon className="w-6 h-6" />
+              <span>Yakıtı Götür</span>
             </button>
           </div>
         </div>

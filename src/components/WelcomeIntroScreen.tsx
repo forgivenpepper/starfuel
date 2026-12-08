@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GALAXIES } from '../data/galaxies';
-import { AlienCharacter, SpaceshipIllustration } from './illustrations/SpaceIllustrations';
+import { AlienCharacter } from './illustrations/SpaceIllustrations';
 import {
   Heart3DIcon,
   HomePlanet3DIcon,
-  Rocket3DIcon,
   Speaker3DIcon,
-  Star3DIcon,
 } from './illustrations/StorybookIcons';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -148,28 +146,28 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
 
   return (
     <div
-      className={`absolute inset-0 z-50 flex flex-col justify-between overflow-hidden select-none transition-all duration-500 ease-out ${
-        isLeaving ? 'opacity-0 scale-110 pointer-events-none' : 'opacity-100 scale-100'
-      }`}
+      className={`absolute inset-0 z-50 flex flex-col justify-between overflow-hidden select-none transition-all duration-500 ease-out ${isLeaving ? 'opacity-0 scale-110 pointer-events-none' : 'opacity-100 scale-100'
+        }`}
     >
-      {/* Dreamy 3D Watercolor Cosmos Backdrop */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#14112B]">
+      {/* Bright 2.5D Illustrated Kids-App Backdrop (Cover Key Art vs Open Story Sky) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#8D9BF6]">
         <img
-          src="/assets/space-base-3d.jpg"
-          alt="Yıldız Yakıtı Uzay Üssü"
-          className={`w-full h-full object-cover transition-transform duration-1000 ease-out ${
+          src={
             !hasStarted
+              ? '/assets/welcome-hero-illustrated.jpg?v=2'
+              : '/assets/welcome-story-backdrop.jpg?v=2'
+          }
+          alt="Yıldız Yakıtı"
+          className={`w-full h-full object-cover object-top transition-all duration-700 ease-out ${!hasStarted
+            ? 'scale-[1.0]'
+            : slideIdx === 0
               ? 'scale-105'
-              : slideIdx === 0
-              ? 'scale-112 translate-y-2'
               : slideIdx === 1
-              ? 'scale-118 -translate-y-4'
-              : 'scale-108'
-          }`}
+                ? 'scale-108 -translate-y-2'
+                : 'scale-104'
+            }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#13102B]/70 via-[#1C1640]/35 to-[#120E28]/88" />
-
-        {/* Twinkling Animated Stars */}
+        {/* Gentle Sparkle Stars (No Dark Top Wash Behind Title!) */}
         {TWINKLE_STARS.map((st, idx) => (
           <div
             key={idx}
@@ -181,162 +179,119 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
               animationDelay: st.delay,
               animationDuration: st.dur,
             }}
-            className="absolute rounded-full bg-[#FFF7C8] shadow-[0_0_8px_#FFE07D] animate-twinkle"
+            className="absolute rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)] animate-twinkle"
           />
         ))}
       </div>
 
-      {/* Top Skip / Title Controls */}
-      <div className="relative z-20 flex items-center justify-between px-4 pt-3.5">
-        <div className="soft-3d-pill bg-white border-2 border-[#F0C869] px-3 py-1 flex items-center gap-1.5">
-          <Star3DIcon className="w-4 h-4 animate-spin-slow" />
-          <span className="font-storybook text-[11px] font-bold tracking-wider text-[#5A3A16]">
-            SULUBOYA UZAY MASALI
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={triggerExit}
-          className="storybook-secondary-btn px-4 py-2 text-[13px] flex items-center gap-1.5"
-        >
-          <span>Hemen Oyna</span>
-          <span>➜</span>
-        </button>
-      </div>
-
       {/* ============================================================
-          CENTER ANIMATED STORYBOOK STAGE
+          FULL-BLEED ILLUSTRATED SKY SPLASH & 3-BEAT STORY STAGE (NO HEADBAR!)
          ============================================================ */}
-      <div className="relative z-20 flex-1 flex flex-col items-center justify-center px-4 py-2">
+      <div className="relative z-20 flex-1 flex flex-col items-center justify-between px-4 pt-4 pb-3">
         {!hasStarted ? (
-          /* COVER VIEW: Embossed Storybook Title + Home Planet Goal + Zumi Waving */
-          <div className="w-full flex flex-col items-center text-center animate-galaxy-card-pop">
-            {/* Embossed Gold Storybook Title */}
-            <h1 className="storybook-title-gold text-[34px] sm:text-[38px] font-bold tracking-tight leading-none mb-2">
-              Yıldız Yakıtı
-            </h1>
+          /* COVER VIEW: Transparent Illustrated PNG Logo + Glowing Gold Play & Compact Listen Pill (~52px Lower in Sky) */
+          <div className="w-full flex-1 flex flex-col items-center text-center pt-[54px] animate-galaxy-card-pop">
+            {/* Illustrated Transparent PNG Title Logo */}
+            <img
+              src="/assets/sprites/welcome-title-logo.png"
+              alt="Yıldız Yakıtı"
+              draggable={false}
+              className="w-[310px] sm:w-[335px] max-w-[88%] h-auto object-contain drop-shadow-[0_10px_20px_rgba(58,44,132,0.26)]"
+            />
 
-            {/* Distant Glowing Home Planet Goal */}
-            <div className="relative mb-1.5 flex items-center justify-center animate-zero-g-float">
-              <div className="absolute w-32 h-32 rounded-full bg-[#7ED9A6]/35 blur-2xl animate-pulse-ring" />
-              <img
-                src="/assets/sprites/zumi-home-planet.png"
-                alt="Zumi-Yuvası Ev Gezegeni"
-                draggable={false}
-                className="relative z-10 w-28 h-28 object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.55)]"
-              />
-              <div className="absolute -right-2 -top-1 bg-[#E6FAEE] border-2 border-[#52B882] rounded-full p-1 shadow animate-gentle-bob">
-                <Heart3DIcon className="w-5 h-5" />
-              </div>
-            </div>
-
-            {/* Golden Dotted Trail Down to Zumi */}
-            <div className="flex flex-col items-center gap-1.5 mb-1.5 opacity-90">
-              <span className="w-2 h-2 rounded-full bg-[#FFE07D] shadow-[0_0_8px_#FFE07D]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFE07D]/75" />
-            </div>
-
-            {/* Zumi + Pırıltı-7 Hero Pair (Enlarged Close-Up Plan!) */}
-            <div className="relative flex items-end justify-center gap-1 mb-2.5">
-              <div className="relative animate-zero-g-float" style={{ animationDelay: '0.4s' }}>
-                <AlienCharacter
-                  mood="excited"
-                  className="w-38 h-38 drop-shadow-[0_16px_22px_rgba(12,8,30,0.7)]"
-                />
-              </div>
-              <div className="relative -ml-4 mb-1">
-                <SpaceshipIllustration
-                  fuelPercent={18}
-                  isCharging={false}
-                  className="w-34 h-34 drop-shadow-[0_16px_22px_rgba(12,8,30,0.7)]"
-                />
-                <div className="absolute -top-1 right-0 soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-2.5 py-0.5 flex items-center gap-1 shadow animate-pulse">
-                  <Star3DIcon className="w-4 h-4 opacity-45 grayscale" />
-                  <span className="text-[11px] font-black text-[#B8324F]">Yakıt Az!</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Storybook Greeting Card (Crisp Solid Pure White Window) */}
-            <div className="w-full max-w-[395px] soft-3d-card bg-white border-[3px] border-[#F0C869] px-5 py-4 shadow-2xl">
-              <h2 className="text-xl font-bold text-[#3E2812] leading-tight">
-                Merhaba! Ben Zumi! 👋✨
-              </h2>
-              <p className="text-sm font-bold text-[#6E543D] mt-1.5 leading-relaxed">
-                Gemimin yıldız yakıtı azaldı ve Ev Gezegenimdeki aileme kavuşmam için yardımına
-                ihtiyacım var!
-              </p>
+            {/* Compact Sky Action Row: Radiant Yellow-Gold Play Button + Compact Listen Pill */}
+            <div className="mt-4 flex items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={triggerExit}
+                className="sky-play-btn px-7 py-2.5 text-[18px] flex items-center justify-center gap-2 cursor-pointer"
+                aria-label="Oyuna Başla"
+              >
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current shrink-0">
+                  <path d="M7.5 5.25v13.5l11-6.75-11-6.75z" />
+                </svg>
+                <span>Oyna</span>
+              </button>
 
               <button
                 type="button"
                 onClick={handleStartStory}
-                className="mt-4 w-full py-3.5 px-5 storybook-cta-btn scene-shimmer text-lg flex items-center justify-center gap-2.5"
+                className="sky-listen-btn px-4 py-2.5 text-[14px] flex items-center justify-center gap-1.5 cursor-pointer"
+                aria-label="Zumi'nin Hikâyesini Dinle"
+                title="Zumi'yi Dinle"
               >
-                <Speaker3DIcon className="w-7 h-7 animate-gentle-bob" />
-                <span>Dinle ve Başla!</span>
+                <Speaker3DIcon className="w-5 h-5 shrink-0" />
+                <span>Dinle</span>
               </button>
             </div>
+
+            {/* Completely Unobstructed Full-Bleed Hero Art Below! */}
+            <div className="flex-1" />
           </div>
         ) : (
-          /* INTERACTIVE 3-BEAT NARRATED STORY SEQUENCE */
+          /* INTERACTIVE 3-BEAT NARRATED STORY SEQUENCE WITH MATCHING 2.5D ILLUSTRATED SPRITES */
           <div
             key={slide.id}
-            className="w-full flex flex-col items-center animate-galaxy-levels-enter"
+            className="w-full flex-1 flex flex-col items-center justify-center animate-galaxy-levels-enter"
           >
-            {/* Dynamic Visual Diorama for Each Story Beat (Enlarged Hero Plans!) */}
-            <div className="relative w-full h-64 flex items-center justify-center mb-3">
+            {/* Dynamic 2.5D Illustrated Diorama for Each Story Beat */}
+            <div className="relative w-full h-68 flex items-center justify-center mb-3">
               {slideIdx === 0 && (
-                /* BEAT 1: Low-fuel Pırıltı-7 & Zumi on Asteroid */
+                /* BEAT 1: Curious Zumi leaning playfully toward low-fuel Pırıltı-7 */
                 <div className="relative flex items-end justify-center gap-1">
-                  <div className="animate-zero-g-float">
-                    <AlienCharacter
-                      mood="normal"
-                      className="w-42 h-42 drop-shadow-[0_18px_24px_rgba(12,8,30,0.7)]"
+                  <AlienCharacter
+                    mood="normal"
+                    pose="peek"
+                    className="w-46 h-46"
+                  />
+                  <div
+                    className="relative -ml-6 mb-2 animate-zero-g-float"
+                    style={{ animationDelay: '0.45s' }}
+                  >
+                    <img
+                      src="/assets/sprites/welcome-rocket-2d.png?v=2"
+                      alt="Pırıltı-7 Uzay Gemisi"
+                      draggable={false}
+                      className="w-40 h-40 object-contain drop-shadow-[0_14px_22px_rgba(52,44,120,0.32)]"
                     />
-                  </div>
-                  <div className="relative -ml-4">
-                    <SpaceshipIllustration
-                      fuelPercent={12}
-                      isCharging={false}
-                      className="w-40 h-40 drop-shadow-[0_18px_24px_rgba(12,8,30,0.7)]"
-                    />
-                    <div className="absolute -top-2 right-1 soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-3 py-1 flex items-center gap-1 shadow-lg animate-gentle-bob">
-                      <Star3DIcon className="w-5 h-5 opacity-40 grayscale" />
-                      <span className="text-sm font-black text-[#B8324F]">%10</span>
+                    <div className="absolute -top-1 right-1 storybook-badge-alert px-3 py-1 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#D94A68] shrink-0" />
+                      <span className="text-[13px]">%10</span>
                     </div>
                   </div>
                 </div>
               )}
 
               {slideIdx === 1 && (
-                /* BEAT 2: Glowing Home Planet Zumi-Yuvası & Missing Family */
+                /* BEAT 2: Glowing 2.5D Illustrated Home Planet & Floating Zumi Facing It */
                 <div className="relative flex flex-col items-center justify-center">
                   <div className="relative flex items-center justify-center animate-zero-g-float">
-                    <div className="absolute w-56 h-56 rounded-full bg-[#7ED9A6]/35 blur-2xl animate-pulse-ring" />
+                    <div className="absolute w-56 h-56 rounded-full bg-white/45 blur-2xl animate-pulse-ring" />
                     <img
-                      src="/assets/sprites/zumi-home-planet.png"
-                      alt="Zumi-Yuvası"
+                      src="/assets/sprites/welcome-planet-2d.png"
+                      alt="Zumi-Yuvası Ev Gezegeni"
                       draggable={false}
-                      className="relative z-10 w-48 h-48 object-contain drop-shadow-[0_18px_26px_rgba(0,0,0,0.58)]"
+                      className="relative z-10 w-52 h-52 object-contain drop-shadow-[0_16px_26px_rgba(44,40,112,0.3)]"
                     />
-                    <div className="absolute -top-1 right-1 bg-[#E6FAEE] border-2 border-[#52B882] rounded-full p-2 shadow-lg animate-gentle-bob">
-                      <Heart3DIcon className="w-7 h-7" />
+                    <div className="absolute top-1 right-2 bg-white border border-[#BCEBD2] rounded-full p-2 shadow-md animate-gentle-bob">
+                      <Heart3DIcon className="w-6 h-6" />
                     </div>
-                    <div
-                      className="absolute bottom-0 -left-6 w-26 h-26 animate-zero-g-float"
-                      style={{ animationDelay: '0.6s' }}
-                    >
-                      <AlienCharacter mood="excited" className="w-full h-full drop-shadow-xl" />
+                    <div className="absolute -bottom-2 -left-6 w-28 h-28">
+                      <AlienCharacter
+                        mood="excited"
+                        pose="float"
+                        flip
+                        className="w-full h-full"
+                      />
                     </div>
                   </div>
                 </div>
               )}
 
               {slideIdx === 2 && (
-                /* BEAT 3: 4 Orbiting Galaxies Pouring Star Fuel into Zumi's Rocket! */
+                /* BEAT 3: 4 Orbiting Pastel Galaxies Around Joyfully Hopping Zumi & Rocket */
                 <div className="relative w-full h-full flex items-center justify-center">
-                  <div className="absolute w-52 h-52 rounded-full border-2 border-dashed border-[#FFE07D]/45 animate-spin-slow" />
+                  <div className="absolute w-54 h-54 rounded-full border-2 border-dashed border-white/60 animate-spin-slow" />
 
                   {GALAXIES.map((g, idx) => {
                     const positions = [
@@ -349,7 +304,7 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
                       <div
                         key={g.id}
                         style={{ animationDelay: `${idx * 0.45}s` }}
-                        className={`absolute ${positions[idx]} w-16 h-16 rounded-full bg-gradient-to-b from-[#4C3D82] to-[#1A1438] border-2 border-[#FFE07D] shadow-[0_0_20px_rgba(255,224,125,0.5)] flex items-center justify-center animate-zero-g-float`}
+                        className={`absolute ${positions[idx]} w-16 h-16 rounded-full bg-white/90 border-2 border-white shadow-[0_10px_22px_rgba(64,54,142,0.22)] flex items-center justify-center animate-zero-g-float`}
                       >
                         <img
                           src={g.vignetteSprites.main}
@@ -361,49 +316,62 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
                     );
                   })}
 
-                  <div className="relative z-10 flex items-center justify-center gap-1">
+                  <div className="relative z-10 flex items-center justify-center">
                     <AlienCharacter
                       mood="cheering"
-                      className="w-36 h-36 animate-gentle-bob drop-shadow-xl"
+                      pose="hop"
+                      className="w-38 h-38"
                     />
-                    <div className="flex flex-col items-center gap-1.5">
-                      <Star3DIcon className="w-10 h-10 animate-spin" />
-                      <Rocket3DIcon className="w-12 h-12 animate-pulse" />
-                    </div>
+                    <img
+                      src="/assets/sprites/welcome-rocket-2d.png?v=2"
+                      alt="Pırıltı-7"
+                      draggable={false}
+                      className="w-30 h-30 -ml-6 object-contain animate-zero-g-float drop-shadow-[0_14px_20px_rgba(52,44,120,0.28)]"
+                    />
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Zumi's Illustrated Speech Bubble Card (Enlarged Pure White Window) */}
-            <div className="w-full max-w-[395px] soft-3d-card bg-white border-[3px] border-[#F0C869] p-5 shadow-2xl relative">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="px-3 py-0.5 rounded-full bg-[#FFF2C6] border border-[#E5B85C] text-[11px] font-black text-[#7A4B12]">
+            {/* Zumi's Illustrated Speech Bubble Card (Clean Minimal Pure White Window) */}
+            <div className="w-full max-w-[388px] soft-3d-card bg-white/98 border border-[#EAE4F8] px-6 py-5 relative">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="px-3 py-1 rounded-full bg-[#F4F0FF] border border-[#E1D8FA] text-[12px] font-bold text-[#4C3B88]">
                   {slide.badge}
                 </span>
 
-                <button
-                  type="button"
-                  onClick={() => playSlideNarration(slideIdx)}
-                  className="w-10 h-10 scene-medallion flex items-center justify-center"
-                  title="Tekrar Dinle"
-                  aria-label="Tekrar Dinle"
-                >
-                  <Speaker3DIcon className="w-5 h-5" />
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => playSlideNarration(slideIdx)}
+                    className="w-9 h-9 scene-medallion flex items-center justify-center"
+                    title="Tekrar Dinle"
+                    aria-label="Tekrar Dinle"
+                  >
+                    <Speaker3DIcon className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={triggerExit}
+                    className="px-3 py-1.5 rounded-full bg-[#F4F0FF] hover:bg-[#EAE3FC] border border-[#E1D8FA] text-[12px] font-bold text-[#4C3B88] transition"
+                  >
+                    Oyna →
+                  </button>
+                </div>
               </div>
 
-              <h2 className="text-lg font-bold text-[#3E2812] mb-1.5">{slide.headline}</h2>
+              <h2 className="text-[19px] font-bold text-[#2C2246] mb-1.5 leading-snug">
+                {slide.headline}
+              </h2>
 
-              <p className="text-[15px] font-bold text-[#5A4431] leading-relaxed min-h-[72px]">
+              <p className="text-[15px] font-semibold text-[#5E5576] leading-relaxed min-h-[72px]">
                 {words.map((word, wIdx) => (
                   <span
                     key={wIdx}
-                    className={`inline-block mr-1 px-0.5 rounded transition-colors duration-150 ${
-                      wIdx === activeWordIdx
-                        ? 'bg-[#FFE07D] text-[#2E1A08] scale-105 font-black'
-                        : ''
-                    }`}
+                    className={`inline-block mr-1 px-0.5 rounded transition-colors duration-150 ${wIdx === activeWordIdx
+                      ? 'bg-[#FFE79E] text-[#2B1A08] font-bold'
+                      : ''
+                      }`}
                   >
                     {word}
                   </span>
@@ -411,7 +379,7 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
               </p>
 
               {/* Progress Dots + Action Button */}
-              <div className="mt-3.5 flex items-center justify-between gap-3">
+              <div className="mt-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-1.5">
                   {INTRO_SLIDES.map((s, idx) => (
                     <button
@@ -422,13 +390,12 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
                         setSlideIdx(idx);
                       }}
                       aria-label={`${idx + 1}. Sahne`}
-                      className={`h-3 rounded-full transition-all duration-300 ${
-                        slideIdx === idx
-                          ? 'w-8 bg-[#E59838] border border-[#3E3242]'
-                          : idx < slideIdx
-                          ? 'w-3 bg-[#68C496]'
-                          : 'w-3 bg-[#DECDB5]'
-                      }`}
+                      className={`h-2.5 rounded-full transition-all duration-300 ${slideIdx === idx
+                        ? 'w-7 bg-[#E59D2C]'
+                        : idx < slideIdx
+                          ? 'w-2.5 bg-[#5EC48F]'
+                          : 'w-2.5 bg-[#DDD6F0]'
+                        }`}
                     />
                   ))}
                 </div>
@@ -436,18 +403,17 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
                 <button
                   type="button"
                   onClick={handleNextOrFinish}
-                  className="flex-1 py-3 px-5 storybook-cta-btn scene-shimmer text-base flex items-center justify-center gap-2"
+                  className="flex-1 py-3 px-5 storybook-cta-btn text-[15px] flex items-center justify-center gap-2"
                 >
                   {slideIdx < INTRO_SLIDES.length - 1 ? (
                     <>
                       <span>İleri</span>
-                      <span>➜</span>
+                      <span className="text-sm opacity-75">→</span>
                     </>
                   ) : (
                     <>
-                      <HomePlanet3DIcon className="w-6 h-6" />
-                      <span>Hadi Uçalım!</span>
-                      <Rocket3DIcon className="w-6 h-6" />
+                      <HomePlanet3DIcon className="w-5 h-5" />
+                      <span>Hadi Uçalım</span>
                     </>
                   )}
                 </button>

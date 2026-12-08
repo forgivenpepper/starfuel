@@ -34,13 +34,13 @@ const PLANET_SLOTS: { x: number; y: number }[] = [
 
 const GALAXY_PLANET_SPHERES: Record<GalaxyId, string> = {
   'ev-isleri':
-    'radial-gradient(circle at 30% 25%, #8D7AE0 0%, #48378E 52%, #1C1442 94%)',
+    'radial-gradient(circle at 32% 24%, #DFD4FF 0%, #9F8CF2 48%, #6B56D6 94%)',
   'el-lezzeti':
-    'radial-gradient(circle at 30% 25%, #F2A85C 0%, #9E5026 52%, #33171B 94%)',
+    'radial-gradient(circle at 32% 24%, #FFF1BA 0%, #FFB864 48%, #E97E3B 94%)',
   'carsi-saglik':
-    'radial-gradient(circle at 30% 25%, #6DC2E3 0%, #2B7091 52%, #122E47 94%)',
+    'radial-gradient(circle at 32% 24%, #D2F8FF 0%, #5AC8F5 48%, #2E95CF 94%)',
   'masal-gece':
-    'radial-gradient(circle at 30% 25%, #AA74ED 0%, #522E8F 52%, #1B113D 94%)',
+    'radial-gradient(circle at 32% 24%, #F8D4FF 0%, #C684F8 48%, #854AD6 94%)',
 };
 
 const LEVEL_FALLBACK_SPRITES: Record<string, string> = {
@@ -119,26 +119,23 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
   return (
     <div
       key={galaxy.id}
-      className={`relative flex-1 flex flex-col justify-between px-3 pb-3 pt-1 overflow-hidden select-none ${
+      className={`relative flex-1 flex flex-col justify-between px-3 pb-3 pt-[60px] overflow-hidden select-none ${
         isExiting ? 'animate-galaxy-levels-exit' : 'animate-galaxy-levels-enter'
       }`}
     >
-      {/* Seamless Deep-Space Nebula Backdrop Inside the Chosen Galaxy */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Seamless Bright 2.5D Illustrated Sky Backdrop Inside the Chosen Galaxy */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#8D9BF6]">
         <img
-          src="/assets/space-base-3d.jpg"
+          src="/assets/welcome-story-backdrop.jpg?v=2"
           alt={galaxy.title}
-          className="w-full h-full object-cover scale-125 brightness-[0.82] transition-all duration-500"
+          className="w-full h-full object-cover scale-108 transition-all duration-500"
         />
-        {/* Soft Galaxy-Colored Nebula Wash */}
-        <div
-          className={`absolute inset-0 bg-gradient-to-b ${galaxy.accentGradient} opacity-45 mix-blend-screen`}
-        />
+        {/* Soft Galaxy-Colored Pastel Glow Wash */}
         <div
           style={{
-            background: `radial-gradient(circle at 50% 44%, ${galaxy.portalTheme.glow} 0%, rgba(18,14,40,0.45) 65%, rgba(12,9,28,0.78) 100%)`,
+            background: `radial-gradient(circle at 50% 42%, ${galaxy.portalTheme.glow} 0%, transparent 72%)`,
           }}
-          className="absolute inset-0"
+          className="absolute inset-0 opacity-45"
         />
 
         {/* Twinkling Live Starfield + Shooting Star */}
@@ -415,36 +412,36 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
 
                 {/* Top-Left Level Number / Check Medallion */}
                 <div
-                  className={`absolute top-1 left-2 z-30 w-7 h-7 rounded-full border-2 border-[#3E3242] shadow-md flex items-center justify-center text-xs font-black ${
+                  className={`absolute top-1 left-2 z-30 w-7 h-7 rounded-full border shadow-sm flex items-center justify-center text-[12px] font-bold ${
                     isCompleted
-                      ? 'bg-gradient-to-b from-[#B8F5D0] to-[#52B882] text-[#14472C]'
-                      : 'bg-gradient-to-b from-[#FFF6C8] to-[#F5C156] text-[#3E2812]'
+                      ? 'bg-[#E6FAF0] border-[#5BB889] text-[#154A30]'
+                      : 'bg-[#FFF7DC] border-[#E5BF6E] text-[#4A2E10]'
                   }`}
                 >
                   {isCompleted ? '✓' : idx + 1}
                 </div>
 
                 {/* Top-Right Star Reward Pill */}
-                <div className="absolute top-1 right-1 z-30 px-1.5 py-0.5 rounded-full bg-white border-2 border-[#3E3242] shadow flex items-center gap-0.5 text-[9px] font-black text-[#6B4012]">
+                <div className="absolute top-1 right-1 z-30 px-2 py-0.5 rounded-full bg-white border border-[#E6D6BC] shadow-sm flex items-center gap-0.5 text-[11px] font-bold text-[#5C3A16]">
                   <span>+{level.fuelReward}</span>
-                  <Star3DIcon className="w-3 h-3" />
+                  <Star3DIcon className="w-3.5 h-3.5" />
                 </div>
               </div>
 
-              {/* Compact Tactile Play + Short Title Ribbon Under the Orb */}
+              {/* Clean Minimal Play + Title Ribbon Under the Orb */}
               <div
-                className={`-mt-2 z-30 px-4 py-1.5 shadow-lg flex items-center gap-1.5 ${
+                className={`-mt-2 z-30 px-4 py-1.5 flex items-center gap-1.5 ${
                   isCompleted
                     ? 'scene-action-pill-mint'
                     : isNextUp
-                    ? 'scene-action-pill-gold scene-shimmer animate-gentle-bob'
+                    ? 'scene-action-pill-gold animate-gentle-bob'
                     : 'scene-action-pill'
                 }`}
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0">
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0">
                   <path d="M7 5.5v13l11-6.5-11-6.5z" />
                 </svg>
-                <span className="font-storybook text-[12.5px] font-extrabold whitespace-nowrap max-w-[138px] truncate">
+                <span className="font-storybook text-[13px] font-bold whitespace-nowrap max-w-[140px] truncate">
                   {level.title}
                 </span>
               </div>
@@ -472,10 +469,12 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
           }`}
           title="Zumi'yi Dinle"
         >
-          <div className="pointer-events-none absolute bottom-1 w-20 h-4 rounded-full bg-[#120C28]/55 blur-[3px]" />
+          <div className="pointer-events-none absolute bottom-1 w-18 h-3.5 rounded-full bg-[#4E4296]/25 blur-[3px]" />
           <AlienCharacter
             mood={isCharging || allDone ? 'cheering' : 'excited'}
-            className="w-full h-full drop-shadow-[0_10px_10px_rgba(18,12,38,0.65)] relative z-10"
+            pose={isCharging || allDone ? 'hop' : 'float'}
+            flip
+            className="w-full h-full relative z-10"
           />
         </button>
 

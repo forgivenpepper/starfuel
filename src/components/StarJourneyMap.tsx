@@ -623,11 +623,11 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLaunchMissionById('room-cleanup')}
-                      className="w-full py-3 px-5 storybook-cta-btn scene-shimmer text-base flex items-center justify-center gap-2.5"
+                      className="w-full py-3 px-5 storybook-cta-btn text-[16px] flex items-center justify-center gap-2.5"
                     >
-                      <Star3DIcon className="w-6 h-6 animate-spin" />
-                      <span>Yakıt Toplamaya Başla!</span>
-                      <Rocket3DIcon className="w-6 h-6" />
+                      <Star3DIcon className="w-5 h-5" />
+                      <span>Yakıt Toplamaya Başla</span>
+                      <Rocket3DIcon className="w-5 h-5" />
                     </button>
                   )}
                 </div>
@@ -743,10 +743,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 <div className="flex flex-col items-center justify-center gap-3 mt-4">
                   <div className="relative flex items-center justify-center gap-2">
                     <SpaceshipIllustration fuelPercent={10} isCharging={false} className="w-44 h-44" />
-                    {/* Custom 3D Empty Fuel Gauge Warning Bubble */}
-                    <div className="soft-3d-pill bg-[#FCE4E8] border-2 border-[#E2889E] px-3.5 py-1.5 flex items-center gap-1.5 animate-gentle-bob">
-                      <Star3DIcon className="w-6 h-6 opacity-35 grayscale" />
-                      <span className="text-sm font-black text-[#B8324F]">%0</span>
+                    {/* Clean Minimal Empty Fuel Badge */}
+                    <div className="storybook-badge-alert px-3.5 py-1.5 flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#D94A68] shrink-0" />
+                      <span className="text-[14px]">%0</span>
                     </div>
                   </div>
                   <AlienCharacter mood="normal" className="w-38 h-38" />
@@ -824,10 +824,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                 <button
                   type="button"
                   onClick={() => handleChangeStoryStep(storyStep + 1)}
-                  className="flex-1 h-14 px-6 storybook-cta-btn scene-shimmer text-lg flex items-center justify-center gap-2"
+                  className="flex-1 h-13 px-6 storybook-cta-btn text-[16px] flex items-center justify-center gap-2"
                 >
                   <span>İleri</span>
-                  <span>▶</span>
+                  <span className="text-sm opacity-75">→</span>
                 </button>
               ) : (
                 <button
@@ -837,10 +837,10 @@ export const StarJourneyMap: React.FC<StarJourneyMapProps> = ({
                     setActiveTab('map');
                     soundEngine.speakTurkish(STOP_VOICE_LINES['home-planet']);
                   }}
-                  className="flex-1 h-14 px-6 storybook-mint-btn scene-shimmer text-lg flex items-center justify-center gap-2"
+                  className="flex-1 h-13 px-6 storybook-mint-btn text-[16px] flex items-center justify-center gap-2"
                 >
-                  <Map3DIcon className="w-6 h-6" />
-                  <span>Haritaya Geç!</span>
+                  <Map3DIcon className="w-5 h-5" />
+                  <span>Haritaya Geç</span>
                 </button>
               )}
             </div>

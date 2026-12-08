@@ -1,39 +1,100 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+
+export type ZumiPose = 'auto' | 'wave' | 'hop' | 'peek' | 'float' | 'giggle' | 'hero';
 
 interface AlienProps {
   mood?: 'normal' | 'excited' | 'cheering';
+  pose?: ZumiPose;
+  /** Mirror Zumi horizontally so Zumi can face left or right naturally */
+  flip?: boolean;
   className?: string;
 }
 
+const AUTO_IDLE_SEQUENCE: Array<{ pose: Exclude<ZumiPose, 'auto'>; flip: boolean }> = [
+  { pose: 'wave', flip: false },
+  { pose: 'peek', flip: false },
+  { pose: 'hop', flip: false },
+  { pose: 'wave', flip: true },
+  { pose: 'giggle', flip: false },
+  { pose: 'hero', flip: true },
+];
+
 /**
- * Classic Realistic Children's Picture-Book Illustration: "Uzaylı Zumi"
- * Hand-painted watercolor, gouache, and fine colored-pencil storybook art.
+ * Canonical 2.5D Illustrated "Uzaylı Zumi" with lively multi-pose choreography!
+ * Uses the exact canonical Zumi character everywhere while dynamically varying
+ * squash-and-stretch poses, curious leans, celebratory hops, and facing direction
+ * so Zumi always feels playful and alive rather than static.
  */
 export const AlienCharacter: React.FC<AlienProps> = ({
   mood = 'normal',
+  pose = 'auto',
+  flip,
   className = 'w-28 h-28',
 }) => {
-  const isCheering = mood === 'cheering' || mood === 'excited';
-  const spriteSrc = isCheering
-    ? '/assets/sprites/zumi-cheering.png'
-    : '/assets/sprites/zumi-normal.png';
+  const isCheering = mood === 'cheering';
+  const isExcited = mood === 'excited';
+  const [autoIdx, setAutoIdx] = useState<number>(0);
+
+  // Periodically vary Zumi's idle pose & facing direction when pose === 'auto'
+  useEffect(() => {
+    if (pose !== 'auto') return;
+    const interval = setInterval(() => {
+      setAutoIdx((prev) => (prev + 1) % AUTO_IDLE_SEQUENCE.length);
+    }, 4600);
+    return () => clearInterval(interval);
+  }, [pose]);
+
+  const currentAuto = AUTO_IDLE_SEQUENCE[autoIdx];
+  const resolvedPose: Exclude<ZumiPose, 'auto'> =
+    pose !== 'auto'
+      ? pose
+      : isCheering
+      ? 'hop'
+      : isExcited
+      ? 'giggle'
+      : currentAuto.pose;
+
+  const isFlipped = flip !== undefined ? flip : pose === 'auto' && !isCheering && !isExcited ? currentAuto.flip : false;
+  const showSparkles = isCheering || resolvedPose === 'hop' || resolvedPose === 'giggle' || resolvedPose === 'hero';
 
   return (
     <div className={`relative inline-flex items-center justify-center select-none ${className}`}>
-      {/* Warm Storybook Star-Lantern Ambient Glow Behind Zumi's Antenna */}
+      {/* Warm Starlight Glow Behind Zumi's Star Antenna */}
       <div
-        className={`pointer-events-none absolute top-[4%] left-1/2 -translate-x-1/2 w-[38%] h-[28%] rounded-full bg-[#FFE28A]/55 blur-md ${
-          isCheering ? 'animate-ping' : 'animate-pulse'
+        className={`pointer-events-none absolute top-[3%] left-1/2 -translate-x-1/2 w-[36%] h-[26%] rounded-full bg-[#FFE28A]/55 blur-md ${
+          isCheering || resolvedPose === 'hop' ? 'animate-ping' : 'animate-pulse'
         }`}
       />
-      <img
-        src={spriteSrc}
-        alt={isCheering ? 'Sevinen Uzaylı Zumi' : 'Uzaylı Zumi'}
-        draggable={false}
-        className={`w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(32,20,14,0.38)] transition-transform duration-300 ${
-          isCheering ? 'scale-105' : ''
-        }`}
-      />
+
+      {/* Playful Floating Sparkles on Expressive Poses */}
+      {showSparkles && (
+        <>
+          <span
+            className="storybook-star-spark -top-1 right-[10%] w-3.5 h-3.5"
+            style={{ animationDelay: '0s' }}
+          />
+          <span
+            className="storybook-star-spark top-[22%] left-[4%] w-3 h-3"
+            style={{ animationDelay: '0.65s' }}
+          />
+        </>
+      )}
+
+      {/* Horizontal Facing Wrapper (Smooth flip so Zumi looks left/right naturally) */}
+      <div
+        className="w-full h-full flex items-center justify-center transition-transform duration-500 ease-out"
+        style={{ transform: isFlipped ? 'scaleX(-1)' : 'scaleX(1)' }}
+      >
+        {/* Dynamic Squash-and-Stretch Pose Animation Wrapper */}
+        <div className={`w-full h-full flex items-center justify-center zumi-pose-${resolvedPose}`}>
+          <img
+            src="/assets/sprites/welcome-zumi-2d.png?v=3"
+            alt={isCheering ? 'Sevinen Uzaylı Zumi' : 'Uzaylı Zumi'}
+            draggable={false}
+            className="w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(32,20,44,0.34)]"
+          />
+        </div>
+      </div>
     </div>
   );
 };
