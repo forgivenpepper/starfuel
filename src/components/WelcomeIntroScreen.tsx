@@ -263,20 +263,22 @@ export const WelcomeIntroScreen: React.FC<WelcomeIntroScreenProps> = ({ onFinish
               )}
 
               {slideIdx === 1 && (
-                /* BEAT 2: Glowing 2.5D Illustrated Home Planet & Floating Zumi Facing It */
+                /* BEAT 2: Glowing 2.5D Illustrated Home Planet & Independently Floating Zumi Facing It */
                 <div className="relative flex flex-col items-center justify-center">
-                  <div className="relative flex items-center justify-center animate-zero-g-float">
-                    <div className="absolute w-56 h-56 rounded-full bg-white/45 blur-2xl animate-pulse-ring" />
-                    <img
-                      src="/assets/sprites/welcome-planet-2d.png"
-                      alt="Zumi-Yuvası Ev Gezegeni"
-                      draggable={false}
-                      className="relative z-10 w-52 h-52 object-contain drop-shadow-[0_16px_26px_rgba(44,40,112,0.3)]"
-                    />
-                    <div className="absolute top-1 right-2 bg-white border border-[#BCEBD2] rounded-full p-2 shadow-md animate-gentle-bob">
-                      <Heart3DIcon className="w-6 h-6" />
+                  <div className="relative flex items-center justify-center">
+                    <div className="relative flex items-center justify-center animate-zero-g-float">
+                      <div className="absolute w-56 h-56 rounded-full bg-white/45 blur-2xl animate-pulse-ring" />
+                      <img
+                        src="/assets/sprites/welcome-planet-2d.png"
+                        alt="Zumi-Yuvası Ev Gezegeni"
+                        draggable={false}
+                        className="relative z-10 w-52 h-52 object-contain drop-shadow-[0_16px_26px_rgba(44,40,112,0.3)]"
+                      />
+                      <div className="absolute top-1 right-2 bg-white border border-[#BCEBD2] rounded-full p-2 shadow-md animate-gentle-bob">
+                        <Heart3DIcon className="w-6 h-6" />
+                      </div>
                     </div>
-                    <div className="absolute -bottom-2 -left-6 w-28 h-28">
+                    <div className="absolute -bottom-2 -left-6 w-28 h-28 z-20">
                       <AlienCharacter
                         mood="excited"
                         pose="float"

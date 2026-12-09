@@ -47,59 +47,51 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
 
   return (
     <div className="relative z-30 flex items-center gap-1.5 px-2.5 pt-1.5 pointer-events-auto">
-      {/* 3D Zumi Standing on a Floating Golden Star Hover-Pad */}
+      {/* Canonical Zumi Grounded Smoothly on Soft Golden Hover-Pad (Zero Double-Animation!) */}
       <button
         type="button"
         onClick={handleTapZumi}
         aria-label="Zumi'yi Dinle ve İpucu Al"
-        className={`group relative flex flex-col items-center focus:outline-none cursor-pointer shrink-0 transition-transform duration-300 ${
-          isSpeaking ? 'scale-108 animate-bounce' : 'hover:scale-105 animate-float-slow'
-        }`}
+        className="group relative flex flex-col items-center focus:outline-none cursor-pointer shrink-0 transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
         title="Zumi'ye Dokun — Anlatsın!"
       >
-        {/* Sound Wave Halo around Zumi when actively speaking */}
+        {/* Subtle Sound Wave Halo around Zumi when actively speaking */}
         {isSpeaking && (
-          <div className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#FFE07D] animate-ping opacity-70" />
+          <div className="pointer-events-none absolute inset-1 rounded-full border-2 border-[#FFE07D]/85 animate-pulse-ring" />
         )}
 
-        {/* Zumi Character Illustration (Enlarged In-Mission Plan!) */}
+        {/* Zumi Character Illustration — Single Silky Harmonic Animation */}
         <AlienCharacter
           mood={isSpeaking || mood === 'cheering' ? 'cheering' : mood}
-          className="w-18 h-18 sm:w-20 sm:h-20 drop-shadow-[0_6px_8px_rgba(25,18,44,0.45)] relative z-10"
+          pose={isSpeaking || mood === 'cheering' ? 'giggle' : 'wave'}
+          className="w-[74px] h-[74px] sm:w-[80px] sm:h-[80px] relative z-10"
         />
 
-        {/* 3D Floating Star Hover-Disk under Zumi's Boots */}
+        {/* Clean Soft Golden Hover-Disk Directly Under Zumi's Boots */}
         <svg
           viewBox="0 0 80 22"
-          className="w-15 h-4 -mt-2.5 relative z-0"
+          className="w-14 h-3.5 -mt-2 relative z-0"
           fill="none"
-          filter="url(#wc-soft)"
         >
-          <ellipse cx="40" cy="14" rx="34" ry="7" fill="#FAD47B" fillOpacity="0.45" />
+          <ellipse cx="40" cy="14" rx="32" ry="6" fill="#FAD47B" fillOpacity="0.45" />
           <ellipse
             cx="40"
             cy="10"
-            rx="30"
-            ry="6"
+            rx="28"
+            ry="5.5"
             fill="#FFE28A"
-            stroke="#3A2E3F"
-            strokeWidth="2"
+            stroke="#D99B24"
+            strokeWidth="1.5"
           />
-          <ellipse
-            cx="40"
-            cy="9"
-            rx="22"
-            ry="3.5"
-            fill="#FFFDF8"
-          />
+          <ellipse cx="40" cy="9" rx="20" ry="3" fill="#FFFDF8" />
         </svg>
 
-        {/* Custom 3D Speaker Medallion on Zumi's Hover-Pad */}
+        {/* Clean Speaker Medallion */}
         <span
-          className={`absolute -bottom-1 -right-1 z-20 w-7 h-7 flex items-center justify-center transition-spring ${
+          className={`absolute -bottom-0.5 -right-0.5 z-20 w-7 h-7 flex items-center justify-center transition-transform duration-300 ${
             isSpeaking
-              ? 'scene-action-pill-mint scale-115 animate-pulse'
-              : 'scene-medallion group-hover:scale-110'
+              ? 'scene-action-pill-mint scale-110'
+              : 'scene-medallion group-hover:scale-108'
           }`}
         >
           <Speaker3DIcon className="w-4 h-4" />

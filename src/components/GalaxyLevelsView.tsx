@@ -24,13 +24,20 @@ interface GalaxyLevelsViewProps {
  * Arranged along a winding upward starry S-curve so every level is a tactile floating orb.
  */
 const PLANET_SLOTS: { x: number; y: number }[] = [
-  { x: 29, y: 66 }, // 1. Bölüm (Alt-Sol)
-  { x: 72, y: 47 }, // 2. Bölüm (Orta-Sağ)
-  { x: 35, y: 27 }, // 3. Bölüm (Üst-Sol)
-  { x: 74, y: 24 }, // 4. Bölüm (Ekstra Özel Sahne)
+  { x: 32, y: 68 }, // 1. Bölüm (Alt-Sol)
+  { x: 69, y: 47 }, // 2. Bölüm (Orta-Sağ)
+  { x: 35, y: 26 }, // 3. Bölüm (Üst-Sol)
+  { x: 73, y: 25 }, // 4. Bölüm (Ekstra Özel Sahne)
   { x: 52, y: 56 }, // 5. Bölüm (Ekstra Özel Sahne)
   { x: 26, y: 44 }, // 6. Bölüm (Ekstra Özel Sahne)
 ];
+
+const GALAXY_RING_PALETTES: Record<GalaxyId, { main: string; highlight: string }> = {
+  'ev-isleri': { main: '#FFD970', highlight: '#FFF9DE' },
+  'el-lezzeti': { main: '#FFF0A8', highlight: '#FFFFFF' },
+  'carsi-saglik': { main: '#9DF0C8', highlight: '#FFFFFF' },
+  'masal-gece': { main: '#FFD584', highlight: '#FFFDF0' },
+};
 
 const GALAXY_PLANET_SPHERES: Record<GalaxyId, string> = {
   'ev-isleri':
@@ -138,6 +145,26 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
           className="absolute inset-0 opacity-45"
         />
 
+        {/* Grounded Pastel Cloud Horizon Cushioning Bottom of Intermediate Galaxy View */}
+        <svg
+          viewBox="0 0 440 160"
+          preserveAspectRatio="xMidYMax slice"
+          className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[22%]"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="galaxyBottomCloud" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#E6DEFA" stopOpacity="0.98" />
+            </linearGradient>
+          </defs>
+          <circle cx="42" cy="138" r="64" fill="url(#galaxyBottomCloud)" />
+          <circle cx="132" cy="150" r="58" fill="url(#galaxyBottomCloud)" />
+          <circle cx="228" cy="156" r="64" fill="url(#galaxyBottomCloud)" />
+          <circle cx="326" cy="148" r="60" fill="url(#galaxyBottomCloud)" />
+          <circle cx="406" cy="134" r="66" fill="url(#galaxyBottomCloud)" />
+        </svg>
+
         {/* Twinkling Live Starfield + Shooting Star */}
         {[
           { x: 14, y: 18, size: 3, delay: '0s', dur: '2.7s' },
@@ -220,22 +247,22 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
       </svg>
 
       {/* ============================================================
-          TOP COMPACT SYMBOLIC GALAXY RIBBON (Solid Pure White!)
+          TOP SUBSTANTIAL GALAXY HEADER BAR (Clean Pure White Pill)
          ============================================================ */}
-      <div className="relative z-30 flex items-center justify-between gap-2 pt-0.5 px-0.5">
+      <div className="relative z-30 flex items-center justify-between gap-2 pt-1 px-0.5">
         <div
           style={{ borderColor: galaxy.borderColor }}
-          className="flex-1 soft-3d-pill bg-white border-2 px-3.5 py-1.5 flex items-center justify-between gap-2"
+          className="flex-1 soft-3d-pill bg-white/98 border-2 px-4 py-2 flex items-center justify-between gap-2 shadow-md"
         >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="text-lg leading-none shrink-0">{galaxy.emoji}</span>
-            <span className="font-storybook text-sm font-bold text-[#3E2812] truncate tracking-wide">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xl leading-none shrink-0">{galaxy.emoji}</span>
+            <span className="font-storybook text-[15.5px] font-bold text-[#2E224A] truncate">
               {galaxy.title}
             </span>
           </div>
 
-          {/* Symbolic Glowing Star Dots for This Galaxy */}
-          <div className="flex items-center gap-0.5 shrink-0">
+          {/* Clear Glowing Star Dots for This Galaxy */}
+          <div className="flex items-center gap-1 shrink-0">
             {levels.map((lvl) => {
               const done = completedMissionIds.includes(lvl.id);
               return (
@@ -245,7 +272,7 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
                     done ? 'scale-110' : 'opacity-30 grayscale'
                   }`}
                 >
-                  <Star3DIcon className="w-4 h-4" />
+                  <Star3DIcon className="w-5 h-5" />
                 </div>
               );
             })}
@@ -260,7 +287,7 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
             soundEngine.speakTurkish(galaxy.introVoice);
           }}
           aria-label="Galaksi Anlatımını Dinle"
-          className="w-10 h-10 soft-3d-pill bg-white hover:bg-[#FFF9ED] active:scale-90 border-2 border-[#E8C882] flex items-center justify-center shrink-0 shadow-lg transition"
+          className="w-11 h-11 storybook-secondary-btn flex items-center justify-center shrink-0"
           title="Zumi'yi Dinle"
         >
           <Speaker3DIcon className="w-5 h-5" />
@@ -268,7 +295,7 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
       </div>
 
       {/* ============================================================
-          FLOATING 3D SYMBOLIC PLANET ORBS FOR EACH LEVEL IN THIS GALAXY
+          LARGE, GROUNDED 2.5D PLANET ORBS FOR EACH LEVEL IN THIS GALAXY
          ============================================================ */}
       {levels.map((level, idx) => {
         const pos = planetPositions[idx];
@@ -278,6 +305,8 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
           LEVEL_FALLBACK_SPRITES[level.id] ||
           level.storyBook?.coverIllustration ||
           galaxy.vignetteSprites.main;
+        const ringPalette =
+          GALAXY_RING_PALETTES[galaxy.id] || GALAXY_RING_PALETTES['ev-isleri'];
 
         return (
           <div
@@ -300,137 +329,128 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
                   onSelectLevel(level.id);
                 }}
                 style={{ animationDelay: `${80 + idx * 95}ms` }}
-                className="group relative flex flex-col items-center focus:outline-none hover:scale-108 active:scale-95 transition-transform duration-300 ease-out cursor-pointer animate-galaxy-card-pop"
+                className="group relative flex flex-col items-center focus:outline-none hover:scale-106 active:scale-96 transition-transform duration-300 ease-out cursor-pointer animate-galaxy-card-pop"
                 aria-label={level.title}
               >
-              {/* 3D Planet Sphere + Wrapping Saturn Ring */}
-              <div className="relative flex items-center justify-center w-36 h-28 sm:w-40 sm:h-30">
-                {/* Radiant Nebula Halo */}
+              {/* Large Grounded 2.5D Planet Sphere + Smooth Wrapping Orbital Ring */}
+              <div className="relative flex items-center justify-center w-48 h-36 sm:w-52 sm:h-40">
+                {/* Soft Luminous Pastel Halo */}
                 <div
                   className={`absolute rounded-full blur-2xl transition-opacity ${
                     isNextUp
-                      ? 'w-32 h-32 opacity-95 animate-pulse-ring'
-                      : 'w-24 h-24 opacity-65'
+                      ? 'w-40 h-40 opacity-90 animate-pulse-ring'
+                      : 'w-32 h-32 opacity-70'
                   }`}
                   style={{
                     background: isCompleted
-                      ? 'rgba(126, 217, 166, 0.7)'
+                      ? 'rgba(116, 232, 168, 0.72)'
                       : level.portalTheme?.glow || galaxy.portalTheme.glow,
                   }}
                 />
 
-                {/* BACK HALF of Tilted Orbital Ring */}
+                {/* BACK HALF of Smooth Tilted Orbital Ring */}
                 <svg
-                  viewBox="0 0 200 150"
+                  viewBox="0 0 220 160"
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   fill="none"
                 >
-                  <g transform="rotate(-14 100 75)" filter="url(#wc-paint)">
+                  <g transform="rotate(-13 110 80)">
                     <path
-                      d="M 14 75 A 86 25 0 0 1 186 75"
-                      stroke={level.portalTheme?.primary || galaxy.portalTheme.primary}
-                      strokeWidth={isNextUp ? '13' : '10'}
+                      d="M 14 80 A 96 27 0 0 1 206 80"
+                      stroke={ringPalette.main}
+                      strokeWidth={isNextUp ? '12' : '10'}
                       strokeLinecap="round"
-                      opacity="0.78"
-                    />
-                    <path
-                      d="M 22 75 A 78 19 0 0 1 178 75"
-                      stroke={level.portalTheme?.secondary || galaxy.portalTheme.secondary}
-                      strokeWidth="5"
-                      strokeDasharray="13 9"
-                      strokeLinecap="round"
-                      opacity="0.88"
+                      opacity="0.72"
                     />
                   </g>
                 </svg>
 
-                {/* 3D VOLUMETRIC LEVEL PLANET SPHERE */}
+                {/* SUBSTANTIAL 2.5D GLOSSY LEVEL PLANET SPHERE */}
                 <div
-                  className={`relative rounded-full flex items-center justify-center overflow-hidden ${
-                    isNextUp ? 'w-26 h-26 sm:w-28 sm:h-28' : 'w-23 h-23 sm:w-24 sm:h-24'
+                  className={`relative rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300 ${
+                    isNextUp
+                      ? 'w-[132px] h-[132px] sm:w-[140px] sm:h-[140px]'
+                      : 'w-[122px] h-[122px] sm:w-[128px] sm:h-[128px]'
                   }`}
                   style={{
                     background:
                       GALAXY_PLANET_SPHERES[galaxy.id] || GALAXY_PLANET_SPHERES['ev-isleri'],
-                    boxShadow: `0 16px 30px rgba(10, 7, 26, 0.76),
-                      inset -7px -9px 16px rgba(15, 10, 35, 0.74),
-                      inset 5px 5px 14px rgba(255, 250, 232, 0.52),
-                      0 0 22px ${galaxy.portalTheme.glow},
-                      0 0 0 3px ${isCompleted ? '#7ED9A6' : isNextUp ? '#FFE07D' : '#FFFFFF'}`,
+                    boxShadow: `0 18px 32px rgba(48, 38, 112, 0.36),
+                      inset -7px -11px 18px rgba(42, 30, 96, 0.24),
+                      inset 6px 7px 16px rgba(255, 255, 255, 0.56),
+                      0 0 0 4px ${isCompleted ? '#7CE5AF' : isNextUp ? '#FFE27A' : '#FFFFFF'}`,
                   }}
                 >
-                  {/* Subtle room artwork peeking inside the crystal orb */}
+                  {/* Subtle sunlit room preview peeking softly inside the crystal dome */}
                   <img
                     src={level.backgroundUrl || galaxy.backdropUrl}
                     alt=""
                     draggable={false}
-                    className="absolute inset-0 w-full h-full object-cover opacity-35"
+                    className="absolute inset-0 w-full h-full object-cover opacity-28"
                   />
 
-                  {/* Swirling dashed star-ring */}
-                  <div className="absolute inset-1 rounded-full border-2 border-dashed border-[#FAD47B]/45 animate-spin-slow" />
+                  {/* Crisp Glass Specular Highlight */}
+                  <div
+                    className="pointer-events-none absolute top-2.5 left-4 w-12 h-5 rounded-full bg-white/55 blur-[0.5px]"
+                    style={{ transform: 'rotate(-26deg)' }}
+                  />
+                  <div className="pointer-events-none absolute top-8 left-4 w-3 h-3 rounded-full bg-white/55" />
 
-                  {/* Main Storybook Symbolic Sprite */}
+                  {/* Large Focal Level Illustration Sprite */}
                   <img
                     src={sprite}
                     alt={level.title}
                     draggable={false}
-                    className="relative z-10 w-15 h-15 sm:w-16 sm:h-16 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]"
-                  />
-
-                  {/* Glass Specular Highlight */}
-                  <div
-                    className="pointer-events-none absolute top-1.5 left-2.5 w-9 h-4 rounded-full bg-white/40 blur-[0.5px]"
-                    style={{ transform: 'rotate(-28deg)' }}
+                    className="relative z-10 w-[82px] h-[82px] sm:w-[88px] sm:h-[88px] object-contain drop-shadow-[0_8px_12px_rgba(38,28,88,0.34)] group-hover:scale-106 transition-transform duration-300"
                   />
                 </div>
 
-                {/* FRONT HALF of Tilted Orbital Ring */}
+                {/* FRONT HALF of Smooth Tilted Orbital Ring */}
                 <svg
-                  viewBox="0 0 200 150"
+                  viewBox="0 0 220 160"
                   className="absolute inset-0 w-full h-full pointer-events-none z-20"
                   fill="none"
                 >
-                  <g transform="rotate(-14 100 75)" filter="url(#wc-paint)">
+                  <g transform="rotate(-13 110 80)">
                     <path
-                      d="M 186 75 A 86 25 0 0 1 14 75"
-                      stroke={level.portalTheme?.ringColor || galaxy.portalTheme.ringColor}
-                      strokeWidth={isNextUp ? '11' : '8.5'}
-                      strokeLinecap="round"
-                      opacity="0.88"
-                    />
-                    <path
-                      d="M 178 75 A 78 19 0 0 1 22 75"
-                      stroke="#FFFDF7"
-                      strokeWidth="3.5"
-                      strokeDasharray="15 11"
+                      d="M 206 80 A 96 27 0 0 1 14 80"
+                      stroke={ringPalette.main}
+                      strokeWidth={isNextUp ? '10.5' : '9'}
                       strokeLinecap="round"
                       opacity="0.92"
                     />
+                    <path
+                      d="M 194 81 A 84 21 0 0 1 28 81"
+                      stroke={ringPalette.highlight}
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      opacity="0.9"
+                    />
+                    <circle cx="174" cy="98" r="5" fill="#FFFFFF" />
                   </g>
                 </svg>
 
                 {/* Top-Left Level Number / Check Medallion */}
                 <div
-                  className={`absolute top-1 left-2 z-30 w-7 h-7 rounded-full border shadow-sm flex items-center justify-center text-[12px] font-bold ${
+                  className={`absolute top-1 left-3 z-30 w-8 h-8 rounded-full border-2 shadow-md flex items-center justify-center text-[13px] font-bold ${
                     isCompleted
                       ? 'bg-[#E6FAF0] border-[#5BB889] text-[#154A30]'
-                      : 'bg-[#FFF7DC] border-[#E5BF6E] text-[#4A2E10]'
+                      : 'bg-[#FFF7DC] border-[#E5B856] text-[#4A2E10]'
                   }`}
                 >
                   {isCompleted ? '✓' : idx + 1}
                 </div>
 
                 {/* Top-Right Star Reward Pill */}
-                <div className="absolute top-1 right-1 z-30 px-2 py-0.5 rounded-full bg-white border border-[#E6D6BC] shadow-sm flex items-center gap-0.5 text-[11px] font-bold text-[#5C3A16]">
+                <div className="absolute top-1 right-2 z-30 px-2.5 py-0.5 rounded-full bg-white border border-[#E6D6BC] shadow-md flex items-center gap-1 text-[12px] font-bold text-[#5C3A16]">
                   <span>+{level.fuelReward}</span>
-                  <Star3DIcon className="w-3.5 h-3.5" />
+                  <Star3DIcon className="w-4 h-4" />
                 </div>
               </div>
 
-              {/* Clean Minimal Play + Title Ribbon Under the Orb */}
+              {/* Grounded, Unclipped Play + Title Ribbon Under the Large Planet */}
               <div
-                className={`-mt-2 z-30 px-4 py-1.5 flex items-center gap-1.5 ${
+                className={`-mt-2.5 z-30 px-4 py-1.5 flex items-center gap-1.5 shadow-md ${
                   isCompleted
                     ? 'scene-action-pill-mint'
                     : isNextUp
@@ -438,10 +458,10 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
                     : 'scene-action-pill'
                 }`}
               >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0">
                   <path d="M7 5.5v13l11-6.5-11-6.5z" />
                 </svg>
-                <span className="font-storybook text-[13px] font-bold whitespace-nowrap max-w-[140px] truncate">
+                <span className="font-storybook text-[13.5px] font-bold whitespace-nowrap max-w-[185px] truncate">
                   {level.title}
                 </span>
               </div>
@@ -454,32 +474,29 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
       <div className="flex-1" />
 
       {/* ============================================================
-          BOTTOM SCENIC ROW: Floating Zumi + Symbolic Neighboring Galaxy Mini-Orbs
+          BOTTOM SCENIC ROW: Grounded Zumi + Larger Pastel Neighboring Galaxy Dock
          ============================================================ */}
       <div className="relative z-30 flex items-end justify-between gap-2 pb-1 px-1 pointer-events-none">
-        {/* Zumi Floating Cheerfully at Bottom-Left (Enlarged Hero Size) */}
+        {/* Zumi Grounded Smoothly on Left Pastel Cloud Cushion (Zero Double-Animation!) */}
         <button
           type="button"
           onClick={() => {
             soundEngine.playPickup();
             soundEngine.speakTurkish(galaxy.introVoice);
           }}
-          className={`pointer-events-auto relative w-28 h-28 flex items-center justify-center focus:outline-none cursor-pointer transition hover:scale-105 active:scale-95 ${
-            isCharging || allDone ? 'animate-gentle-bob' : 'animate-zero-g-float'
-          }`}
+          className="pointer-events-auto relative w-32 h-32 -mb-1 -ml-1 flex items-center justify-center focus:outline-none cursor-pointer transition-transform duration-300 ease-out hover:scale-105 active:scale-95"
           title="Zumi'yi Dinle"
         >
-          <div className="pointer-events-none absolute bottom-1 w-18 h-3.5 rounded-full bg-[#4E4296]/25 blur-[3px]" />
+          <div className="pointer-events-none absolute bottom-2 w-20 h-4 rounded-full bg-[#6458A8]/24 blur-[4px]" />
           <AlienCharacter
-            mood={isCharging || allDone ? 'cheering' : 'excited'}
+            mood={isCharging || allDone ? 'cheering' : 'normal'}
             pose={isCharging || allDone ? 'hop' : 'float'}
-            flip
             className="w-full h-full relative z-10"
           />
         </button>
 
-        {/* Symbolic Floating Mini-Orbs Inside a Crisp Solid Pure White Dock */}
-        <div className="pointer-events-auto soft-3d-pill bg-white border-2 border-[#E8C882] px-2.5 py-1.5 mb-1 flex items-center gap-2">
+        {/* Larger Bright 2.5D Neighboring Galaxy Switcher Dock */}
+        <div className="pointer-events-auto soft-3d-pill bg-white/98 border-2 border-[#EAE4F8] px-3 py-2 mb-1 flex items-center gap-2 shadow-lg">
           {GALAXIES.map((g) => {
             const isCurrent = g.id === galaxy.id;
             const gLevels = sceneLayoutStore.getScenesForGalaxy(g.id);
@@ -499,42 +516,43 @@ export const GalaxyLevelsView: React.FC<GalaxyLevelsViewProps> = ({
                 title={g.title}
                 aria-label={g.title}
                 style={{
+                  background: GALAXY_PLANET_SPHERES[g.id] || GALAXY_PLANET_SPHERES['ev-isleri'],
                   boxShadow: isCurrent
-                    ? `0 0 14px ${g.portalTheme.glow}, 0 0 0 2.5px #E59838`
-                    : `0 4px 10px rgba(18, 12, 38, 0.2), 0 0 0 2px ${
-                        gComplete ? '#68C496' : '#E8DEC8'
+                    ? `0 0 14px ${g.portalTheme.glow}, 0 0 0 3px #F4BC43`
+                    : `0 4px 10px rgba(48, 38, 112, 0.2), 0 0 0 2px ${
+                        gComplete ? '#6BC496' : '#FFFFFF'
                       }`,
                 }}
-                className={`relative rounded-full bg-gradient-to-b from-[#554494] via-[#2E2459] to-[#1A1338] flex items-center justify-center transition-all cursor-pointer ${
+                className={`relative rounded-full flex items-center justify-center transition-all cursor-pointer ${
                   isCurrent
-                    ? 'w-11 h-11 scale-110'
-                    : 'w-9 h-9 opacity-85 hover:opacity-100 hover:scale-110 active:scale-95'
+                    ? 'w-12 h-12 scale-108'
+                    : 'w-10 h-10 opacity-90 hover:opacity-100 hover:scale-108 active:scale-95'
                 }`}
               >
                 <img
                   src={g.vignetteSprites.main}
                   alt={g.shortTitle}
                   draggable={false}
-                  className={isCurrent ? 'w-7 h-7 object-contain drop-shadow-md' : 'w-6 h-6 object-contain drop-shadow-md'}
+                  className={isCurrent ? 'w-8 h-8 object-contain drop-shadow-md' : 'w-7 h-7 object-contain drop-shadow-md'}
                 />
                 {gComplete && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#7ED9A6] border border-[#3E3242] text-[8px] flex items-center justify-center">
-                    👑
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#7CE5AF] border border-white text-[9px] font-bold text-[#154A30] flex items-center justify-center shadow-sm">
+                    ✓
                   </span>
                 )}
               </button>
             );
           })}
 
-          <div className="w-[1.5px] h-6 bg-[#E6D8BE] mx-0.5" />
+          <div className="w-[1.5px] h-7 bg-[#E6E0F4] mx-0.5" />
 
           {/* Symbolic Space Base Return Orb */}
           <button
             type="button"
             onClick={onBackToBase}
-            aria-label="Uzay Üssüne Uzaklaş"
+            aria-label="Uzay Üssüne Dön"
             title="Tüm Galaksilere Dön"
-            className="w-9 h-9 rounded-full bg-[#FFF7DF] hover:bg-[#FFEDC0] border-2 border-[#E2B857] shadow-sm flex items-center justify-center text-base active:scale-90 transition"
+            className="w-10 h-10 storybook-secondary-btn flex items-center justify-center text-lg"
           >
             🌌
           </button>

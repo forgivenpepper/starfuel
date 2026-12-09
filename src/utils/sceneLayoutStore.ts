@@ -591,9 +591,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'zumi-base',
       label: 'Uzaylı Zumi',
       sprite: '/assets/sprites/zumi-normal.png',
-      x: 28,
-      y: 80,
-      size: 126,
+      x: 34,
+      y: 83,
+      size: 132,
       rotation: 0,
       zIndex: 22,
     },
@@ -601,9 +601,9 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
       id: 'ship-base',
       label: 'Pırıltı-7 Uzay Gemisi',
       sprite: '/assets/sprites/pirilti-spaceship.png',
-      x: 72,
-      y: 78,
-      size: 136,
+      x: 66,
+      y: 80,
+      size: 140,
       rotation: 0,
       zIndex: 22,
     },
@@ -1019,7 +1019,7 @@ export const DEFAULT_SCENE_LAYOUTS: AllScenesLayoutMap = {
   ...EXTRA_GALAXY_LEVEL_LAYOUTS,
 };
 
-const LAYOUTS_STORAGE_KEY = 'yildiz_yakiti_scene_layouts_v5';
+const LAYOUTS_STORAGE_KEY = 'yildiz_yakiti_scene_layouts_v6';
 const LEGACY_LAYOUTS_V4_KEY = 'yildiz_yakiti_scene_layouts_v4';
 const LEGACY_LAYOUTS_V3_KEY = 'yildiz_yakiti_scene_layouts_v3';
 const LEGACY_LAYOUTS_V2_KEY = 'yildiz_yakiti_scene_layouts_v2';

@@ -854,123 +854,183 @@
 }
 
 /* ============================================================================
-   LIVELY CANONICAL ZUMI POSE CHOREOGRAPHY (Squash & Stretch + Expressive Variety)
+   SILKY 60FPS HARMONIC ZUMI MOTION (C1-Continuous Sinusoidal, Grounded Pivot)
    ============================================================================ */
-@keyframes zumi-pose-wave {
+@keyframes zumi-fluid-idle {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1, 1);
+    transform: translate3d(0, 0, 0) rotate(-1.4deg) scale(1, 1);
   }
   25% {
-    transform: translate3d(0, -4px, 0) rotate(3.5deg) scale(0.98, 1.02);
+    transform: translate3d(0, -3.5px, 0) rotate(0.9deg) scale(0.992, 1.012);
   }
   50% {
-    transform: translate3d(0, 0, 0) rotate(-1deg) scale(1.02, 0.98);
+    transform: translate3d(0, -0.5px, 0) rotate(1.6deg) scale(1.01, 0.992);
   }
   75% {
-    transform: translate3d(0, -3px, 0) rotate(-4deg) scale(0.99, 1.01);
+    transform: translate3d(0, -3px, 0) rotate(-0.8deg) scale(0.994, 1.01);
   }
 }
 
-@keyframes zumi-pose-hop {
+@keyframes zumi-fluid-joy {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
-  }
-  14% {
-    transform: translate3d(0, 3px, 0) scale(1.08, 0.91) rotate(-2deg);
-  }
-  42% {
-    transform: translate3d(0, -14px, 0) scale(0.94, 1.07) rotate(5deg);
-  }
-  66% {
-    transform: translate3d(0, 2px, 0) scale(1.06, 0.94) rotate(-2deg);
-  }
-  82% {
-    transform: translate3d(0, -4px, 0) scale(0.98, 1.02) rotate(1.5deg);
-  }
-}
-
-@keyframes zumi-pose-peek {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  30% {
-    transform: translate3d(4px, -3px, 0) rotate(8.5deg) scale(1.03);
-  }
-  65% {
-    transform: translate3d(-3px, -2px, 0) rotate(-6.5deg) scale(1.02);
-  }
-}
-
-@keyframes zumi-pose-float {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-4deg);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) rotate(4.5deg);
-  }
-}
-
-@keyframes zumi-pose-giggle {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
   }
   18% {
-    transform: translate3d(-2px, -4px, 0) scale(1.05, 0.95) rotate(-7deg);
+    transform: translate3d(0, 2px, 0) rotate(-1.8deg) scale(1.045, 0.955);
   }
-  36% {
-    transform: translate3d(2px, -7px, 0) scale(0.96, 1.05) rotate(7deg);
+  48% {
+    transform: translate3d(0, -10.5px, 0) rotate(2.6deg) scale(0.968, 1.038);
   }
-  54% {
-    transform: translate3d(-2px, -4px, 0) scale(1.05, 0.95) rotate(-5deg);
+  74% {
+    transform: translate3d(0, 1.2px, 0) rotate(-1.2deg) scale(1.028, 0.974);
   }
-  72% {
-    transform: translate3d(2px, -6px, 0) scale(0.97, 1.04) rotate(5deg);
+  88% {
+    transform: translate3d(0, -2.5px, 0) rotate(0.7deg) scale(0.995, 1.006);
   }
 }
 
-@keyframes zumi-pose-hero {
+@keyframes zumi-fluid-peek {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(-1deg) scale(1, 1);
   }
-  45% {
-    transform: translate3d(2px, -8px, 0) rotate(5deg) scale(1.06);
+  35% {
+    transform: translate3d(2.5px, -2.5px, 0) rotate(3.8deg) scale(1.012, 1.012);
+  }
+  70% {
+    transform: translate3d(-2px, -1.5px, 0) rotate(-3.2deg) scale(1.008, 1.008);
+  }
+}
+
+@keyframes zumi-fluid-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2.2deg) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(2.4deg) scale(1.012, 1.012);
+  }
+}
+
+@keyframes zumi-fluid-giggle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  25% {
+    transform: translate3d(-1.5px, -3.5px, 0) rotate(-3.2deg) scale(1.022, 0.982);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) rotate(0deg) scale(0.99, 1.014);
+  }
+  75% {
+    transform: translate3d(1.5px, -3.5px, 0) rotate(3.2deg) scale(1.022, 0.982);
+  }
+}
+
+@keyframes zumi-fluid-hero {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.8deg) scale(1);
+  }
+  50% {
+    transform: translate3d(1px, -6px, 0) rotate(2.4deg) scale(1.025);
   }
 }
 
 .zumi-pose-wave {
-  transform-origin: bottom center;
-  animation: zumi-pose-wave 3.4s ease-in-out infinite;
+  transform-origin: 50% 92%;
+  animation: zumi-fluid-idle 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .zumi-pose-hop {
-  transform-origin: bottom center;
-  animation: zumi-pose-hop 1.45s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  transform-origin: 50% 92%;
+  animation: zumi-fluid-joy 1.95s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .zumi-pose-peek {
-  transform-origin: bottom center;
-  animation: zumi-pose-peek 3.8s ease-in-out infinite;
+  transform-origin: 50% 92%;
+  animation: zumi-fluid-peek 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .zumi-pose-float {
-  transform-origin: center center;
-  animation: zumi-pose-float 3.6s ease-in-out infinite;
+  transform-origin: 50% 72%;
+  animation: zumi-fluid-float 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .zumi-pose-giggle {
-  transform-origin: bottom center;
-  animation: zumi-pose-giggle 1.2s ease-in-out infinite;
+  transform-origin: 50% 92%;
+  animation: zumi-fluid-giggle 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Gentle rising cartoon stink/dust wisps on dirty wrinkled laundry items */
+@keyframes dirty-wisp-rise {
+  0% {
+    transform: translateY(4px) translateX(-1px) scale(0.85);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.78;
+  }
+  70% {
+    transform: translateY(-6px) translateX(2px) scale(1.02);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-13px) translateX(-1px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* Iridescent rising soap bubbles for clean laundry hamper celebration */
+@keyframes soap-bubble-float {
+  0% {
+    transform: translateY(10px) translateX(0px) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.92;
+  }
+  75% {
+    transform: translateY(-28px) translateX(6px) scale(1.08);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translateY(-44px) translateX(-4px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.soap-bubble-rise {
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(192, 236, 255, 0.55) 45%,
+    rgba(244, 198, 255, 0.35) 78%,
+    rgba(125, 211, 252, 0.65) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  animation: soap-bubble-float 2.6s ease-in-out infinite;
+}
+
+.dirty-wisp {
+  pointer-events: none;
+  animation: dirty-wisp-rise 2.4s ease-in-out infinite;
 }
 
 .zumi-pose-hero {
-  transform-origin: bottom center;
-  animation: zumi-pose-hero 2.6s ease-in-out infinite;
+  transform-origin: 50% 92%;
+  animation: zumi-fluid-hero 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .sky-listen-btn:active {
@@ -1211,4 +1271,143 @@
   filter: drop-shadow(0 0 6px rgba(255, 224, 120, 0.95));
   animation: storybook-spark-orbit 2.2s ease-in-out infinite;
   z-index: 25;
+}
+
+/* ============================================================================
+   KIDS' BEDROOM CLEANUP SUNLIT 2.5D ILLUSTRATED PLAY-RUG MAZE
+   ============================================================================ */
+.maze-braided-frame {
+  background: linear-gradient(135deg, #FFFDF8 0%, #FDEEE0 35%, #EAF7F0 70%, #F3ECFD 100%);
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 18px 38px rgba(84, 54, 34, 0.22),
+    0 5px 0 rgba(206, 174, 142, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98);
+}
+
+.maze-playmat-base {
+  background-color: #EFE4D6;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 240, 0.6) 0%, transparent 52%),
+    radial-gradient(circle at 82% 86%, rgba(255, 232, 198, 0.45) 0%, transparent 50%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(196, 162, 128, 0.08) 0px,
+      rgba(196, 162, 128, 0.08) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+.maze-track-surface {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 7px rgba(132, 92, 54, 0.14);
+}
+
+@keyframes maze-dust-mote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0) scale(1.2);
+    opacity: 0.85;
+  }
+}
+
+.maze-sun-mote {
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #FFFDF0 0%, rgba(255, 230, 146, 0.4) 65%, transparent 100%);
+  animation: maze-dust-mote 5.5s ease-in-out infinite;
+}
+
+@keyframes maze-path-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.maze-golden-ribbon {
+  animation: maze-path-flow 1.2s linear infinite;
+}
+
+@keyframes maze-footstep-fade {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+
+.maze-footstep-glow {
+  animation: maze-footstep-fade 1s ease-out forwards;
+}
+
+@keyframes maze-score-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -28px) scale(0.96);
+  }
+}
+
+.maze-score-float {
+  animation: maze-score-pop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes maze-alcove-beam {
+  0%, 100% {
+    opacity: 0.52;
+    transform: scaleY(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scaleY(1.04);
+  }
+}
+
+.maze-alcove-spotlight {
+  transform-origin: top center;
+  animation: maze-alcove-beam 1.9s ease-in-out infinite;
+}
+
+.maze-dpad-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4E4 100%);
+  border: 1.5px solid #EBD4B6;
+  color: #6B4724;
+  box-shadow:
+    0 2.5px 0 rgba(164, 122, 80, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 120ms ease, box-shadow 110ms ease;
+}
+
+.maze-dpad-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFECD2 100%);
+  color: #4A2D12;
+}
+
+.maze-dpad-btn:active {
+  transform: translateY(2px) scale(0.93);
+  box-shadow: 0 0.5px 0 rgba(164, 122, 80, 0.25);
 }

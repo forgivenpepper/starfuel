@@ -204,14 +204,14 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
           <ellipse cx="220" cy="182" rx="194" ry="74" fill="url(#hubGrassGrad)" />
           <ellipse cx="220" cy="170" rx="164" ry="48" fill="#C9F58E" opacity="0.45" />
 
-          {/* Warm Sandstone Circular Landing Pad for Pırıltı-7 & Zumi */}
-          <ellipse cx="242" cy="178" rx="92" ry="30" fill="#D5B274" opacity="0.5" />
-          <ellipse cx="242" cy="174" rx="88" ry="28" fill="url(#hubPadGrad)" />
+          {/* Warm Sandstone Circular Landing Pad Centered Directly Under Pırıltı-7 */}
+          <ellipse cx="282" cy="184" rx="88" ry="28" fill="#D5B274" opacity="0.48" />
+          <ellipse cx="282" cy="180" rx="84" ry="26" fill="url(#hubPadGrad)" />
           <ellipse
-            cx="242"
-            cy="174"
-            rx="68"
-            ry="20"
+            cx="282"
+            cy="180"
+            rx="64"
+            ry="18"
             stroke="#E5C072"
             strokeWidth="2.5"
             strokeDasharray="8 6"
@@ -450,21 +450,22 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
 
       <div className="flex-1" />
 
-      {/* Ultra-Detailed Canonical Zumi Standing on Meadow Landing Island with Lively Poses */}
+      {/* Canonical Zumi Grounded Cleanly on Meadow Grass Beside Pırıltı-7 */}
       <button
         type="button"
         onClick={handleTapZumiVoice}
         style={{
           left: `${zumiNode.x}%`,
           top: `${zumiNode.y}%`,
-          width: `${Math.round(zumiNode.size * 1.08)}px`,
-          height: `${Math.round(zumiNode.size * 1.08)}px`,
+          width: `${Math.round(zumiNode.size * 1.12)}px`,
+          height: `${Math.round(zumiNode.size * 1.12)}px`,
           transform: `translate(-50%, -50%) rotate(${zumiNode.rotation}deg)`,
         }}
-        className="absolute z-20 flex flex-col items-center justify-center focus:outline-none cursor-pointer hover:scale-105 transition"
+        className="absolute z-20 flex flex-col items-center justify-center focus:outline-none cursor-pointer hover:scale-105 active:scale-96 transition-transform duration-300 ease-out"
         title="Zumi'yi Dinle"
       >
-        <div className="pointer-events-none absolute bottom-1 w-[68%] h-4 rounded-full bg-[#2E5E38]/32 blur-[3px]" />
+        {/* Grounded Warm Contact Shadow Directly Under Boots */}
+        <div className="pointer-events-none absolute bottom-2 w-[62%] h-4 rounded-full bg-[#2A5834]/34 blur-[4px]" />
         <AlienCharacter
           mood={
             isCharging || fuelPercent >= 100
@@ -473,18 +474,18 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
               ? 'excited'
               : 'normal'
           }
-          pose={tapPose ?? (isCharging || fuelPercent >= 100 ? 'hop' : 'auto')}
+          pose={tapPose ?? (isCharging || fuelPercent >= 100 ? 'hop' : 'wave')}
           className="w-full h-full relative z-10"
         />
       </button>
 
-      {/* Ultra-Detailed 2.5D Illustrated Pırıltı-7 Rocket on Landing Pad */}
+      {/* Ultra-Detailed 2.5D Illustrated Pırıltı-7 Rocket Grounded on Sandstone Pad */}
       <div
         style={{
           left: `${shipNode.x}%`,
           top: `${shipNode.y}%`,
-          width: `${Math.round(shipNode.size * 1.06)}px`,
-          height: `${Math.round(shipNode.size * 1.06)}px`,
+          width: `${Math.round(shipNode.size * 1.08)}px`,
+          height: `${Math.round(shipNode.size * 1.08)}px`,
           transform: `translate(-50%, -50%) rotate(${shipNode.rotation}deg)`,
         }}
         className="absolute z-20 flex flex-col items-center justify-center"
@@ -492,13 +493,13 @@ export const SpaceBaseScreen: React.FC<SpaceBaseScreenProps> = ({
         {isCharging && (
           <div className="pointer-events-none absolute inset-0 rounded-full bg-[#FFE28A]/55 blur-2xl animate-pulse" />
         )}
-        <div className="pointer-events-none absolute bottom-1.5 w-[72%] h-4 rounded-full bg-[#4A3B22]/28 blur-[3px]" />
+        <div className="pointer-events-none absolute bottom-2.5 w-[68%] h-4 rounded-full bg-[#684C24]/28 blur-[4px]" />
         <img
           src="/assets/sprites/welcome-rocket-2d.png?v=2"
           alt="Pırıltı-7 Uzay Gemisi"
           draggable={false}
-          className={`w-full h-full object-contain drop-shadow-[0_12px_16px_rgba(44,36,102,0.28)] relative z-10 ${
-            isCharging ? 'animate-gentle-bob' : ''
+          className={`w-full h-full object-contain drop-shadow-[0_12px_16px_rgba(44,36,102,0.26)] relative z-10 ${
+            isCharging ? 'zumi-pose-float' : 'animate-zero-g-float'
           }`}
         />
         {fuelPercent > 20 && (

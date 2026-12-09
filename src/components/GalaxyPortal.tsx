@@ -54,11 +54,11 @@ export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
       className="group relative flex flex-col items-center focus:outline-none transition-transform duration-300 ease-out hover:scale-108 active:scale-95 cursor-pointer animate-zero-g-float"
       aria-label={galaxy.title}
     >
-      {/* 2.5D Glossy Candy Planet Sphere + Smooth Tilted Orbital Ring */}
-      <div className="relative flex items-center justify-center w-36 h-28 sm:w-40 sm:h-30">
+      {/* 2.5D Glossy Candy Planet Sphere + Smooth Tilted Orbital Ring (Enlarged & Grounded!) */}
+      <div className="relative flex items-center justify-center w-42 h-32 sm:w-46 sm:h-34">
         {/* Soft Luminous Pastel Halo */}
         <div
-          className="absolute w-28 h-28 rounded-full blur-2xl opacity-75 animate-pulse-ring transition-opacity"
+          className="absolute w-32 h-32 rounded-full blur-2xl opacity-75 animate-pulse-ring transition-opacity"
           style={{ background: isAllDone ? 'rgba(116, 232, 168, 0.72)' : galaxy.portalTheme.glow }}
         />
 
@@ -70,39 +70,39 @@ export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
         >
           <g transform="rotate(-14 100 75)">
             <path
-              d="M 14 75 A 86 24 0 0 1 186 75"
+              d="M 12 75 A 88 25 0 0 1 188 75"
               stroke={ringColors.main}
-              strokeWidth="10"
+              strokeWidth="11"
               strokeLinecap="round"
-              opacity="0.72"
+              opacity="0.74"
             />
           </g>
         </svg>
 
         {/* GLOSSY 2.5D PASTEL PLANET SPHERE */}
         <div
-          className="relative w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300"
+          className="relative w-[112px] h-[112px] sm:w-[118px] sm:h-[118px] rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300"
           style={{
             background: sphereGradient,
-            boxShadow: `0 14px 26px rgba(52, 42, 118, 0.34),
+            boxShadow: `0 16px 30px rgba(52, 42, 118, 0.36),
               inset -6px -10px 16px rgba(42, 30, 96, 0.24),
               inset 5px 6px 14px rgba(255, 255, 255, 0.56),
-              0 0 0 3px ${isAllDone ? '#7CE5AF' : '#FFFFFF'}`,
+              0 0 0 3.5px ${isAllDone ? '#7CE5AF' : '#FFFFFF'}`,
           }}
         >
           {/* Soft Inner Specular Highlight */}
           <div
-            className="pointer-events-none absolute top-2 left-3 w-10 h-4 rounded-full bg-white/55 blur-[0.5px]"
+            className="pointer-events-none absolute top-2 left-3 w-11 h-4.5 rounded-full bg-white/55 blur-[0.5px]"
             style={{ transform: 'rotate(-26deg)' }}
           />
-          <div className="pointer-events-none absolute top-6 left-3 w-2.5 h-2.5 rounded-full bg-white/55" />
+          <div className="pointer-events-none absolute top-7 left-3.5 w-2.5 h-2.5 rounded-full bg-white/55" />
 
-          {/* Clean Focal Storybook Sprite */}
+          {/* Large Clear Focal Storybook Sprite */}
           <img
             src={galaxy.vignetteSprites.main}
             alt={galaxy.title}
             draggable={false}
-            className="relative z-10 w-16 h-16 object-contain drop-shadow-[0_8px_12px_rgba(40,28,90,0.3)] group-hover:scale-108 transition-transform duration-300"
+            className="relative z-10 w-[74px] h-[74px] object-contain drop-shadow-[0_8px_12px_rgba(40,28,90,0.32)] group-hover:scale-108 transition-transform duration-300"
           />
         </div>
 
@@ -144,14 +144,14 @@ export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
         </div>
       </div>
 
-      {/* Clean Minimal Pill Ribbon Under Orb */}
+      {/* Grounded Pill Ribbon Under Orb */}
       <div
-        className={`-mt-2 z-30 px-4 py-1.5 flex items-center gap-1.5 transition-transform ${
+        className={`-mt-2.5 z-30 px-4 py-1.5 flex items-center gap-1.5 transition-transform shadow-md ${
           isAllDone ? 'scene-action-pill-mint' : 'scene-action-pill'
         }`}
       >
         <span className="text-sm leading-none">{galaxy.emoji}</span>
-        <span className="font-storybook text-[13px] font-bold whitespace-nowrap">
+        <span className="font-storybook text-[13.5px] font-bold whitespace-nowrap">
           {galaxy.shortTitle}
         </span>
       </div>

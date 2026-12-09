@@ -9,6 +9,7 @@ import { WelcomeIntroScreen } from './components/WelcomeIntroScreen';
 import { RoomCleanupMission } from './components/RoomCleanupMission';
 import { GroceryMilkMission } from './components/GroceryMilkMission';
 import { BreakfastPrepMission } from './components/BreakfastPrepMission';
+import { LaundrySortMission } from './components/LaundrySortMission';
 import { CustomSceneMission } from './components/CustomSceneMission';
 import { PortalTransition } from './components/PortalTransition';
 import { StarJourneyMap } from './components/StarJourneyMap';
@@ -375,6 +376,12 @@ export const App: React.FC = () => {
             isEditMode={isEditMode}
             selectedNodeId={selectedNodeId}
             onSelectNode={(id) => setSelectedNodeId(id)}
+          />
+        ) : activeMission.id === 'level-laundry-sort' ? (
+          <LaundrySortMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+            isEditMode={isEditMode}
           />
         ) : (
           <CustomSceneMission
