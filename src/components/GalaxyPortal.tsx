@@ -1,159 +1,186 @@
 import React from 'react';
 import { GalaxyConfig, GalaxyId } from '../data/galaxies';
-import { Star3DIcon } from './illustrations/StorybookIcons';
+import {
+  FairySparkleStar,
+  Star3DIcon,
+  StarSlotEmptyIcon,
+} from './illustrations/StorybookIcons';
 
 interface GalaxyPortalProps {
   galaxy: GalaxyConfig;
   completedCount: number;
   totalCount: number;
   floatDelay?: string;
+  isRecommended?: boolean;
   onSelect: (galaxy: GalaxyConfig) => void;
 }
 
-const GALAXY_SPHERE_GRADIENTS: Record<GalaxyId, string> = {
-  'ev-isleri':
-    'radial-gradient(circle at 32% 24%, #DFD4FF 0%, #9F8CF2 48%, #6B56D6 94%)',
-  'el-lezzeti':
-    'radial-gradient(circle at 32% 24%, #FFF1BA 0%, #FFB864 48%, #E97E3B 94%)',
-  'carsi-saglik':
-    'radial-gradient(circle at 32% 24%, #D2F8FF 0%, #5AC8F5 48%, #2E95CF 94%)',
-  'masal-gece':
-    'radial-gradient(circle at 32% 24%, #F8D4FF 0%, #C684F8 48%, #854AD6 94%)',
-};
+interface ClassVisualStyle {
+  domeOverlay: string;
+  ringMain: string;
+  ringHighlight: string;
+  bannerBg: string;
+  bannerBorder: string;
+  bannerText: string;
+  classDot: string;
+  sceneImg: string;
+  sceneHint: string;
+}
 
-const GALAXY_RING_COLORS: Record<GalaxyId, { main: string; highlight: string }> = {
-  'ev-isleri': { main: '#FFD970', highlight: '#FFF9DE' },
-  'el-lezzeti': { main: '#FFF0A8', highlight: '#FFFFFF' },
-  'carsi-saglik': { main: '#9DF0C8', highlight: '#FFFFFF' },
-  'masal-gece': { main: '#FFD584', highlight: '#FFFDF0' },
+const CLASS_STYLES: Record<GalaxyId, ClassVisualStyle> = {
+  'ev-isleri': {
+    domeOverlay: 'rgba(138, 114, 172, 0.14)',
+    ringMain: '#9B82B8',
+    ringHighlight: '#2B241D',
+    bannerBg: '#F6F0E0',
+    bannerBorder: '#2B241D',
+    bannerText: '#2B241D',
+    classDot: '#7B6399',
+    sceneImg: '/assets/laundry-closet-bg.jpg',
+    sceneHint: 'Oda & Düzen',
+  },
+  'el-lezzeti': {
+    domeOverlay: 'rgba(218, 168, 84, 0.16)',
+    ringMain: '#DFB459',
+    ringHighlight: '#2B241D',
+    bannerBg: '#F6F0E0',
+    bannerBorder: '#2B241D',
+    bannerText: '#2B241D',
+    classDot: '#C87D32',
+    sceneImg: '/assets/kitchen-3d.jpg',
+    sceneHint: 'Mutfak',
+  },
+  'carsi-saglik': {
+    domeOverlay: 'rgba(74, 134, 153, 0.15)',
+    ringMain: '#5D98AA',
+    ringHighlight: '#2B241D',
+    bannerBg: '#F6F0E0',
+    bannerBorder: '#2B241D',
+    bannerText: '#2B241D',
+    classDot: '#4A8699',
+    sceneImg: '/assets/market-3d.jpg',
+    sceneHint: 'Çarşı',
+  },
+  'masal-gece': {
+    domeOverlay: 'rgba(185, 67, 49, 0.13)',
+    ringMain: '#C86755',
+    ringHighlight: '#2B241D',
+    bannerBg: '#F6F0E0',
+    bannerBorder: '#2B241D',
+    bannerText: '#2B241D',
+    classDot: '#B94331',
+    sceneImg: '/assets/bedroom-3d.jpg',
+    sceneHint: 'Uyku & Masal',
+  },
 };
 
 /**
- * Bright, Glossy 2.5D Illustrated Kids-App Galaxy Portal Orb
- * Matches our Welcome Splash aesthetic: smooth lineless pastel spheres,
- * crisp white rim, clean glowing orbital ring, focal sprite & minimal pill title.
+ * Hand-Drawn Sketchbook Class Medallion ("Eskiz Sınıf Dünyası")
+ * Drawn directly on pale-yellow sketch paper with dark charcoal ink double-rings,
+ * diagonal pencil cross-hatch shadows, 3-object storytelling cluster, and ink-stamped star slots.
  */
 export const GalaxyPortal: React.FC<GalaxyPortalProps> = ({
   galaxy,
   completedCount,
   totalCount,
   floatDelay = '0s',
+  isRecommended = false,
   onSelect,
 }) => {
   const isAllDone = totalCount > 0 && completedCount >= totalCount;
-  const sphereGradient =
-    GALAXY_SPHERE_GRADIENTS[galaxy.id] || GALAXY_SPHERE_GRADIENTS['ev-isleri'];
-  const ringColors =
-    GALAXY_RING_COLORS[galaxy.id] || GALAXY_RING_COLORS['ev-isleri'];
+  const style = CLASS_STYLES[galaxy.id] || CLASS_STYLES['ev-isleri'];
+  const visibleStars = Math.max(1, Math.min(totalCount || 3, 5));
 
   return (
     <button
       type="button"
       onClick={() => onSelect(galaxy)}
       style={{ animationDelay: floatDelay }}
-      className="group relative flex flex-col items-center focus:outline-none transition-transform duration-300 ease-out hover:scale-108 active:scale-95 cursor-pointer animate-zero-g-float"
-      aria-label={galaxy.title}
+      className="group relative flex flex-col items-center focus:outline-none transition-transform duration-300 ease-out hover:scale-105 active:scale-95 cursor-pointer galaxy-orb-drift"
+      aria-label={`${galaxy.title} — ${style.sceneHint}`}
     >
-      {/* 2.5D Glossy Candy Planet Sphere + Smooth Tilted Orbital Ring (Enlarged & Grounded!) */}
-      <div className="relative flex items-center justify-center w-42 h-32 sm:w-46 sm:h-34">
-        {/* Soft Luminous Pastel Halo */}
+      {/* Clean, Simple, Bold Round Sketchbook Class Stamp (Pinned with Masking Tape!) */}
+      <div className="relative flex items-center justify-center">
+        {/* Tiny Hand-Sketched Kraft Masking Tape Strip at Top */}
         <div
-          className="absolute w-32 h-32 rounded-full blur-2xl opacity-75 animate-pulse-ring transition-opacity"
-          style={{ background: isAllDone ? 'rgba(116, 232, 168, 0.72)' : galaxy.portalTheme.glow }}
+          className="pointer-events-none absolute -top-2 left-1/2 z-40 w-10 h-3.5 rounded-[3px] border-[1.5px] border-[#2B241D]/60 shadow-sm"
+          style={{
+            backgroundColor: 'rgba(232, 206, 148, 0.85)',
+            transform: `translateX(-50%) rotate(${galaxy.id === 'ev-isleri' || galaxy.id === 'carsi-saglik' ? '-5deg' : '5deg'})`,
+          }}
         />
 
-        {/* BACK HALF of Smooth 2.5D Tilted Ring */}
-        <svg
-          viewBox="0 0 200 150"
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          fill="none"
-        >
-          <g transform="rotate(-14 100 75)">
-            <path
-              d="M 12 75 A 88 25 0 0 1 188 75"
-              stroke={ringColors.main}
-              strokeWidth="11"
-              strokeLinecap="round"
-              opacity="0.74"
-            />
-          </g>
-        </svg>
+        {/* Pulsing Dashed Ring ONLY on Recommended Class */}
+        {isRecommended && !isAllDone && (
+          <div className="pointer-events-none absolute -inset-2.5 rounded-full border-[2.5px] border-dashed border-[#B94331] animate-pulse-ring" />
+        )}
 
-        {/* GLOSSY 2.5D PASTEL PLANET SPHERE */}
+        {/* BIG, CLEAN, SOLID CREAM-WHITE ROUND STAMP WITH CLASS-COLORED DRY-MARKER INNER RIM */}
         <div
-          className="relative w-[112px] h-[112px] sm:w-[118px] sm:h-[118px] rounded-full flex items-center justify-center overflow-hidden transition-transform duration-300"
+          className="relative w-[138px] h-[138px] sm:w-[146px] sm:h-[146px] rounded-full flex items-center justify-center border-[4px] border-[#2B241D] transition-transform duration-200 group-hover:scale-[1.04] group-active:translate-y-1"
           style={{
-            background: sphereGradient,
-            boxShadow: `0 16px 30px rgba(52, 42, 118, 0.36),
-              inset -6px -10px 16px rgba(42, 30, 96, 0.24),
-              inset 5px 6px 14px rgba(255, 255, 255, 0.56),
-              0 0 0 3.5px ${isAllDone ? '#7CE5AF' : '#FFFFFF'}`,
+            backgroundColor: '#FFFDF7',
+            boxShadow: isAllDone
+              ? 'inset 0 0 0 8px #D7E8C5, 4px 7px 0 #2B241D'
+              : `inset 0 0 0 8px ${
+                  galaxy.id === 'ev-isleri'
+                    ? '#E2D6EE'
+                    : galaxy.id === 'el-lezzeti'
+                      ? '#F7E3A8'
+                      : galaxy.id === 'carsi-saglik'
+                        ? '#CFE5EB'
+                        : '#F1D4CD'
+                }, 4px 7px 0 #2B241D`,
           }}
         >
-          {/* Soft Inner Specular Highlight */}
-          <div
-            className="pointer-events-none absolute top-2 left-3 w-11 h-4.5 rounded-full bg-white/55 blur-[0.5px]"
-            style={{ transform: 'rotate(-26deg)' }}
-          />
-          <div className="pointer-events-none absolute top-7 left-3.5 w-2.5 h-2.5 rounded-full bg-white/55" />
-
-          {/* Large Clear Focal Storybook Sprite */}
+          {/* Single Big, Crystal-Clear Hero Class Icon (Zero Overlapping Clutter!) */}
           <img
             src={galaxy.vignetteSprites.main}
             alt={galaxy.title}
             draggable={false}
-            className="relative z-10 w-[74px] h-[74px] object-contain drop-shadow-[0_8px_12px_rgba(40,28,90,0.32)] group-hover:scale-108 transition-transform duration-300"
+            className="relative z-10 w-[88px] h-[88px] sm:w-[94px] sm:h-[94px] object-contain drop-shadow-[2px_3px_0_rgba(43,36,29,0.22)] transition-transform duration-200 group-hover:scale-105"
           />
         </div>
 
-        {/* FRONT HALF of Smooth 2.5D Tilted Ring */}
-        <svg
-          viewBox="0 0 200 150"
-          className="absolute inset-0 w-full h-full pointer-events-none z-20"
-          fill="none"
-        >
-          <g transform="rotate(-14 100 75)">
-            <path
-              d="M 186 75 A 86 24 0 0 1 14 75"
-              stroke={ringColors.main}
-              strokeWidth="9"
-              strokeLinecap="round"
-              opacity="0.92"
-            />
-            <path
-              d="M 176 76 A 76 19 0 0 1 26 76"
-              stroke={ringColors.highlight}
-              strokeWidth="3"
-              strokeLinecap="round"
-              opacity="0.88"
-            />
-            <circle cx="156" cy="92" r="4.5" fill="#FFFFFF" />
-          </g>
-        </svg>
-
-        {/* Clean Top-Right Star Counter Pill */}
-        <div
-          className={`absolute top-0 right-1 z-30 px-2.5 py-0.5 rounded-full border shadow-sm flex items-center gap-1 text-[11px] font-bold ${
-            isAllDone
-              ? 'bg-[#E8FAF0] border-[#6BC496] text-[#154A30]'
-              : 'bg-white/96 border-[#EAE4F8] text-[#3B3066]'
-          }`}
-        >
-          <span>{isAllDone ? 'Tamam' : `${completedCount}/${totalCount}`}</span>
-          <Star3DIcon className="w-3.5 h-3.5" />
-        </div>
+        {/* Completed Check Stamp (Top-Right) */}
+        {isAllDone && (
+          <div className="absolute -top-1 -right-1 z-30 w-9 h-9 rounded-full bg-[#6D8B4E] text-[#FFFDF7] border-[2.5px] border-[#2B241D] shadow-[2px_2px_0_#2B241D] flex items-center justify-center text-[16px] font-extrabold">
+            ✓
+          </div>
+        )}
       </div>
 
-      {/* Grounded Pill Ribbon Under Orb */}
+      {/* CLEAN, BIG CLASS TITLE + SIMPLE STARS */}
       <div
-        className={`-mt-2.5 z-30 px-4 py-1.5 flex items-center gap-1.5 transition-transform shadow-md ${
-          isAllDone ? 'scene-action-pill-mint' : 'scene-action-pill'
-        }`}
+        className="mt-2 z-30 rounded-2xl px-4 py-1.5 border-[2.5px] border-[#2B241D] flex flex-col items-center gap-1 shadow-[0_4px_0_#2B241D]"
+        style={{
+          backgroundColor: isAllDone ? '#DFECD0' : '#FFFDF7',
+        }}
       >
-        <span className="text-sm leading-none">{galaxy.emoji}</span>
-        <span className="font-storybook text-[13.5px] font-bold whitespace-nowrap">
-          {galaxy.shortTitle}
-        </span>
+        <div className="flex items-center gap-1.5">
+          <span
+            className="w-2.5 h-2.5 rounded-full shrink-0 border border-[#2B241D]"
+            style={{ backgroundColor: isAllDone ? '#6D8B4E' : style.classDot }}
+          />
+          <span className="font-storybook text-[15.5px] font-extrabold leading-none whitespace-nowrap text-[#2B241D]">
+            {galaxy.shortTitle}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-center gap-1">
+          {Array.from({ length: visibleStars }).map((_, idx) => {
+            const filled = idx < completedCount;
+            return filled ? (
+              <span key={idx}>
+                <Star3DIcon className="w-4 h-4" />
+              </span>
+            ) : (
+              <span key={idx}>
+                <StarSlotEmptyIcon className="w-3.5 h-3.5" />
+              </span>
+            );
+          })}
+        </div>
       </div>
     </button>
   );

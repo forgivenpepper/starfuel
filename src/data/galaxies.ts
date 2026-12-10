@@ -55,7 +55,7 @@ export const GALAXIES: GalaxyConfig[] = [
       left: '/assets/sprites/laundry.png',
       right: '/assets/sprites/bookshelf.png',
     },
-    defaultPortalPos: { x: 28, y: 26, size: 96 },
+    defaultPortalPos: { x: 27, y: 24, size: 96 },
   },
   {
     id: 'el-lezzeti',
@@ -81,7 +81,7 @@ export const GALAXIES: GalaxyConfig[] = [
       left: '/assets/sprites/toaster-toast.png',
       right: '/assets/sprites/milk-pitcher.png',
     },
-    defaultPortalPos: { x: 72, y: 26, size: 96 },
+    defaultPortalPos: { x: 74, y: 31, size: 96 },
   },
   {
     id: 'carsi-saglik',
@@ -107,7 +107,7 @@ export const GALAXIES: GalaxyConfig[] = [
       left: '/assets/sprites/cheese.png',
       right: '/assets/sprites/apple.png',
     },
-    defaultPortalPos: { x: 26, y: 50, size: 92 },
+    defaultPortalPos: { x: 25, y: 49, size: 94 },
   },
   {
     id: 'masal-gece',
@@ -133,7 +133,7 @@ export const GALAXIES: GalaxyConfig[] = [
       left: '/assets/sprites/ginger-cat.png',
       right: '/assets/sprites/storybook.png',
     },
-    defaultPortalPos: { x: 74, y: 50, size: 92 },
+    defaultPortalPos: { x: 73, y: 56, size: 94 },
   },
 ];
 

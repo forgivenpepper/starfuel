@@ -44,7 +44,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
           onClick={onBackToBase}
           aria-label="Geri Dön"
           title="Geri Dön"
-          className="w-11 h-11 rounded-full bg-white/96 backdrop-blur-md border border-[#EAE2D6] shadow-[0_6px_16px_rgba(28,22,58,0.14),0_2px_0_rgba(220,208,190,0.75)] hover:bg-white hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95 flex items-center justify-center shrink-0 text-[#3B2B1E] transition-all"
+          className="w-11 h-11 rounded-full bg-[#F7F2E6] border-[2px] border-[#2B241D] shadow-[2px_3px_0_#2B241D] hover:bg-[#FFFBF0] hover:-translate-y-0.5 active:translate-y-0.5 flex items-center justify-center shrink-0 text-[#2B241D] transition-all"
         >
           <svg
             viewBox="0 0 24 24"
@@ -64,7 +64,7 @@ export const FuelBar: React.FC<FuelBarProps> = ({
       <button
         type="button"
         onClick={onOpenMap}
-        className="group flex-1 h-11 rounded-full bg-white/96 backdrop-blur-md border border-[#EAE2D6] shadow-[0_8px_20px_rgba(28,22,58,0.15),0_2px_0_rgba(220,208,190,0.75)] hover:bg-white active:scale-[0.99] px-1.5 flex items-center gap-2 cursor-pointer transition-all min-w-0"
+        className="group flex-1 h-11 rounded-full bg-[#F7F2E6] border-[2px] border-[#2B241D] shadow-[2px_3px_0_#2B241D] hover:bg-[#FFFBF0] active:translate-y-0.5 px-1.5 flex items-center gap-2 cursor-pointer transition-all min-w-0"
         title="Yolculuk Haritasını Gör"
         aria-label={`Yıldız Yakıtı yüzde ${percentage}. Yolculuk haritasını aç.`}
       >
@@ -81,22 +81,16 @@ export const FuelBar: React.FC<FuelBarProps> = ({
 
         {/* Liquid Star-Fuel Gauge + Crisp Percentage */}
         <div className="flex-1 flex flex-col justify-center gap-0.5 min-w-0">
-          <div className="w-full h-3.5 rounded-full bg-[#EFE9DF] p-[2px] shadow-[inset_0_1.5px_3px_rgba(62,46,30,0.16)] relative overflow-hidden">
+          <div className="w-full h-3.5 rounded-full bg-[#E6DEC9] border-[1.5px] border-[#2B241D] p-[1.5px] relative overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-500 ease-out relative overflow-hidden"
               style={{
                 width: `${Math.max(12, percentage)}%`,
                 background: isFull
-                  ? 'linear-gradient(90deg, #4CC587 0%, #6EE7B7 100%)'
-                  : 'linear-gradient(90deg, #F59E0B 0%, #FBBF24 55%, #FDE047 100%)',
-                boxShadow: isCharging
-                  ? '0 0 12px rgba(76, 197, 135, 0.85)'
-                  : '0 1px 4px rgba(245, 158, 11, 0.35)',
+                  ? 'repeating-linear-gradient(-45deg, #6D8B4E 0px, #6D8B4E 6px, #7E9D5C 6px, #7E9D5C 10px)'
+                  : 'repeating-linear-gradient(-45deg, #DFB459 0px, #DFB459 6px, #E8C472 6px, #E8C472 10px)',
               }}
-            >
-              {/* Soft Top Liquid Specular Highlight */}
-              <div className="absolute inset-x-1 top-[1.5px] h-[3.5px] rounded-full bg-white/55" />
-            </div>
+            />
           </div>
 
           <div className="flex items-center justify-between px-0.5 leading-none">
@@ -130,8 +124,8 @@ export const FuelBar: React.FC<FuelBarProps> = ({
         </div>
       </button>
 
-      {/* Unified Utility Action Pill Group (Map, Sound, Studio — Crisp Vector Icons!) */}
-      <div className="h-11 rounded-full bg-white/96 backdrop-blur-md border border-[#EAE2D6] shadow-[0_8px_20px_rgba(28,22,58,0.15),0_2px_0_rgba(220,208,190,0.75)] px-1 flex items-center gap-0.5 shrink-0">
+      {/* Unified Utility Action Pill Group (Map, Sound, Studio — Hand-Inked Sketchbook Pill!) */}
+      <div className="h-11 rounded-full bg-[#F7F2E6] border-[2px] border-[#2B241D] shadow-[2px_3px_0_#2B241D] px-1 flex items-center gap-0.5 shrink-0">
         {/* Star-Journey Map Button */}
         <button
           type="button"

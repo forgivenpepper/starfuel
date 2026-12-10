@@ -1,6 +1,91 @@
 import React from 'react';
+import { ZumiAccessoryId, usePlayerRewards } from '../../utils/playerRewardsStore';
 
 export type ZumiPose = 'auto' | 'wave' | 'hop' | 'peek' | 'float' | 'giggle' | 'hero';
+
+const ZumiAccessoryOverlay: React.FC<{ accessory: ZumiAccessoryId }> = ({ accessory }) => {
+  if (accessory === 'none') return null;
+  if (accessory === 'star-crown') {
+    return (
+      <svg
+        viewBox="0 0 80 42"
+        className="pointer-events-none absolute top-[11%] left-1/2 -translate-x-1/2 w-[44%] z-20 drop-shadow-[0_3px_5px_rgba(148,92,16,0.35)]"
+        fill="none"
+      >
+        <path
+          d="M12 34 L8 14 L25 22 L40 6 L55 22 L72 14 L68 34 Z"
+          fill="#FFD858"
+          stroke="#C97E12"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <circle cx="40" cy="23" r="4.5" fill="#FF7EA8" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="24" cy="26" r="3" fill="#7DE8C4" />
+        <circle cx="56" cy="26" r="3" fill="#7DD3FC" />
+      </svg>
+    );
+  }
+  if (accessory === 'chef-hat') {
+    return (
+      <svg
+        viewBox="0 0 86 54"
+        className="pointer-events-none absolute top-[4%] left-1/2 -translate-x-1/2 w-[50%] z-20 drop-shadow-[0_4px_6px_rgba(62,42,92,0.28)]"
+        fill="none"
+      >
+        <path
+          d="M22 38 C11 36 8 20 20 15 C22 4 40 2 46 11 C55 3 72 8 68 20 C78 24 74 37 64 38 Z"
+          fill="#FFFFFF"
+          stroke="#D4C8E8"
+          strokeWidth="2.8"
+          strokeLinejoin="round"
+        />
+        <rect
+          x="20"
+          y="36"
+          width="46"
+          height="11"
+          rx="4"
+          fill="#FFF4D4"
+          stroke="#DFB354"
+          strokeWidth="2.4"
+        />
+      </svg>
+    );
+  }
+  if (accessory === 'space-goggles') {
+    return (
+      <svg
+        viewBox="0 0 90 36"
+        className="pointer-events-none absolute top-[21%] left-1/2 -translate-x-1/2 w-[50%] z-20 drop-shadow-[0_3px_5px_rgba(32,58,108,0.32)]"
+        fill="none"
+      >
+        <path d="M6 18 H84" stroke="#5E4A9E" strokeWidth="5" strokeLinecap="round" />
+        <rect x="14" y="6" width="26" height="22" rx="11" fill="#7CE4FF" fillOpacity="0.58" stroke="#3689B8" strokeWidth="3.2" />
+        <rect x="50" y="6" width="26" height="22" rx="11" fill="#7CE4FF" fillOpacity="0.58" stroke="#3689B8" strokeWidth="3.2" />
+        <path d="M20 13 L28 11" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M56 13 L64 11" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  // sleep-cap
+  return (
+    <svg
+      viewBox="0 0 90 56"
+      className="pointer-events-none absolute top-[5%] left-[52%] -translate-x-1/2 w-[52%] z-20 drop-shadow-[0_4px_6px_rgba(68,42,118,0.3)]"
+      fill="none"
+    >
+      <path
+        d="M16 38 C20 12 52 4 74 20 C62 24 58 32 62 38 Z"
+        fill="#A982F2"
+        stroke="#6B48B8"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+      <rect x="12" y="34" width="52" height="11" rx="5.5" fill="#FFFDF8" stroke="#D5C8EE" strokeWidth="2.2" />
+      <circle cx="76" cy="22" r="7" fill="#FFE68C" stroke="#D89E28" strokeWidth="2" />
+    </svg>
+  );
+};
 
 interface AlienProps {
   mood?: 'normal' | 'excited' | 'cheering';
@@ -21,6 +106,7 @@ export const AlienCharacter: React.FC<AlienProps> = ({
   flip = false,
   className = 'w-28 h-28',
 }) => {
+  const { equippedAccessory } = usePlayerRewards();
   const isCheering = mood === 'cheering';
   const isExcited = mood === 'excited';
 
@@ -64,13 +150,14 @@ export const AlienCharacter: React.FC<AlienProps> = ({
         style={{ transform: flip ? 'scaleX(-1)' : 'scaleX(1)' }}
       >
         {/* Continuous Silky-Smooth 60fps Harmonic Motion Wrapper */}
-        <div className={`w-full h-full flex items-center justify-center zumi-pose-${resolvedPose}`}>
+        <div className={`relative w-full h-full flex items-center justify-center zumi-pose-${resolvedPose}`}>
           <img
-            src="/assets/sprites/welcome-zumi-2d.png?v=3"
+            src="/assets/sprites/welcome-zumi-2d.png?v=4"
             alt={isCheering ? 'Sevinen Uzaylı Zumi' : 'Uzaylı Zumi'}
             draggable={false}
             className="w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(32,20,44,0.3)]"
           />
+          <ZumiAccessoryOverlay accessory={equippedAccessory} />
         </div>
       </div>
     </div>

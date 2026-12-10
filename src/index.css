@@ -1411,3 +1411,327 @@
   transform: translateY(2px) scale(0.93);
   box-shadow: 0 0.5px 0 rgba(164, 122, 80, 0.25);
 }
+
+/* ============================================================================
+   MAIN GALAXY FLUID COSMOS MOTION (Silky C1-Continuous 60fps Drifts & Streams)
+   ============================================================================ */
+@keyframes galaxy-orb-drift-kf {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0.9deg);
+  }
+}
+
+.galaxy-orb-drift {
+  animation: galaxy-orb-drift-kf 6.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes galaxy-cloud-glide-kf {
+  0%, 100% {
+    transform: translate3d(-24px, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, -4px, 0);
+  }
+}
+
+.galaxy-cloud-glide {
+  animation: galaxy-cloud-glide-kf 24s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes galaxy-stream-flow-kf {
+  from {
+    stroke-dashoffset: 38;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.galaxy-stream-flow {
+  animation: galaxy-stream-flow-kf 2.1s linear infinite;
+}
+
+@keyframes orb-star-twinkle-kf {
+  0%, 100% {
+    transform: scale(0.84) rotate(-6deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.16) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+.orb-star-twinkle {
+  animation: orb-star-twinkle-kf 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* ============================================================================
+   MEMORY MATCH 3D STORYBOOK PLAYING CARDS (Tactile 3D Flip + Glossy Shine)
+   ============================================================================ */
+.memory-card-scene {
+  perspective: 900px;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.32, 1.28, 0.56, 1);
+  will-change: transform;
+}
+
+.memory-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+}
+
+.memory-card-back-toy {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.34) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(155deg, #FFB38A 0%, #F8869F 54%, #E3648E 100%);
+  background-size: 100% 100%, 14px 14px, 100% 100%;
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 5px 0 rgba(188, 72, 114, 0.42),
+    0 10px 18px rgba(88, 38, 68, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.memory-card-back-library {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.34) 0%, transparent 45%),
+    radial-gradient(rgba(255, 244, 198, 0.24) 1.5px, transparent 1.5px),
+    linear-gradient(155deg, #BFA0FF 0%, #8E6CE6 54%, #6745C4 100%);
+  background-size: 100% 100%, 14px 14px, 100% 100%;
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 5px 0 rgba(78, 52, 158, 0.44),
+    0 10px 18px rgba(48, 32, 108, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.memory-card-front-surface {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 5px 0 rgba(176, 158, 206, 0.42),
+    0 10px 18px rgba(56, 42, 104, 0.16),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96);
+}
+
+.memory-card-front-matched {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF6 100%);
+  border: 3px solid #6ED5A4;
+  box-shadow:
+    0 5px 0 rgba(62, 168, 118, 0.42),
+    0 0 20px rgba(108, 224, 168, 0.48),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98);
+}
+
+@keyframes memory-match-gloss {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+.memory-match-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.78) 50%,
+    transparent 100%
+  );
+  animation: memory-match-gloss 0.85s ease-out forwards;
+}
+
+.memory-board-mat {
+  background: linear-gradient(180deg, #F7F2E6 0%, #EFE7D5 100%);
+  border: 2.5px solid #2B241D;
+  box-shadow:
+    4px 5px 0 rgba(43, 36, 29, 0.85),
+    0 14px 28px rgba(43, 36, 29, 0.16);
+}
+
+/* ============================================================================
+   CHILDREN'S HAND-DRAWN SKETCHBOOK & INK-ON-PAPER GLOBAL THEME
+   (Fibrous oatmeal paper #EAE4D6/#F7F2E6, dark charcoal ink outlines #2B241D,
+    cross-hatch pencil offset shadows, warm terracotta/ochre/sage marker washes)
+   ============================================================================ */
+h1, h2, h3, .font-storybook {
+  font-family: 'Patrick Hand', 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+button {
+  font-family: 'Patrick Hand', 'Baloo 2', 'Nunito', system-ui, sans-serif;
+}
+
+.storybook-title-gold {
+  font-family: 'Patrick Hand', 'Baloo 2', sans-serif;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #2B241D;
+  text-shadow: 2px 2px 0 #EEDBA8;
+  filter: none;
+}
+
+.cosmic-glass {
+  background: #F7F2E6;
+  border: 2px solid #2B241D;
+  box-shadow: 3px 3px 0 #2B241D;
+}
+
+.soft-3d-pill {
+  background-color: #F7F2E6;
+  border: 2px solid #2B241D;
+  border-radius: 9999px;
+  box-shadow: 2.5px 3px 0 #2B241D;
+}
+
+.soft-3d-card {
+  background-color: #F7F2E6;
+  background-image: url('/assets/sketch-paper-tile.jpg');
+  background-size: 280px 280px;
+  border: 2.5px solid #2B241D !important;
+  border-radius: 22px;
+  box-shadow:
+    4px 5px 0 #2B241D,
+    0 16px 32px rgba(43, 36, 29, 0.22);
+}
+
+.storybook-cta-btn {
+  background: repeating-linear-gradient(
+    -45deg,
+    #B94331 0px,
+    #B94331 12px,
+    #C44D3A 12px,
+    #C44D3A 18px
+  ) !important;
+  color: #FFFBF0 !important;
+  border: 2.5px solid #2B241D !important;
+  border-radius: 18px !important;
+  box-shadow: 3px 4px 0 #2B241D !important;
+  text-shadow: 0 1px 0 rgba(43, 36, 29, 0.45);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.storybook-cta-btn:hover {
+  filter: brightness(1.06);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 #2B241D !important;
+}
+
+.storybook-cta-btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 #2B241D !important;
+}
+
+.scene-medallion {
+  background: #F7F2E6 !important;
+  border: 2px solid #2B241D !important;
+  box-shadow: 2px 2.5px 0 #2B241D !important;
+  color: #2B241D !important;
+}
+
+.scene-action-pill-mint {
+  background: #DCE8CE !important;
+  border: 2px solid #2B241D !important;
+  border-radius: 14px !important;
+  box-shadow: 2.5px 3px 0 #2B241D !important;
+  color: #2B241D !important;
+}
+
+.scene-action-pill,
+.scene-action-pill-gold {
+  background: #FAF4E4 !important;
+  border: 2px solid #2B241D !important;
+  border-radius: 14px !important;
+  box-shadow: 2.5px 3px 0 #2B241D !important;
+  color: #2B241D !important;
+}
+
+.scene-action-pill-gold {
+  background: #F4E1A6 !important;
+}
+
+.storybook-badge-alert {
+  background: #F6DDD6 !important;
+  border: 2px solid #2B241D !important;
+  border-radius: 9999px !important;
+  box-shadow: 2px 2px 0 #2B241D !important;
+  color: #8F2C1D !important;
+  font-weight: 800;
+}
+
+.maze-dpad-btn {
+  background: #F7F2E6 !important;
+  color: #2B241D !important;
+  border: 2px solid #2B241D !important;
+  border-radius: 14px !important;
+  box-shadow: 2.5px 3px 0 #2B241D !important;
+}
+
+.maze-dpad-btn:active {
+  transform: translate(1.5px, 2px);
+  box-shadow: 1px 1px 0 #2B241D !important;
+}
+
+/* Hand-Drawn Ink Paper Cutout Shadow for Sprites */
+.toy-3d-shadow {
+  filter: drop-shadow(2px 4px 0 rgba(43, 36, 29, 0.24))
+          drop-shadow(0 6px 8px rgba(43, 36, 29, 0.16));
+}
+
+.toy-3d-dragging {
+  filter: drop-shadow(4px 8px 0 rgba(43, 36, 29, 0.28))
+          drop-shadow(0 12px 16px rgba(43, 36, 29, 0.22));
+}
+
+/* Sketchbook Memory Cards */
+.memory-card-back-toy,
+.memory-card-back-library {
+  border: 2.5px solid #2B241D !important;
+  box-shadow: 3px 4px 0 #2B241D !important;
+}
+
+.memory-card-front-surface {
+  background: #F7F2E6 !important;
+  border: 2.5px solid #2B241D !important;
+  box-shadow: 3px 4px 0 #2B241D !important;
+}
+
+.memory-card-front-matched {
+  background: #E8F2DF !important;
+  border: 2.5px solid #2B241D !important;
+  box-shadow: 3px 4px 0 #6D8B4E !important;
+}

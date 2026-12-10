@@ -409,31 +409,23 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
     (dragState?.item.targetSide === 'right' && !hoveredSide);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D162C]/70 backdrop-blur-sm p-3.5 select-none">
-      <div className="w-full max-w-[388px] soft-3d-card bg-white border border-[#EDE1C8] px-4 pt-4 pb-4 flex flex-col items-center relative overflow-visible animate-pop-in">
-        {/* Cold-Press Watercolor Paper Grain Across Modal Card */}
-        <svg
-          className="pointer-events-none absolute inset-0 w-full h-full rounded-[26px] opacity-[0.10] mix-blend-multiply"
-          aria-hidden="true"
-        >
-          <rect width="100%" height="100%" filter="url(#wc-paper-texture)" />
-        </svg>
-
-        {/* Top Storybook Header with Real Watercolor Scale Icon & Live Balance Pill */}
-        <div className="relative z-10 w-full flex items-center justify-between mb-2 px-0.5">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-full bg-[#FFF7DF] border-2 border-[#E3B864] shadow-sm flex items-center justify-center p-1">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#181430]/76 backdrop-blur-md p-3 select-none">
+      <div className="relative w-full max-w-[404px] rounded-[32px] bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF8] to-[#FAF1E2] border-[3px] border-white p-4 shadow-[0_24px_56px_rgba(20,14,48,0.48)] flex flex-col items-center overflow-visible animate-pop-in">
+        {/* Top Clean 2.5D Storybook Header */}
+        <div className="relative z-10 w-full flex items-center justify-between mb-2.5 px-0.5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-b from-[#FFFDF4] to-[#FFF0C8] border-[2px] border-[#EFC668] shadow-sm flex items-center justify-center p-1">
               <img
-                src="/assets/sprites/brass-scale.png"
+                src="/assets/sprites/brass-scale.png?v=4"
                 alt="Manav Terazisi"
                 className="w-full h-full object-contain"
               />
             </div>
             <div>
-              <h3 className="text-[16px] font-extrabold text-[#4B321C] leading-tight">
+              <h3 className="font-storybook text-[17px] font-extrabold text-[#3E2816] leading-tight">
                 Manav Terazisi
               </h3>
-              <p className="text-[11px] font-bold text-[#8A6B4A] leading-tight">
+              <p className="text-[11.5px] font-bold text-[#85674A] leading-tight">
                 Kefelere koy ve dengele
               </p>
             </div>
@@ -441,10 +433,10 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
 
           <div className="flex items-center gap-1.5">
             <div
-              className={`px-2.5 py-1 rounded-full text-[11px] font-black border-2 shadow-sm transition-all duration-300 ${
+              className={`px-3 py-1 rounded-full text-[11.5px] font-extrabold border-[2px] shadow-sm transition-all duration-300 ${
                 physics.isComplete
-                  ? 'bg-[#E2F7EB] border-[#5BB386] text-[#1F6342] scale-105'
-                  : 'bg-[#FFF6DA] border-[#E4BA63] text-[#664119]'
+                  ? 'bg-[#E5FBF0] border-[#5AC492] text-[#175B3A] scale-105'
+                  : 'bg-[#FFF6D8] border-[#EBC058] text-[#664012]'
               }`}
             >
               {physics.leftGrams}g / {physics.rightGrams}g
@@ -454,7 +446,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Kapat"
-                className="w-9 h-9 rounded-full bg-[#FFF5F6] border border-[#F2BCC7] text-[#9F2442] font-bold text-sm flex items-center justify-center hover:bg-[#FDE6EA] active:scale-95 transition"
+                className="w-9 h-9 rounded-full bg-white hover:bg-[#FFF2F5] border border-[#EED2DA] text-[#9E2846] font-extrabold text-sm shadow-sm flex items-center justify-center active:scale-92 transition cursor-pointer"
               >
                 ✕
               </button>
@@ -463,15 +455,15 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
         </div>
 
         {/* ============================================================
-            INTERACTIVE WATERCOLOR BALANCE SCALE STAGE (REAL PHYSICS!)
+            SUNLIT 2.5D GOLDEN BRASS BALANCE SCALE STAGE (REAL PHYSICS!)
            ============================================================ */}
         <div
           ref={stageRef}
-          className="relative z-10 w-full aspect-[4/3] rounded-[24px] border-2 border-[#E3C998] shadow-[inset_0_4px_14px_rgba(120,82,36,0.16)] overflow-hidden select-none bg-[#FCF5E7]"
+          className="relative z-10 w-full aspect-[4/3] rounded-[24px] border-[2.5px] border-white shadow-[0_10px_24px_rgba(62,38,16,0.16),inset_0_2px_10px_rgba(120,82,36,0.12)] overflow-hidden select-none bg-[#FCF5E7]"
         >
-          {/* 1. Painted Arches Paper Sunlit Watercolor Counter Backdrop */}
+          {/* 1. Sunlit Honey-Oak Counter & Soft Market Awning Bokeh Backdrop */}
           <img
-            src="/assets/sprites/scale-stage-bg.jpg"
+            src="/assets/sprites/scale-stage-bg.jpg?v=4"
             alt=""
             aria-hidden="true"
             draggable={false}
@@ -489,40 +481,43 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
             />
           )}
 
-          {/* Top-Left & Top-Right Subtle Pan Labels */}
-          <div className="pointer-events-none absolute top-2 inset-x-2.5 flex items-center justify-between z-20">
+          {/* Crisp Frosted Pan Weight Capsules */}
+          <div className="pointer-events-none absolute top-2.5 inset-x-2.5 flex items-center justify-between z-20">
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-black border transition-all duration-300 ${
+              className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border-[1.5px] backdrop-blur-sm transition-all duration-300 ${
                 isLeftGlowing
-                  ? 'bg-[#FFF3B0] border-[#D99B28] text-[#4A2E10] scale-105 shadow'
-                  : 'bg-white/85 border-[#E5D3B3] text-[#6B4E31]'
+                  ? 'bg-[#FFF3B4] border-[#E0A024] text-[#4E2F08] scale-105 shadow-md'
+                  : 'bg-white/90 border-white text-[#61452A] shadow-sm'
               }`}
             >
-              Sol Kefe • {physics.leftGrams} g
+              Sol • {physics.leftGrams} g
             </span>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-black border transition-all duration-300 ${
+              className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border-[1.5px] backdrop-blur-sm transition-all duration-300 ${
                 isRightGlowing
-                  ? 'bg-[#FFF3B0] border-[#D99B28] text-[#4A2E10] scale-105 shadow'
-                  : 'bg-white/85 border-[#E5D3B3] text-[#6B4E31]'
+                  ? 'bg-[#FFF3B4] border-[#E0A024] text-[#4E2F08] scale-105 shadow-md'
+                  : 'bg-white/90 border-white text-[#61452A] shadow-sm'
               }`}
             >
-              Sağ Kefe • {physics.rightGrams} g
+              Sağ • {physics.rightGrams} g
             </span>
           </div>
 
-          {/* 2. Hand-Painted Watercolor Pedestal, Turned Column & Porcelain Dial */}
+          {/* Grounded Countertop Contact Shadow Directly Under Scale Base */}
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[7%] w-[42%] h-4 rounded-full bg-[#4E2D12]/36 blur-[4px]" />
+
+          {/* 2. Glossy 2.5D Brass Pedestal, Turned Column & Cream-Mint Dial */}
           <img
-            src="/assets/sprites/scale-pedestal.png"
+            src="/assets/sprites/scale-pedestal.png?v=4"
             alt="Pirinç Terazi Gövdesi"
             draggable={false}
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[12%] w-[66%] h-auto object-contain"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[8%] h-[84%] w-auto object-contain drop-shadow-[0_6px_10px_rgba(62,36,12,0.2)]"
           />
 
-          {/* 3. Live Sweeping Gouache Dial Needle + Gram Readout on the Porcelain Dial */}
+          {/* 3. Live Sweeping Coral Dial Needle + Gram Readout on the Cream Dial */}
           <div
-            style={{ left: '50%', top: '57.2%' }}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[16.5%] aspect-square flex items-center justify-center"
+            style={{ left: '50%', top: '50.2%' }}
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[17%] aspect-square flex items-center justify-center"
           >
             <svg viewBox="0 0 64 64" className="w-full h-full overflow-visible">
               <g
@@ -533,82 +528,79 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 }}
               >
                 <polygon
-                  points="32,8 29.2,33 34.8,33"
-                  fill={physics.isComplete ? '#2B9362' : '#CF4B56'}
-                  stroke="#5A371A"
-                  strokeWidth="1.2"
+                  points="32,8 29,33 35,33"
+                  fill={physics.isComplete ? '#2BA06A' : '#E35664'}
+                  stroke="#5E351A"
+                  strokeWidth="1.3"
                   strokeLinejoin="round"
                 />
               </g>
-              <circle cx="32" cy="32" r="5" fill="#78481E" stroke="#F6CF77" strokeWidth="1.8" />
+              <circle cx="32" cy="32" r="5.2" fill="#D8665C" stroke="#F8D47C" strokeWidth="2" />
               <circle cx="30.6" cy="30.6" r="1.5" fill="#FFFDF5" />
             </svg>
-            <span className="absolute bottom-[13%] text-[9px] font-black text-[#5C3A1C] tracking-tight">
+            <span className="absolute bottom-[8%] text-[9.5px] font-black text-[#5C3A1C] tracking-tight">
               {displayGrams}g
             </span>
           </div>
 
           {/* ============================================================
-              4. REAL 60FPS DAMPED-SPRING WATERCOLOR BEAM & HANGING PANS
+              4. REAL 60FPS DAMPED-SPRING 2.5D BRASS BEAM & HANGING PANS
              ============================================================ */}
           <div
             style={{
               left: '50%',
-              top: '25.2%',
-              width: '74%',
-              height: '18%',
-              transformOrigin: '50% 50%',
-              transform: `translate(-50%, -50%) rotate(${beamAngle.toFixed(2)}deg)`,
+              top: '23.8%',
+              width: '68%',
+              height: '17%',
+              transformOrigin: '50% 42%',
+              transform: `translate(-50%, -42%) rotate(${beamAngle.toFixed(2)}deg)`,
               willChange: 'transform',
             }}
             className="absolute pointer-events-none"
           >
-            {/* Hand-Painted Watercolor Crossbeam PNG */}
+            {/* Glossy 2.5D Arched Brass Crossbeam PNG */}
             <img
-              src="/assets/sprites/scale-beam.png"
+              src="/assets/sprites/scale-beam.png?v=4"
               alt="Pirinç Terazi Kolu"
               draggable={false}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(62,36,14,0.22)]"
             />
 
             {/* LEFT HANGING PAN (Produce Drop Target — Counter-rotated to stay level!) */}
             <div
               ref={leftPanRef}
               style={{
-                left: '10.5%',
-                top: '56%',
-                width: '48%',
+                left: '7.5%',
+                top: '74%',
+                width: '54%',
                 aspectRatio: '1 / 1',
-                transformOrigin: '50% 6.5%',
-                transform: `translate(-50%, -6.5%) rotate(${(-beamAngle).toFixed(2)}deg)`,
+                transformOrigin: '50% 6%',
+                transform: `translate(-50%, -6%) rotate(${(-beamAngle).toFixed(2)}deg)`,
                 willChange: 'transform',
               }}
               className="absolute pointer-events-auto"
             >
-              {/* Soft Golden Drop Zone Halo when Dragging Produce */}
               {isLeftGlowing && (
-                <div className="pointer-events-none absolute inset-[14%] top-[36%] rounded-full bg-[#FFE07D]/55 blur-md animate-pulse" />
+                <div className="pointer-events-none absolute inset-[14%] top-[44%] rounded-full bg-[#FFE07D]/55 blur-md animate-pulse" />
               )}
 
-              {/* Back Chains & Hammered Brass Saucer Interior */}
               <img
-                src="/assets/sprites/scale-pan-back.png"
+                src="/assets/sprites/scale-pan-back.png?v=4"
                 alt=""
                 draggable={false}
                 className="pointer-events-none absolute inset-0 w-full h-full object-contain"
               />
 
-              {/* REAL WATERCOLOR APPLE SITTING IN LEFT PAN */}
               {leftItemIds.includes('apple') && (
                 <button
                   type="button"
                   onClick={() => handleRemoveFromPan('apple', 'left')}
                   title="Elmayı çıkar"
                   style={{
-                    left: leftItemIds.includes('bread') ? '16%' : '29%',
-                    top: '41%',
-                    width: '42%',
-                    height: '42%',
+                    left: leftItemIds.includes('bread') ? '18%' : '30%',
+                    top: '52%',
+                    width: '38%',
+                    height: '38%',
                     transition: 'left 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
                   }}
                   className="absolute focus:outline-none cursor-pointer animate-scale-item-drop"
@@ -622,17 +614,16 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 </button>
               )}
 
-              {/* REAL WATERCOLOR BREAD SITTING IN LEFT PAN */}
               {leftItemIds.includes('bread') && (
                 <button
                   type="button"
                   onClick={() => handleRemoveFromPan('bread', 'left')}
                   title="Ekmeği çıkar"
                   style={{
-                    left: leftItemIds.includes('apple') ? '44%' : '27%',
-                    top: '39%',
-                    width: '46%',
-                    height: '46%',
+                    left: leftItemIds.includes('apple') ? '44%' : '28%',
+                    top: '49%',
+                    width: '44%',
+                    height: '44%',
                     transition: 'left 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
                   }}
                   className="absolute focus:outline-none cursor-pointer animate-scale-item-drop"
@@ -646,18 +637,16 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 </button>
               )}
 
-              {/* Front Hammered Brass Bowl Lip */}
               <img
-                src="/assets/sprites/scale-pan-front.png"
+                src="/assets/sprites/scale-pan-front.png?v=4"
                 alt=""
                 draggable={false}
                 className="pointer-events-none absolute inset-0 w-full h-full object-contain"
               />
 
-              {/* Hover Drop Pill */}
               {hoveredSide === 'left' && dragState?.item.targetSide === 'left' && (
-                <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[26%] px-2 py-0.5 rounded-full bg-[#FFF3B0] border border-[#C98A28] text-[9px] font-black text-[#4A2E10] shadow whitespace-nowrap">
-                  Bırak! ✨
+                <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[34%] px-2.5 py-0.5 rounded-full bg-[#FFE270] border border-[#C68616] text-[10px] font-black text-[#4F2D04] shadow whitespace-nowrap">
+                  Bırak!
                 </div>
               )}
             </div>
@@ -666,40 +655,37 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
             <div
               ref={rightPanRef}
               style={{
-                left: '89.5%',
-                top: '56%',
-                width: '48%',
+                left: '92.5%',
+                top: '74%',
+                width: '54%',
                 aspectRatio: '1 / 1',
-                transformOrigin: '50% 6.5%',
-                transform: `translate(-50%, -6.5%) rotate(${(-beamAngle).toFixed(2)}deg)`,
+                transformOrigin: '50% 6%',
+                transform: `translate(-50%, -6%) rotate(${(-beamAngle).toFixed(2)}deg)`,
                 willChange: 'transform',
               }}
               className="absolute pointer-events-auto"
             >
-              {/* Soft Golden Drop Zone Halo when Dragging Weights */}
               {isRightGlowing && (
-                <div className="pointer-events-none absolute inset-[14%] top-[36%] rounded-full bg-[#FFE07D]/55 blur-md animate-pulse" />
+                <div className="pointer-events-none absolute inset-[14%] top-[44%] rounded-full bg-[#FFE07D]/55 blur-md animate-pulse" />
               )}
 
-              {/* Back Chains & Hammered Brass Saucer Interior */}
               <img
-                src="/assets/sprites/scale-pan-back.png"
+                src="/assets/sprites/scale-pan-back.png?v=4"
                 alt=""
                 draggable={false}
                 className="pointer-events-none absolute inset-0 w-full h-full object-contain"
               />
 
-              {/* 350g Watercolor Shopkeeper Weight */}
               {rightItemIds.includes('weight-350') && (
                 <button
                   type="button"
                   onClick={() => handleRemoveFromPan('weight-350', 'right')}
                   title="350g ağırlığı çıkar"
                   style={{
-                    left: rightItemIds.includes('weight-500') ? '22%' : '36%',
-                    top: '44%',
-                    width: '28%',
-                    height: '32%',
+                    left: rightItemIds.includes('weight-500') ? '23%' : '36%',
+                    top: '56%',
+                    width: '26%',
+                    height: '30%',
                     transition: 'left 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
                   }}
                   className="absolute focus:outline-none cursor-pointer animate-scale-item-drop"
@@ -713,7 +699,6 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 </button>
               )}
 
-              {/* 500g Watercolor Shopkeeper Weight */}
               {rightItemIds.includes('weight-500') && (
                 <button
                   type="button"
@@ -721,9 +706,9 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                   title="500g ağırlığı çıkar"
                   style={{
                     left: rightItemIds.includes('weight-350') ? '48%' : '34%',
-                    top: '39%',
-                    width: '33%',
-                    height: '37%',
+                    top: '51%',
+                    width: '31%',
+                    height: '35%',
                     transition: 'left 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
                   }}
                   className="absolute focus:outline-none cursor-pointer animate-scale-item-drop"
@@ -737,45 +722,43 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                 </button>
               )}
 
-              {/* Front Hammered Brass Bowl Lip */}
               <img
-                src="/assets/sprites/scale-pan-front.png"
+                src="/assets/sprites/scale-pan-front.png?v=4"
                 alt=""
                 draggable={false}
                 className="pointer-events-none absolute inset-0 w-full h-full object-contain"
               />
 
-              {/* Hover Drop Pill */}
               {hoveredSide === 'right' && dragState?.item.targetSide === 'right' && (
-                <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[26%] px-2 py-0.5 rounded-full bg-[#FFF3B0] border border-[#C98A28] text-[9px] font-black text-[#4A2E10] shadow whitespace-nowrap">
-                  Bırak! ✨
+                <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[34%] px-2.5 py-0.5 rounded-full bg-[#FFE270] border border-[#C68616] text-[10px] font-black text-[#4F2D04] shadow whitespace-nowrap">
+                  Bırak!
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Live Zumi Guidance Status Strip */}
+        {/* Clean Frosted Guidance Status Pill */}
         <div
-          className={`relative z-10 w-full mt-2 py-1.5 px-3 rounded-full text-center text-[11px] font-black border-2 transition-colors duration-300 flex items-center justify-center gap-1.5 ${
+          className={`relative z-10 w-full mt-2.5 py-2 px-3.5 rounded-full text-center text-[12px] font-extrabold border-[2px] transition-colors duration-300 flex items-center justify-center gap-1.5 shadow-sm ${
             physics.isComplete
-              ? 'bg-[#E2F7EB] border-[#66BD91] text-[#1F6342]'
-              : 'bg-[#FFF6DA] border-[#E7C67D] text-[#5C3D1E]'
+              ? 'bg-[#E5FBF0] border-[#5AC492] text-[#175B3A]'
+              : 'bg-white border-[#ECE0CC] text-[#56381A]'
           }`}
         >
-          {physics.isComplete && <Star3DIcon className="w-4 h-4 animate-bounce shrink-0" />}
+          {physics.isComplete && <Star3DIcon className="w-4.5 h-4.5 animate-bounce shrink-0" />}
           <span>{physics.guidanceText}</span>
         </div>
 
         {/* ============================================================
-            INTERACTIVE DRAGGABLE SHELF: PRODUCE (LEFT) & WEIGHTS (RIGHT)
+            MODERN GLOSSY 2.5D TACTILE ITEM & WEIGHT BUTTON TRAYS
            ============================================================ */}
         {!physics.isComplete ? (
-          <div className="relative z-20 w-full grid grid-cols-2 gap-2 mt-2.5">
-            {/* Left Group: Draggable Produce -> Left Pan */}
-            <div className="rounded-2xl bg-[#FFFBF2] border-2 border-[#EAD4A5] p-2 flex flex-col items-center gap-1.5">
-              <span className="text-[11px] font-extrabold text-[#7B562E] tracking-tight">
-                ↖ Sol Kefeye (Yiyecek)
+          <div className="relative z-20 w-full grid grid-cols-2 gap-2.5 mt-2.5">
+            {/* Left Tray: Produce -> Left Pan */}
+            <div className="rounded-[22px] bg-white/92 border-[2px] border-[#F0E3CC] p-2 shadow-[0_6px_14px_rgba(88,54,20,0.08)] flex flex-col items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3DF] text-[10.5px] font-extrabold text-[#7B4B1A]">
+                Sol Kefe · Yiyecek
               </span>
               <div className="flex items-center justify-center gap-2 w-full">
                 {produceItems.map((item) => {
@@ -783,6 +766,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                   const isFlying = flyingIds.includes(item.id);
                   const isDraggingThis = dragState?.item.id === item.id;
                   const isWiggling = wigglingItemId === item.id;
+                  const isSuggested = !isPlaced && leftItemIds.length <= rightItemIds.length;
                   const dx = isDraggingThis ? dragState.currentX - dragState.startX : 0;
                   const dy = isDraggingThis ? dragState.currentY - dragState.startY : 0;
                   const tilt = isDraggingThis ? dragState.tilt : 0;
@@ -803,18 +787,20 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                         zIndex: isDraggingThis ? 95 : 10,
                         willChange: isDraggingThis ? 'transform' : undefined,
                         transform: isDraggingThis
-                          ? `translate3d(${dx}px, ${dy}px, 0) scale(1.25) rotate(${tilt.toFixed(1)}deg)`
+                          ? `translate3d(${dx}px, ${dy}px, 0) scale(1.22) rotate(${tilt.toFixed(1)}deg)`
                           : undefined,
                         touchAction: 'none',
                       }}
-                      className={`relative flex-1 rounded-xl border-2 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 focus:outline-none ${
+                      className={`relative flex-1 rounded-[16px] border-[2px] pt-2 pb-1.5 px-1 flex flex-col items-center justify-center gap-1 focus:outline-none ${
                         isPlaced
-                          ? 'bg-[#E6F8EE] border-[#78C79D] opacity-75 cursor-default'
+                          ? 'bg-[#EAFBF2] border-[#7AD8A8] opacity-75 cursor-default'
                           : isFlying
                           ? 'opacity-0 pointer-events-none'
                           : isDraggingThis
-                          ? 'bg-white border-[#E5A232] shadow-2xl cursor-grabbing transition-none'
-                          : 'bg-white border-[#E5C98E] hover:border-[#D99B28] hover:scale-105 shadow-sm cursor-grab transition-spring'
+                          ? 'bg-white border-[#F0B22E] shadow-2xl cursor-grabbing transition-none'
+                          : isSuggested
+                          ? 'bg-gradient-to-b from-[#FFFFFF] to-[#FFF8E4] border-[#F0BC42] ring-2 ring-[#FFE27D]/80 shadow-[0_4px_0_rgba(218,162,48,0.45)] hover:-translate-y-0.5 active:translate-y-0.5 cursor-grab transition-all'
+                          : 'bg-gradient-to-b from-[#FFFFFF] to-[#FBF5EA] border-[#E8D6B8] shadow-[0_4px_0_rgba(186,154,108,0.35)] hover:-translate-y-0.5 active:translate-y-0.5 cursor-grab transition-all'
                       }`}
                     >
                       <div className={isWiggling ? 'animate-wiggle' : ''}>
@@ -822,12 +808,16 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                           src={item.sprite}
                           alt={item.label}
                           draggable={false}
-                          className={`w-13 h-13 object-contain ${
-                            isPlaced ? 'asset-sparkle-glow-soft' : 'asset-sparkle-glow'
-                          }`}
+                          className="w-12 h-12 object-contain drop-shadow-[0_4px_6px_rgba(62,36,14,0.24)]"
                         />
                       </div>
-                      <span className="text-[10px] font-black text-[#4B321C] leading-none">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10.5px] font-extrabold leading-none ${
+                          isPlaced
+                            ? 'bg-[#D6F5E4] text-[#175B3A]'
+                            : 'bg-[#FFF2D4] text-[#6B4112]'
+                        }`}
+                      >
                         {isPlaced ? 'Kefede ✓' : `${item.grams} g`}
                       </span>
                     </button>
@@ -836,10 +826,10 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
               </div>
             </div>
 
-            {/* Right Group: Draggable Antique Weights -> Right Pan */}
-            <div className="rounded-2xl bg-[#FFFBF2] border-2 border-[#EAD4A5] p-2 flex flex-col items-center gap-1.5">
-              <span className="text-[10px] font-black text-[#7B562E] tracking-tight">
-                Sağ Kefeye (Ağırlık) ↗
+            {/* Right Tray: Weights -> Right Pan */}
+            <div className="rounded-[22px] bg-white/92 border-[2px] border-[#F0E3CC] p-2 shadow-[0_6px_14px_rgba(88,54,20,0.08)] flex flex-col items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EAF7F0] text-[10.5px] font-extrabold text-[#1D6342]">
+                Sağ Kefe · Ağırlık
               </span>
               <div className="flex items-center justify-center gap-2 w-full">
                 {weightItems.map((item) => {
@@ -847,6 +837,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                   const isFlying = flyingIds.includes(item.id);
                   const isDraggingThis = dragState?.item.id === item.id;
                   const isWiggling = wigglingItemId === item.id;
+                  const isSuggested = !isPlaced && leftItemIds.length > rightItemIds.length;
                   const dx = isDraggingThis ? dragState.currentX - dragState.startX : 0;
                   const dy = isDraggingThis ? dragState.currentY - dragState.startY : 0;
                   const tilt = isDraggingThis ? dragState.tilt : 0;
@@ -867,20 +858,20 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                         zIndex: isDraggingThis ? 95 : 10,
                         willChange: isDraggingThis ? 'transform' : undefined,
                         transform: isDraggingThis
-                          ? `translate3d(${dx}px, ${dy}px, 0) scale(1.25) rotate(${tilt.toFixed(1)}deg)`
+                          ? `translate3d(${dx}px, ${dy}px, 0) scale(1.22) rotate(${tilt.toFixed(1)}deg)`
                           : undefined,
                         touchAction: 'none',
                       }}
-                      className={`relative flex-1 rounded-xl border-2 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 focus:outline-none ${
+                      className={`relative flex-1 rounded-[16px] border-[2px] pt-2 pb-1.5 px-1 flex flex-col items-center justify-center gap-1 focus:outline-none ${
                         isPlaced
-                          ? 'bg-[#E6F8EE] border-[#78C79D] opacity-75 cursor-default'
+                          ? 'bg-[#EAFBF2] border-[#7AD8A8] opacity-75 cursor-default'
                           : isFlying
                           ? 'opacity-0 pointer-events-none'
                           : isDraggingThis
-                          ? 'bg-white border-[#E5A232] shadow-2xl cursor-grabbing transition-none'
-                          : leftItemIds.length > rightItemIds.length
-                          ? 'bg-white border-[#E5A232] ring-2 ring-[#FAD47B] hover:scale-105 shadow-sm cursor-grab transition-spring'
-                          : 'bg-white border-[#E5C98E] hover:border-[#D99B28] hover:scale-105 shadow-sm cursor-grab transition-spring'
+                          ? 'bg-white border-[#F0B22E] shadow-2xl cursor-grabbing transition-none'
+                          : isSuggested
+                          ? 'bg-gradient-to-b from-[#FFFFFF] to-[#FFF8E4] border-[#F0BC42] ring-2 ring-[#FFE27D]/80 shadow-[0_4px_0_rgba(218,162,48,0.45)] hover:-translate-y-0.5 active:translate-y-0.5 cursor-grab transition-all'
+                          : 'bg-gradient-to-b from-[#FFFFFF] to-[#FBF5EA] border-[#E8D6B8] shadow-[0_4px_0_rgba(186,154,108,0.35)] hover:-translate-y-0.5 active:translate-y-0.5 cursor-grab transition-all'
                       }`}
                     >
                       <div className={isWiggling ? 'animate-wiggle' : ''}>
@@ -888,12 +879,18 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
                           src={item.sprite}
                           alt={item.label}
                           draggable={false}
-                          className={`object-contain ${
-                            isPlaced ? 'asset-sparkle-glow-soft' : 'asset-sparkle-glow'
-                          } ${item.grams === 500 ? 'w-13 h-13' : 'w-11 h-13'}`}
+                          className={`object-contain drop-shadow-[0_4px_6px_rgba(62,36,14,0.26)] ${
+                            item.grams === 500 ? 'w-12 h-12' : 'w-10 h-12'
+                          }`}
                         />
                       </div>
-                      <span className="text-[10px] font-black text-[#4B321C] leading-none">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10.5px] font-extrabold leading-none ${
+                          isPlaced
+                            ? 'bg-[#D6F5E4] text-[#175B3A]'
+                            : 'bg-[#E9F6EF] text-[#1B6040]'
+                        }`}
+                      >
                         {isPlaced ? 'Kefede ✓' : `${item.grams} g`}
                       </span>
                     </button>
@@ -906,7 +903,7 @@ export const MarketScaleModal: React.FC<MarketScaleModalProps> = ({
           <button
             type="button"
             onClick={onCompleteWeighing}
-            className="relative z-10 w-full mt-3 py-3.5 px-5 storybook-mint-btn text-[16px] flex items-center justify-center gap-2 animate-pop-in"
+            className="relative z-10 w-full mt-3 py-3.5 px-5 storybook-mint-btn text-[16.5px] flex items-center justify-center gap-2 animate-pop-in cursor-pointer"
           >
             <Star3DIcon className="w-5 h-5" />
             <span>Harika! Sepete Koy</span>

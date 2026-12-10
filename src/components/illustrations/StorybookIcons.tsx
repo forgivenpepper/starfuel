@@ -4,35 +4,89 @@ interface IconProps {
   className?: string;
 }
 
-const ink = '#3A2E3F';
+const ink = '#2B241D';
 
 /**
- * Children's Picture-Book Icon Library
- * Uses authentic hand-painted storybook illustrations for key story icons,
- * paired with warm sepia-inked watercolor icons.
+ * Children's Hand-Drawn Sketchbook Icon Library
+ * Crisp charcoal-brown ink outlines (#2B241D), warm ochre/terracotta/sage marker fills,
+ * and delicate pencil cross-hatch shading directly matching our pale-yellow sketch paper.
  */
 
-/** Plump Golden Storybook Star */
+/** Hand-Drawn Ink & Ochre Colored-Pencil Star */
 export const Star3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
-  <svg viewBox="0 0 40 40" fill="none" className={className}>
-    <defs>
-      <radialGradient id="star3DGrad" cx="35%" cy="28%" r="70%">
-        <stop offset="0%" stopColor="#FFFDF5" />
-        <stop offset="35%" stopColor="#FFE484" />
-        <stop offset="78%" stopColor="#F2AE38" />
-        <stop offset="100%" stopColor="#C47B1B" />
-      </radialGradient>
-    </defs>
+  <svg viewBox="0 0 44 44" fill="none" className={className}>
+    {/* Soft Pencil Offset Cast Shadow */}
     <path
-      d="M20 3.5 L24.8 13.2 L35.5 14.8 L27.6 22.4 L29.5 33.2 L20 28 L10.5 33.2 L12.4 22.4 L4.5 14.8 L15.2 13.2 Z"
-      fill="url(#star3DGrad)"
-      stroke={ink}
-      strokeWidth="2.2"
-      strokeLinejoin="round"
+      d="M23.5 6 L28.8 15.5 L39.5 17.2 L31.8 24.8 L33.6 35.5 L23.5 30.3 L13.4 35.5 L15.2 24.8 L7.5 17.2 L18.2 15.5 Z"
+      fill="#2B241D"
+      opacity="0.16"
     />
-    <circle cx="17" cy="14" r="2.2" fill="#FFFFFF" opacity="0.9" />
+    {/* Hand-Inked Ochre Star Body */}
+    <path
+      d="M22 4.5 L27.5 14.3 L38.3 15.9 L30.4 23.6 L32.2 34.4 L22 29.2 L11.8 34.4 L13.6 23.6 L5.7 15.9 L16.5 14.3 Z"
+      fill="#ECC15C"
+      stroke="#2B241D"
+      strokeWidth="2.4"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    />
+    {/* Hand-Drawn Diagonal Pencil Hatching inside lower-right side */}
+    <path
+      d="M25.5 19 L30 22 M23.5 23 L29.5 27 M22 27.5 L26 30"
+      stroke="#9C6B1E"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      opacity="0.6"
+    />
+    {/* Crisp Little Dry-Highlight Stroke */}
+    <path
+      d="M19.8 11.5 L17.6 15.6"
+      stroke="#FFF7DF"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      opacity="0.9"
+    />
   </svg>
 );
+
+/** Hand-Drawn Unfilled Pencil-Outline Star Slot */
+export const StarSlotEmptyIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 44 44" fill="none" className={className}>
+    <path
+      d="M22 5.5 L27.3 14.9 L37.6 16.4 L30.1 23.7 L31.8 34 L22 29 L12.2 34 L13.9 23.7 L6.4 16.4 L16.7 14.9 Z"
+      fill="#EAE2CD"
+      stroke="#7E7260"
+      strokeWidth="2.2"
+      strokeDasharray="3.5 2.5"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** Hand-Inked 4-Point Sketchbook Doodle Star */
+export const FairySparkleStar: React.FC<{
+  className?: string;
+  tone?: 'gold' | 'pearl' | 'mint';
+}> = ({ className = 'w-5 h-5', tone = 'gold' }) => {
+  const fill =
+    tone === 'gold'
+      ? '#ECC15C'
+      : tone === 'mint'
+      ? '#8FB373'
+      : '#F6EED9';
+
+  return (
+    <svg viewBox="0 0 32 32" fill="none" className={className}>
+      <path
+        d="M16 3 C17 10.5 18.8 13.2 29 16 C18.8 18.8 17 21.5 16 29 C15 21.5 13.2 18.8 3 16 C13.2 13.2 15 10.5 16 3 Z"
+        fill={fill}
+        stroke="#2B241D"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 /** Miniature Pırıltı-7 Rocket Storybook Illustration Icon */
 export const Rocket3DIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (

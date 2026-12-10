@@ -98,23 +98,21 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
         </span>
       </button>
 
-      {/* Zumi's Interactive Visual Speech Cloud Bubble */}
+      {/* Zumi's Interactive Visual Speech Cloud Bubble — Hand-Inked Sketchbook Note */}
       <button
         type="button"
         onClick={handleTapZumi}
-        className={`relative flex-1 soft-3d-pill px-4 py-2 border-[1.5px] flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
+        className={`relative flex-1 rounded-2xl px-4 py-2 border-[2px] border-[#2B241D] shadow-[3px_3px_0_#2B241D] flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
           isSpeaking
-            ? 'bg-white border-[#52AD82] shadow-[0_8px_20px_rgba(82,173,130,0.28)]'
-            : 'bg-white border-[#EAE0CE] hover:bg-[#FFFDF8]'
+            ? 'bg-[#EEF5E6]'
+            : 'bg-[#F7F2E6] hover:bg-[#FFFBF0]'
         }`}
         title="Tekrar Dinlemek İçin Dokun"
       >
         {/* Speech pointer triangle pointing left toward Zumi's mouth */}
         <div
-          className={`w-3 h-3 rotate-45 absolute -left-1.5 top-1/2 -translate-y-1/2 border-l-[1.5px] border-b-[1.5px] ${
-            isSpeaking
-              ? 'bg-white border-[#52AD82]'
-              : 'bg-white border-[#EAE0CE]'
+          className={`w-3 h-3 rotate-45 absolute -left-[7px] top-1/2 -translate-y-1/2 border-l-[2px] border-b-[2px] border-[#2B241D] ${
+            isSpeaking ? 'bg-[#EEF5E6]' : 'bg-[#F7F2E6]'
           }`}
         />
 
@@ -125,7 +123,7 @@ export const ZumiMissionGuide: React.FC<ZumiMissionGuideProps> = ({
 
         {/* Optional Progress Star Pill on Right of Bubble */}
         {progressLabel && (
-          <div className="px-2.5 py-0.5 rounded-full bg-[#FFF8E4] border border-[#EFE0BC] text-[12px] font-bold text-[#5C3A16] flex items-center gap-1 shrink-0">
+          <div className="px-2.5 py-0.5 rounded-full bg-[#EEDBA8] border-[1.5px] border-[#2B241D] text-[12px] font-bold text-[#2B241D] flex items-center gap-1 shrink-0">
             <span>{progressLabel}</span>
             <Star3DIcon className="w-4 h-4" />
           </div>

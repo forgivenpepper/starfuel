@@ -10,11 +10,22 @@ import { RoomCleanupMission } from './components/RoomCleanupMission';
 import { GroceryMilkMission } from './components/GroceryMilkMission';
 import { BreakfastPrepMission } from './components/BreakfastPrepMission';
 import { LaundrySortMission } from './components/LaundrySortMission';
+import { MemoryMatchMission } from './components/MemoryMatchMission';
+import { SnackBuilderMission } from './components/SnackBuilderMission';
+import { HealthyCatchMission } from './components/HealthyCatchMission';
+import { DairyFarmMission } from './components/DairyFarmMission';
+import { BedtimeLullabyMission } from './components/BedtimeLullabyMission';
+import { RocketFlightMission } from './components/RocketFlightMission';
+import { BalloonPopCelebration } from './components/BalloonPopCelebration';
 import { CustomSceneMission } from './components/CustomSceneMission';
 import { PortalTransition } from './components/PortalTransition';
 import { StarJourneyMap } from './components/StarJourneyMap';
 import { LevelDesignStudio } from './components/LevelDesignStudio';
 import { EditableSceneId, sceneLayoutStore } from './utils/sceneLayoutStore';
+import {
+  StickerDefinition,
+  playerRewardsStore,
+} from './utils/playerRewardsStore';
 import {
   PaperTextureOverlay,
   WatercolorFilters,
@@ -52,6 +63,10 @@ export const App: React.FC = () => {
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isMapOpen, setIsMapOpen] = useState<boolean>(false);
   const [mapInitialTab, setMapInitialTab] = useState<'map' | 'story'>('map');
+  const [pendingCelebration, setPendingCelebration] = useState<{
+    earnedFuel: number;
+    sticker: StickerDefinition;
+  } | null>(null);
 
   // Level & Scene Design Studio State
   const [isEditMode, setIsEditMode] = useState<boolean>(false);
@@ -199,8 +214,21 @@ export const App: React.FC = () => {
     }, 820);
   };
 
-  /** Complete mission, warp back to the Galaxy Level Constellation, and animate Star Fuel charging */
+  /** Show joyful Balloon-Pop & Surprise Sticker Reveal before warping back to charge Star Fuel */
   const handleCompleteMission = (earnedFuel: number) => {
+    const sticker = playerRewardsStore.unlockRandomNewSticker();
+    setPendingCelebration({ earnedFuel, sticker });
+  };
+
+  /** Finalize reward after Balloon-Pop celebration, warp back, and animate Star Fuel charging */
+  const finalizeMissionReward = (extraBonusStars: number) => {
+    if (!pendingCelebration) return;
+    const { earnedFuel } = pendingCelebration;
+    if (extraBonusStars > 0) {
+      playerRewardsStore.addBonusStars(extraBonusStars);
+    }
+    setPendingCelebration(null);
+
     soundEngine.playPortalWarp();
     setPortalTransition({
       active: true,
@@ -257,32 +285,28 @@ export const App: React.FC = () => {
   return (
     <div
       style={{
-        background:
-          'radial-gradient(ellipse at 50% 15%, #272252 0%, #161430 48%, #0C0B1C 100%)',
+        backgroundColor: '#DDD4C2',
+        backgroundImage: `radial-gradient(ellipse at 50% 35%, rgba(255, 250, 238, 0.35) 0%, rgba(186, 173, 150, 0.42) 100%), url('/assets/sketch-paper-tile.jpg')`,
+        backgroundSize: 'cover, 420px 420px',
       }}
       className="min-h-screen w-full flex flex-col lg:flex-row items-center justify-center lg:gap-4 sm:p-4 relative overflow-hidden"
     >
-      {/* Subtle Ambient Twilight Glow Behind the Storybook Frame */}
+      {/* Subtle Pencil-Notebook Desk Shadow Behind the Sketchbook Page */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[360px] rounded-full bg-[#7C62C8]/18 blur-3xl" />
-        <div className="absolute -bottom-28 left-1/3 w-[420px] h-[320px] rounded-full bg-[#F4A261]/12 blur-3xl" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[360px] rounded-full bg-[#EEDBA8]/25 blur-3xl" />
       </div>
 
-      {/* Global SVG Watercolor & Pencil Filters */}
+      {/* Global SVG Watercolor & Ink Filters */}
       <WatercolorFilters />
 
-      {/* 3D Storybook Diorama Frame */}
+      {/* Hand-Drawn Children's Sketchbook Page Frame */}
       <main
         className={`relative w-full ${
           isEditMode ? 'h-[50dvh] lg:h-[92dvh]' : 'h-[100dvh] sm:h-[92dvh]'
-        } sm:max-h-[860px] sm:max-w-[445px] ${
-          isLayeredCosmosActive
-            ? 'bg-gradient-to-b from-[#8A9AF8] via-[#A3AEFA] to-[#C8C3FA]'
-            : 'bg-gradient-to-b from-[#1A1833] via-[#222042] to-[#2B264D]'
-        } sm:rounded-[42px] sm:border-[5px] sm:border-white sm:shadow-[0_28px_80px_rgba(4,2,16,0.9),0_0_45px_rgba(184,169,255,0.18)] flex flex-col overflow-hidden transition-all`}
+        } sm:max-h-[860px] sm:max-w-[445px] bg-[#EAE4D6] sm:rounded-[26px] sm:border-[3.5px] sm:border-[#2B241D] sm:shadow-[8px_10px_0_rgba(43,36,29,0.24),0_26px_54px_rgba(43,36,29,0.22)] flex flex-col overflow-hidden transition-all`}
       >
-        {/* Cold-Press Watercolor Paper Grain Overlay (Only on Watercolor Mission Rooms) */}
-        {!isLayeredCosmosActive && <PaperTextureOverlay />}
+        {/* Fibrous Oatmeal Sketch Paper Grain Overlay Across Every Screen */}
+        <PaperTextureOverlay />
 
         {/* Visual Icon-First Star Fuel Bar (Floats cleanly over bright sky on Space Base / Galaxies!) */}
         <div className={isLayeredCosmosActive ? 'absolute inset-x-0 top-0 z-30' : 'relative z-30'}>
@@ -330,6 +354,7 @@ export const App: React.FC = () => {
                   zoomOutState={zoomOutState}
                   onSelectGalaxy={handleSelectGalaxy}
                   onOpenMap={handleOpenMap}
+                  onLaunchFinaleFlight={() => handleSelectLevelById('level-rocket-prep')}
                   onResetGame={handleResetGame}
                   isEditMode={isEditMode}
                   selectedNodeId={selectedNodeId}
@@ -383,6 +408,38 @@ export const App: React.FC = () => {
             onCompleteMission={handleCompleteMission}
             isEditMode={isEditMode}
           />
+        ) : activeMission.id === 'level-toy-corner' ||
+          activeMission.id === 'level-story-library' ? (
+          <MemoryMatchMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+          />
+        ) : activeMission.id === 'level-healthy-snack' ||
+          activeMission.id === 'level-star-picnic' ? (
+          <SnackBuilderMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+          />
+        ) : activeMission.id === 'level-dairy-farm' ? (
+          <DairyFarmMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+          />
+        ) : activeMission.id === 'level-bakery-produce' ? (
+          <HealthyCatchMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+          />
+        ) : activeMission.id === 'level-bedtime-routine' ? (
+          <BedtimeLullabyMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+          />
+        ) : activeMission.id === 'level-rocket-prep' ? (
+          <RocketFlightMission
+            mission={activeMission}
+            onCompleteMission={handleCompleteMission}
+          />
         ) : (
           <CustomSceneMission
             sceneId={activeMission.id}
@@ -390,6 +447,15 @@ export const App: React.FC = () => {
             isEditMode={isEditMode}
             selectedNodeId={selectedNodeId}
             onSelectNode={(id) => setSelectedNodeId(id)}
+          />
+        )}
+
+        {/* Mission-End Balloon Pop & Surprise Sticker Celebration */}
+        {pendingCelebration && (
+          <BalloonPopCelebration
+            earnedFuel={pendingCelebration.earnedFuel}
+            rewardedSticker={pendingCelebration.sticker}
+            onFinish={finalizeMissionReward}
           />
         )}
 

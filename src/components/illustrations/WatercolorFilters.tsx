@@ -128,18 +128,20 @@ export const WatercolorFilters: React.FC = () => {
 };
 
 /**
- * Cold-Press Cotton Paper Texture Overlay
+ * Authentic Fibrous Recycled Oatmeal Sketch Paper Grain Overlay
+ * Gently unifies every screen, sprite, and UI card onto one real sketchbook page.
  */
 export const PaperTextureOverlay: React.FC = () => {
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-30 overflow-hidden opacity-[0.10] mix-blend-overlay"
+      className="pointer-events-none absolute inset-0 z-30 overflow-hidden opacity-[0.22] mix-blend-multiply"
       aria-hidden="true"
-    >
-      <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <rect width="100%" height="100%" filter="url(#wc-paper-texture)" />
-      </svg>
-    </div>
+      style={{
+        backgroundImage: `url('/assets/sketch-paper-tile.jpg')`,
+        backgroundSize: '360px 360px',
+        backgroundRepeat: 'repeat',
+      }}
+    />
   );
 };
 
